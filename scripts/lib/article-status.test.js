@@ -34,33 +34,33 @@ test("status 未設定・active は状態表示なし", () => {
 test("ended は終了表示（日付なし）", () => {
   const notice = articleStatusNotice(article({ status: "ended" }));
   assert.equal(notice.label, "終了");
-  assert.equal(notice.message, "この記事で案内したイベント・実施期間は終了しました。以下は掲載当時の内容です。");
+  assert.equal(notice.message, "終了しました。以下は掲載時の案内です。");
 });
 
 test("closed は受付終了表示（日付なし）", () => {
   const notice = articleStatusNotice(article({ status: "closed" }));
   assert.equal(notice.label, "受付終了");
-  assert.equal(notice.message, "この記事で案内した募集・申込受付は終了しています。以下は掲載当時の内容です。");
+  assert.equal(notice.message, "募集・申込の受付は終了しました。以下は掲載時の案内です。");
 });
 
 test("resolved は復旧・対応終了表示（日付なし）", () => {
   const notice = articleStatusNotice(article({ status: "resolved" }));
   assert.equal(notice.label, "復旧済み");
-  assert.equal(notice.message, "この記事の事案は復旧・対応終了しています。以下は掲載当時の内容です。");
+  assert.equal(notice.message, "復旧・対応は終わっています。以下には対応中の案内も含みます。");
 });
 
 test("statusDate がある場合は日付つきで表示する", () => {
   assert.equal(
     articleStatusNotice(article({ status: "ended", statusDate: "2026-09-30" })).message,
-    "この記事で案内したイベント・実施期間は2026年9月30日に終了しました。以下は掲載当時の内容です。"
+    "2026年9月30日に終了しました。以下は掲載時の案内です。"
   );
   assert.equal(
     articleStatusNotice(article({ status: "closed", statusDate: "2026-07-14" })).message,
-    "この記事で案内した募集・申込受付は2026年7月14日に終了しました。以下は掲載当時の内容です。"
+    "募集・申込の受付は2026年7月14日に終了しました。以下は掲載時の案内です。"
   );
   assert.equal(
     articleStatusNotice(article({ status: "resolved", statusDate: "2026-09-03" })).message,
-    "この記事の事案は2026年9月3日に復旧・対応終了しました。以下は掲載当時の内容です。"
+    "2026年9月3日に復旧・対応が終わりました。以下には対応中の案内も含みます。"
   );
 });
 

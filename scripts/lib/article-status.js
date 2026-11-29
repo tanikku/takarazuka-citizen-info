@@ -9,10 +9,11 @@
 
 export const ARTICLE_STATUSES = ["active", "ended", "closed", "resolved"];
 
+// 2026-11-29：「この記事で案内した…は」という前置きをやめ、いまの状態だけを短く示す（PROJECT_RULES.md「本文の書き方」）
 const STATUS_COPY = {
-  ended: { label: "終了", subject: "この記事で案内したイベント・実施期間は", undated: "終了しました", dated: "に終了しました" },
-  closed: { label: "受付終了", subject: "この記事で案内した募集・申込受付は", undated: "終了しています", dated: "に終了しました" },
-  resolved: { label: "復旧済み", subject: "この記事の事案は", undated: "復旧・対応終了しています", dated: "に復旧・対応終了しました" },
+  ended: { label: "終了", subject: "", undated: "終了しました", dated: "に終了しました", after: "以下は掲載時の案内です。" },
+  closed: { label: "受付終了", subject: "募集・申込の受付は", undated: "終了しました", dated: "に終了しました", after: "以下は掲載時の案内です。" },
+  resolved: { label: "復旧済み", subject: "", undated: "復旧・対応は終わっています", dated: "に復旧・対応が終わりました", after: "以下には対応中の案内も含みます。" },
 };
 
 export function isArticleStatus(value) {
@@ -36,7 +37,7 @@ export function articleStatusNotice(article) {
   return {
     status: article.status,
     label: copy.label,
-    message: `${copy.subject}${tail}。以下は掲載当時の内容です。`,
+    message: `${copy.subject}${tail}。${copy.after}`,
   };
 }
 

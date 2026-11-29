@@ -110,8 +110,9 @@ export const CATEGORIES = [
 
 export const SHIGIKAI_CATEGORY = CATEGORIES.find((c) => c.key === "shigikai");
 
-// 市議会カテゴリーは市議会の公式情報をもとにAI要約・人間レビューを行う運用のため、ページ上部に明記する（特定の資料に限定しない文言にする）
-const SHIGIKAI_DISCLOSURE = `<div class="disclosure-box">本ページの内容は、宝塚市議会が公開している公式情報をもとに、AIを用いて整理・要約し、公開前に人間が内容を確認しています。使用した資料は各ページの「出典」をご確認ください。事実のみを記載し、議員の評価・政治的意見・優劣判断は一切行いません。</div>`;
+// 市議会カテゴリーは市議会の公式情報をもとにAI要約・人間レビューを行う運用のため、明記する（特定の資料に限定しない文言にする）。
+// 2026-11-29：AIを使っていることは1文で示し、評価をしない方針などの詳細は運営者情報の「AI利用方針」に任せる（記事ごとに繰り返さない）
+const SHIGIKAI_DISCLOSURE = `<div class="disclosure-box">本ページの内容は、宝塚市議会の公開資料をもとにAIで要約し、編集者が確認して掲載しています（<a href="/about">運営者情報「AI利用方針」</a>）。</div>`;
 
 export function categoryPath(key) {
   return `/category/${key}`;
@@ -482,8 +483,8 @@ ${comparisonTablesHtml}
 ${giinLinkBox}
 ${shigikaiDisclosure}
 ${adSlot("articleBottom", adsAllowed)}
-<p class="article-source">出典：<a href="${escapeHtml(article.sourceUrl)}" rel="noopener" target="_blank">${escapeHtml(article.sourceName)}</a>${article.sourceUnavailable ? "（リンク先を確認できません）" : ""}</p>
-${article.sourceUnavailable ? `<p class="empty-state" style="font-size:0.85rem;">※ 出典ページは現在閲覧できません。本文は過去に確認した公式発表の内容をもとにしています。</p>` : ""}${additionalSourcesHtml}${relatedArticlesHtml}${relatedGuidesHtml}
+<p class="article-source">出典：<a href="${escapeHtml(article.sourceUrl)}" rel="noopener" target="_blank">${escapeHtml(article.sourceName)}</a>${article.sourceUnavailable ? "（現在は閲覧できません）" : ""}</p>
+${additionalSourcesHtml}${relatedArticlesHtml}${relatedGuidesHtml}
 <p class="x-follow-note">公式X：<a href="https://x.com/TakaTodayJP" target="_blank" rel="noopener">@TakaTodayJP</a><br>最新の更新情報や防災情報をお届けしています。</p>
 <p class="back-link"><a href="/">${icon("newspaper")}トップへ戻る</a></p>
 </article>
@@ -1889,7 +1890,7 @@ ${watchTableHtml}
 
 ${faqHtml}
 
-<p class="source-note">出典：<a href="${SRC.towa}" target="_blank" rel="noopener">宝塚市議会「市議会とは」</a>（公式情報をもとに編集部が整理しています。正式な内容・最新情報は出典元もあわせてご確認ください）</p>
+<p class="source-note">出典：<a href="${SRC.towa}" target="_blank" rel="noopener">宝塚市議会「市議会とは」</a>（公式情報をもとに編集部がまとめました。会期や手続きは変わることがあるため、利用前に出典元で確認してください）</p>
 <p class="article-source">追加出典：<a href="${SRC.gaiyo}" target="_blank" rel="noopener">宝塚市議会の概要</a>／<a href="${SRC.bouchou}" target="_blank" rel="noopener">本会議・委員会等の傍聴</a>／<a href="${SRC.kaigiroku}" target="_blank" rel="noopener">会議録の検索</a>／<a href="${SRC.chukei}" target="_blank" rel="noopener">議会中継・録画配信</a>／<a href="${SRC.seigan}" target="_blank" rel="noopener">請願・陳情の方法</a>／<a href="${SRC.gian}" target="_blank" rel="noopener">議案等一覧・審議結果</a>（いずれも宝塚市公式サイト）</p>
 ${recommendedPagesPanel("shigikai", canonicalUrl.replace(siteUrl, ""))}
 </div>`;
@@ -2893,7 +2894,7 @@ ${tocHtml}
 ${sectionsHtml}
 ${faqHtml}
 ${relatedHtml}
-<p class="source-note">出典：<a href="${escapeHtml(guide.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(guide.sourceLabel)}</a>（公式情報をもとに編集部が整理しています。正式な内容・最新情報は出典元もあわせてご確認ください）</p>
+<p class="source-note">出典：<a href="${escapeHtml(guide.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(guide.sourceLabel)}</a>（公式情報をもとに編集部がまとめました。料金・日程・受付などは変わることがあるため、利用前に出典元で確認してください）</p>
 ${adSlot("guideBottom", guideAdsAllowed)}
 ${recommendedPagesPanel(guide.categoryKey, canonicalUrl.replace(siteUrl, ""))}
 </div>`;
