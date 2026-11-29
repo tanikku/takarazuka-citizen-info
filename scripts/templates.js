@@ -2645,20 +2645,27 @@ function voteDetailHtml(voteBill) {
     ? `<p class="verified-badge">${icon("shield")}公式PDF確認済</p>`
     : `<p class="unverified-note">※現在、宝塚市議会公式PDFとの照合作業中です。</p>`;
 
+  const summary = voteBill.voteTarget ? `議員別の表決結果を見る（${escapeHtml(voteBill.voteTarget)}）` : "議員別の表決結果を見る";
   return `<details class="vote-detail">
-<summary>議員別の表決結果を見る</summary>
+<summary>${summary}</summary>
 ${verifiedBadge}
 ${groupsHtml}
 <p class="vote-source-note">本データは宝塚市議会が公開する公式PDFをもとに作成しています。</p>
 </details>`;
 }
 
+// 1つの議案に表決が複数あるとき（修正案と修正部分を除く原案など）は、表決ごとに賛否数と議員別の結果を並べる
 function gianCard(bill, voteIndex) {
-  const voteBill = voteIndex.get(`${bill.billNumber}|${bill.decidedAt}`);
+  const found = voteIndex.get(`${bill.billNumber}|${bill.decidedAt}`);
+  const voteBills = Array.isArray(found) ? found : found ? [found] : [];
   const resultClass = gianResultBadgeClass(bill.result);
-  const countLine = voteBill
-    ? `<p class="gian-count-line">賛成${voteBill.voteCounts["賛成"] ?? 0}・反対${voteBill.voteCounts["反対"] ?? 0}</p>`
-    : "";
+  const counts = (v) => `賛成${v.voteCounts["賛成"] ?? 0}・反対${v.voteCounts["反対"] ?? 0}`;
+  const countLine =
+    voteBills.length === 0
+      ? ""
+      : `<p class="gian-count-line">${voteBills
+          .map((v) => (voteBills.length > 1 && v.voteTarget ? `${escapeHtml(v.voteTarget)}：${counts(v)}` : counts(v)))
+          .join("／")}</p>`;
   const impactHtml = bill.citizenImpact
     ? `<div class="gian-impact"><span class="gian-impact-label">${icon("bell")}市民生活への影響</span>${escapeHtml(bill.citizenImpact)}</div>`
     : "";
@@ -2682,7 +2689,7 @@ ${impactHtml}
 <div class="gian-meta">${committeeTag}</div>
 ${relatedLink}
 ${detailLink}
-${voteDetailHtml(voteBill)}
+${voteBills.map(voteDetailHtml).join("\n")}
 </div>`;
 }
 

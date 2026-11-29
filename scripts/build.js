@@ -147,18 +147,18 @@ function loadSuisougakuYears() {
     .sort((a, b) => b.year - a.year);
 }
 
-// 議員別の表決結果：決議日ごとのPDF（議員の賛否）をClaudeが読み取って作成。billNumber+decidedAtで議案採決一覧と緩く連携する
+// 議員別の表決結果：決議日ごとのPDF（議員の賛否）をClaudeが読み取って作成。billNumber+decidedAtで議案採決一覧と緩く連携する。
+// 1つの議案に表決が複数ある場合（修正案と修正部分を除く原案など。voteTarget で区別）に備えて、値は表決記録の配列にする
 function loadGikaiVoteIndex() {
   const index = new Map();
   if (!fs.existsSync(GIKAI_VOTES_DIR)) return index;
   for (const file of fs.readdirSync(GIKAI_VOTES_DIR).filter((f) => f.endsWith(".json"))) {
     const data = JSON.parse(fs.readFileSync(path.join(GIKAI_VOTES_DIR, file), "utf-8"));
     for (const bill of data.bills) {
-      index.set(`${bill.billNumber}|${data.decidedAt}`, {
-        ...bill,
-        verified: data.verified,
-        verifiedAt: data.verifiedAt,
-      });
+      const key = `${bill.billNumber}|${data.decidedAt}`;
+      const list = index.get(key) ?? [];
+      list.push({ ...bill, verified: data.verified, verifiedAt: data.verifiedAt });
+      index.set(key, list);
     }
   }
   return index;

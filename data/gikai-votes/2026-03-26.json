@@ -4,8 +4,8 @@
   "meetingName": "令和8年第1回宝塚市議会（定例会）",
   "voteMethod": "電子採決システムによる投票",
   "transcribedAt": "2026-06-27",
-  "verified": false,
-  "verifiedAt": null,
+  "verified": true,
+  "verifiedAt": "2026-11-29",
   "bills": [
     {
       "billNumber": "議案第2号",
