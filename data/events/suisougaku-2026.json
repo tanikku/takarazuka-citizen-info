@@ -212,7 +212,13 @@
       ],
       "resultLinks": [
         { "label": "審査結果（中学生S部門）PDFを直接見る", "url": "https://www.hyogokensuiren.com/wp-content/uploads/2026/08/2026_chus_happyo_hG8a.pdf" },
-        { "label": "審査結果（職場・一般部門）PDFを直接見る", "url": "https://www.hyogokensuiren.com/wp-content/uploads/2026/08/2026_syokuichi_happyo_gN52.pdf" }
+        { "label": "審査結果（職場・一般部門）PDFを直接見る", "url": "https://www.hyogokensuiren.com/wp-content/uploads/2026/08/2026_syokuichi_happyo_gN52.pdf" },
+        { "label": "タイムテーブル（高等学校・中学生S部門）PDFを直接見る", "url": "https://www.hyogokensuiren.com/wp-content/uploads/2026/08/2026_suikon_TT_kouschus_0804.pdf" },
+        { "label": "タイムテーブル（職場一般・大学）PDFを直接見る", "url": "https://www.hyogokensuiren.com/wp-content/uploads/2026/08/2026_suikon_TT_daisyokuichi_0805.pdf" }
+      ],
+      "scheduleNotes": [
+        "出演順と舞台時刻は、大会前に兵庫県吹奏楽連盟が公表したタイムテーブル（PDF）の「舞台」欄の時刻です（2026年11月15日に連盟サイトのPDFと照合）。実際の演奏が予定どおりの時刻だったかどうかは確認していません。",
+        "タイムテーブルには、団体ごとに搬入・受付・リハーサル・待機・舞台・搬出の時刻と楽器置き場が並んでいます。演奏の時間帯にあたるのは「舞台」欄です。直前に修正されることがあり（大学・職場一般部門は2025年は8月2日、2026年は8月3日に修正・訂正のお知らせ）、来年以降も出かける前に連盟の「吹奏楽コンクール」のページで最新版を確認してください。"
       ]
     },
     "kansai": {
@@ -233,7 +239,12 @@
       ],
       "resultLinks": [
         { "label": "審査結果（中学生の部・小編成）PDFを直接見る", "url": "https://docs.wixstatic.com/ugd/0aa9bc_311d6b0e4acd4c9994ce092c2df1ff3c.pdf" },
-        { "label": "審査結果（職場・一般の部）PDFを直接見る", "url": "https://5b953a17-d6bb-45b6-b20b-7734f8fcd865.usrfiles.com/ugd/0aa9bc_dd982049cde142468c356af9e0f0cd7a.pdf" }
+        { "label": "審査結果（職場・一般の部）PDFを直接見る", "url": "https://5b953a17-d6bb-45b6-b20b-7734f8fcd865.usrfiles.com/ugd/0aa9bc_dd982049cde142468c356af9e0f0cd7a.pdf" },
+        { "label": "第76回関西吹奏楽コンクールの日程・会場（滋賀会場の進行表）を見る", "url": "https://www.kansaisuiren.jp/event-details/dai76kaikansaisuisogakukonkuru-dai30kaikansaishogakuseibandofesutibarusutejibumon" }
+      ],
+      "scheduleNotes": [
+        "中山五月台中学校は兵庫県代表として出場しました。中学生の部・小編成は全国大会につながらない部門のため、関西大会での金賞がこの部門の最上位の評価にあたります。",
+        "職場・一般の部の全国大会（第74回全日本吹奏楽コンクール、10月25日・府中の森芸術劇場）への関西代表は、大津シンフォニックバンド、創価学会関西吹奏楽団、西宮市吹奏楽団の3団体でした。宝塚市吹奏楽団は金賞でしたが、代表には選ばれませんでした。"
       ]
     },
     "national": {

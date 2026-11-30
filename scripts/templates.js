@@ -2438,6 +2438,7 @@ ${stage.takarazukaSchedule
   const resultLinksHtml = Array.isArray(stage.resultLinks)
     ? stage.resultLinks.map((l) => `<p class="panel-note"><a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">→ ${escapeHtml(l.label)}</a></p>`).join("\n")
     : "";
+  const notesHtml = Array.isArray(stage.scheduleNotes) ? stage.scheduleNotes.map((n) => `<p>${escapeHtml(n)}</p>`).join("\n") : "";
   return `<div class="panel">
 <p class="panel-title">${icon(iconName)}${escapeHtml(title)}</p>
 <p><strong>${escapeHtml(stage.name)}</strong></p>
@@ -2448,6 +2449,7 @@ ${stage.takarazukaSchedule
 ${venuesHtml}
 </ul>
 ${scheduleHtml}
+${notesHtml}
 <p class="today-source">主催：${escapeHtml(stage.organizerName)}</p>
 <p class="panel-note"><a href="${escapeHtml(stage.officialUrl)}" target="_blank" rel="noopener">→ ${escapeHtml(stage.organizerName)}公式サイトを見る</a></p>
 ${resultLinksHtml}

@@ -684,6 +684,7 @@ function main() {
   // 一般論中心だった「学校年間イベントガイド」は、確認方法だけを学校情報ガイドへ統合した（2026-10-14）。
   // .html付きのURLもCloudflare Pagesの正規化に頼らず、元ファイルが無くなった後も確実に転送されるよう明示する。
   // 退役記事のうち、内容が現行ページに実質的に引き継がれているものだけを転送する（2026-10-17監査でA判定の5件）。
+  // 吹奏楽コンクールの結果・出演時刻の3記事は、学校名・賞・代表・出典をガイドへ移したうえで統合した（2026-12、AdSense承認に向けた改善）。
   // それ以外の退役記事は404のまま。元ファイルが無いと.html付きURLは308されず404になるため、こちらも2行ずつ明示する。
   writeFile(
     "_redirects",
@@ -702,6 +703,12 @@ function main() {
       "/articles/daria-en-encho-2026.html /category/kanko/dahlia-en-guide 301",
       "/articles/sf3rpgwmqgakedmvbtya /articles/tezuka-drama-shomei-2026 301",
       "/articles/sf3rpgwmqgakedmvbtya.html /articles/tezuka-drama-shomei-2026 301",
+      "/articles/suikon-kenTaikai-kekka-2026 /category/kyoiku/suisougaku-guide 301",
+      "/articles/suikon-kenTaikai-kekka-2026.html /category/kyoiku/suisougaku-guide 301",
+      "/articles/suikon-kansai-kekka-2026 /category/kyoiku/suisougaku-guide 301",
+      "/articles/suikon-kansai-kekka-2026.html /category/kyoiku/suisougaku-guide 301",
+      "/articles/suikon-kenTaikai-schedule-2026 /category/kyoiku/suisougaku-guide 301",
+      "/articles/suikon-kenTaikai-schedule-2026.html /category/kyoiku/suisougaku-guide 301",
     ].join("\n") + "\n"
   );
 
