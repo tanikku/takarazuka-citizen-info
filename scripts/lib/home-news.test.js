@@ -179,7 +179,7 @@ test("ラベル：M月D日（意味つき）・新着。相対表現（本日・
 });
 
 test("homeDate のスキーマ検証：種類・日付・期間の順序", () => {
-  const base = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "articles", "peace-walk-2026.json"), "utf8"));
+  const base = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "articles", "takarazuka-shimin-matsuri-2026-report.json"), "utf8"));
   const errorsOf = (homeDate) => validateArticle({ ...base, homeDate }).errors.filter((e) => e.includes("homeDate"));
   assert.deepEqual(errorsOf({ kind: "開催", date: "2026-11-07" }), []);
   assert.deepEqual(errorsOf({ kind: "受付", date: "2026-11-04", endDate: "2026-11-30" }), []);
