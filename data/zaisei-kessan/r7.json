@@ -2,11 +2,10 @@
   "fiscalYear": 2025,
   "fiscalYearLabel": "令和7年度（2025年度）",
   "unit": "千円",
-  "pageUpdatedAt": "2026-11-15",
+  "pageUpdatedAt": "2026-12-02",
   "authorization": {
-    "status": "pending",
-    "scheduledDate": "2026-11-18",
-    "certifiedDate": null
+    "status": "certified",
+    "certifiedDate": "2026-11-18"
   },
   "sources": [
     {
@@ -20,6 +19,12 @@
       "url": "https://www.city.takarazuka.hyogo.jp/1060687/1060727/1000137/1045643/1064316.html",
       "listUrl": "https://www.city.takarazuka.hyogo.jp/1060687/1060727/1000137/1045643/1064316.html",
       "pageUpdatedAt": "2026-10-22"
+    },
+    {
+      "label": "宝塚市議会「令和8年第4回定例会（12月）市長提出議案」（議案等一覧・審議結果。議案第91〜97号の令和7年度決算認定7件は、令和8年11月18日に認定（全会一致））",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/katsudo/1000795/1041633/1041636.html",
+      "listUrl": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/katsudo/1000795/1041633/1041636.html",
+      "pageUpdatedAt": "2026-11-20"
     }
   ],
   "generalAccount": {

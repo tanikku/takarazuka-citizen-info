@@ -61,7 +61,7 @@ test("検査：整合しない数値・認定の先取り・日付の不正を�
   };
   assert.ok(bad((k) => { k.generalAccount.current.realBalance += 1; }).length > 0, "実質収支の不整合");
   assert.ok(bad((k) => { k.generalAccount.current.singleYearBalance = k.generalAccount.current.realBalance; }).length > 0, "単年度収支に実質収支を入れる誤り");
-  assert.ok(bad((k) => { k.authorization.certifiedDate = "2026-11-18"; }).length > 0, "pending に認定日");
+  assert.ok(bad((k) => { k.authorization = { status: "pending", certifiedDate: "2026-11-18" }; }).length > 0, "pending に認定日");
   assert.ok(bad((k) => { k.authorization = { status: "certified" }; }).length > 0, "certified に認定日がない");
   assert.ok(bad((k) => { k.authorization.status = "approved"; }).length > 0, "状態の値");
   assert.ok(bad((k) => { k.pageUpdatedAt = "2026-10-01"; }).length > 0, "掲載ページの更新日より前");
@@ -71,13 +71,19 @@ test("検査：整合しない数値・認定の先取り・日付の不正を�
 });
 
 test("認定前：「市公表・本会議の認定前」と表示し、認定済みを先取りしない", () => {
-  const html = zaiseiWatchPage(periods, SITE, kessan);
+  const k = clone(kessan);
+  k.authorization = { status: "pending", scheduledDate: "2026-11-18" };
+  assert.deepEqual(validateKessan(k), []);
+  const html = zaiseiWatchPage(periods, SITE, k);
   const s = sectionOf(html);
+  const t = textOf(html);
   assert.match(s, /市公表・本会議の認定前/);
   assert.match(s, /本会議での認定は、まだ行われていません/);
   assert.match(s, /令和8年11月18日に本会議で審議される予定です/);
-  assert.doesNotMatch(textOf(html), /認定済み|認定されました/);
-  assert.match(textOf(html), /決算の数字は確定していますか/);
+  assert.doesNotMatch(t, /認定済み|認定されました/);
+  assert.match(t, /決算の数字は確定していますか/);
+  assert.match(t, /実質収支は16億7,129万円のプラスです（市公表・本会議の認定前）/);
+  assert.match(t, /認定された時点で、このページの表示を更新します/);
 });
 
 test("認定後：認定日を入れると表示が切り替わる（認定日がなければ検査で止まる）", () => {
@@ -91,10 +97,21 @@ test("認定後：認定日を入れると表示が切り替わる（認定日�
   assert.doesNotMatch(s, /認定前|まだ行われていません/);
 });
 
+test("実データ：令和7年度決算は令和8年11月18日の本会議で認定済み（議会の議案等一覧・審議結果）", () => {
+  assert.deepEqual(kessan.authorization, { status: "certified", certifiedDate: "2026-11-18" });
+  const html = zaiseiWatchPage(periods, SITE, kessan);
+  const t = textOf(html);
+  assert.match(textOf(sectionOf(html)), /令和7年度（2025年度）決算（本会議で認定済み）/);
+  assert.match(t, /令和8年11月18日の本会議で認定されました/);
+  assert.doesNotMatch(t, /認定前|まだ行われていません|審議される予定/);
+  assert.match(sectionOf(html), /1041633\/1041636\.html/);
+  assert.match(textOf(sectionOf(html)), /掲載ページの更新日：令和8年11月20日/);
+});
+
 test("決算セクション：主要数値・前年度比較・基準日・会計範囲・速報値・出典を表示する", () => {
   const html = zaiseiWatchPage(periods, SITE, kessan);
   const s = textOf(sectionOf(html));
-  assert.match(s, /令和7年度（2025年度）決算（市公表・本会議の認定前）/);
+  assert.match(s, /令和7年度（2025年度）決算（本会議で認定済み）/);
   for (const re of [/995億24万円/, /973億6,494万円/, /21億3,531万円/, /4億6,401万円/, /16億7,129万円/, /4億1,068万円/, /10億9,221万円/, /−4億2,018万円/, /69億9,449万円/, /95\.4%/, /5\.5%/, /678億5,073万円/]) {
     assert.match(s, re);
   }
@@ -148,8 +165,8 @@ test("FAQ：決算の節に合わせて更新し、構造化データ（FAQPage�
   const t = textOf(html);
   assert.match(t, /Q\. 「決算」と、年2回公表される「財政状況」は何が違いますか/);
   assert.match(t, /Q\. 基金の金額が、資料によって違うのはなぜですか/);
-  assert.match(t, /実質収支は16億7,129万円のプラスです（市公表・本会議の認定前）/);
-  assert.match(t, /認定された時点で、このページの表示を更新します/);
+  assert.match(t, /実質収支は16億7,129万円のプラスです（本会議で認定済み）/);
+  assert.match(t, /令和8年11月18日の本会議で認定されました/);
   const ld = JSON.parse(html.match(/"@type":"FAQPage"[\s\S]*?<\/script>/) ? html.match(/<script type="application\/ld\+json">(\{"@context":"https:\/\/schema\.org","@type":"FAQPage"[\s\S]*?)<\/script>/)[1] : "{}");
   const names = ld.mainEntity.map((q) => q.name);
   assert.ok(names.includes("基金の金額が、資料によって違うのはなぜですか？"));
