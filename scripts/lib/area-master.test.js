@@ -88,3 +88,23 @@ test("段階公開：publish.json の町名だけを公開し、条件を満た�
   assert.throws(() => publishedTowns(master, tmp), /マスタにありません/);
   fs.unlinkSync(tmp);
 });
+
+test("避難所一覧：表ごとの列の違い・区分・セル内の改行と注記を正しく読む（2026-12 不具合の再発防止）", async () => {
+  const { parseShelters } = await import("../update-area-master.js");
+  const html = `<main><h3>第2地区</h3>
+<table><caption>予備避難所</caption><thead><tr><th>名称</th><th>所在地</th><th>電話</th><th>浸水時の開設</th><th>土砂災害時の開設</th></tr></thead>
+<tbody><tr><td>中央公民館</td><td>宝塚市末広町3番53号</td><td><p>0797-73-6600</p></td><td><p>&times;<br> ※1</p></td><td>〇</td></tr></tbody></table>
+<p>※1&hellip;感染症対策における発熱者等の専用避難所として取扱うことがあります。</p>
+<h3>福祉避難所</h3><table><thead><tr><th>名称</th><th>所在地</th><th>電話</th><th>浸水時の開設</th><th>土砂災害時の開設</th></tr></thead>
+<tbody><tr><td>特別養護老人ホーム<br>ケアホーム 中山ちどり</td><td>宝塚市中山桜台1丁目7-1</td><td>0797-00-0000</td><td>〇</td><td>〇</td></tr></tbody></table>
+<h3>避難地</h3><table><caption>避難地は火災等から一時的に身の安全を確保するための場所（空地）です。</caption><thead><tr><th>名称</th><th>所在地</th><th>浸水時の開設</th><th>土砂災害時の開設</th></tr></thead>
+<tbody><tr><td>末広中央公園</td><td>宝塚市末広町1番</td><td>&times;</td><td>〇</td></tr></tbody></table>
+<h3>川西市</h3><table><thead><tr><th>名称</th><th>所在地</th><th>電話</th></tr></thead><tbody><tr><td>某施設</td><td>川西市</td><td>000</td></tr></tbody></table></main>`;
+  const { list } = parseShelters(html, ["末広町", "中山桜台1丁目"]);
+  assert.equal(list.length, 3, "開設区分のない表（川西市）は読まない");
+  const [a, b, c] = list;
+  assert.deepEqual([a.name, a.type, a.district, a.flood, a.landslide, a.unit], ["中央公民館", "予備避難所", "第2地区", "×", "〇", "末広町"]);
+  assert.match(a.notes[0], /^※1 感染症対策/);
+  assert.deepEqual([b.name, b.type, b.district, b.flood, b.landslide], ["特別養護老人ホーム ケアホーム 中山ちどり", "福祉避難所", null, "〇", "〇"], "セル内の改行で名前を切らない・地区を引き継がない");
+  assert.deepEqual([c.name, c.type, c.district, c.flood, c.landslide], ["末広中央公園", "避難地", null, "×", "〇"], "電話の列がない表でも列を取り違えない");
+});

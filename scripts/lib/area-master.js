@@ -163,9 +163,10 @@ ${missing.length ? `<p>${escapeHtml(missing.join("・"))}は、市のごみカ�
       section(
         "shelters",
         "alert",
-        "町内にある避難所",
-        `<div class="disclosure-box">この町の中に所在地がある施設の一覧です。この町に住む人の避難先として市が指定しているという意味ではありません。災害の種類や状況によって開設される避難所は異なるため、避難するときは宝塚市の最新の避難所開設情報を確認してください。</div>
-${table(["施設", "区分", "浸水時", "土砂災害時", "所在地"], f.shelters.map((s) => [s.name, `${s.type}（${s.district}）`, s.flood, s.landslide, s.address]))}
+        "町内にある避難所・避難地",
+        `<div class="disclosure-box">この町の中に所在地がある施設・場所の一覧です。この町に住む人の避難先として市が指定しているという意味ではありません。災害の種類や状況によって開設される避難所は異なるため、避難するときは宝塚市の最新の避難所開設情報を確認してください。</div>
+${table(["施設・場所", "区分", "浸水時", "土砂災害時", "所在地"], f.shelters.map((s) => [s.name + (s.notes?.length ? "（※）" : ""), s.district ? `${s.type}（${s.district}）` : s.type, s.flood, s.landslide, s.address]))}
+${f.shelters.some((s) => s.notes?.length) ? `<ul>${f.shelters.filter((s) => s.notes?.length).map((s) => `<li>${escapeHtml(s.name)}：${escapeHtml(s.notes.join("／"))}（市の一覧の注記）</li>`).join("")}</ul>` : ""}
 <p class="source-note">出典：${ext(src.shelters.url, src.shelters.name)}（${src.shelters.updatedAt ? `${escapeHtml(jpDate(src.shelters.updatedAt))}更新、` : ""}${escapeHtml(jpDate(src.shelters.retrievedAt))}確認。〇は開設、×は開設しないことを表します）</p>`,
       ),
     );
@@ -189,7 +190,7 @@ export function townDescription(master, town) {
   const items = ["町丁目ごとの世帯数・人口"];
   if (f.garbage.length) items.push("ごみの収集日");
   if (f.parks.length) items.push(`町内の公園${f.parks.length}か所`);
-  if (f.shelters.length) items.push("町内にある避難所");
+  if (f.shelters.length) items.push("町内にある避難所・避難地");
   return `宝塚市${town.town}の${items.join("、")}を、宝塚市の公開資料から整理しました（人口は${jpMonthEnd(master.sources.population.asOf)}時点）。`;
 }
 

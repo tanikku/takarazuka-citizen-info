@@ -174,20 +174,48 @@ export async function loadParks(unitNames) {
   return parks;
 }
 
+// 避難所等一覧は表ごとに列が違う（電話の有無、開設区分の有無）。<tr>/<td> 単位で読み、見出し（第N地区・福祉避難所・避難地）と表の caption（指定避難所・予備避難所）から区分を決める。
+// 開設区分のない表（川西市の施設）は対象外。セル内の「※1」は、表の直後にある注記と結び付けて残す
+const cellText = (s) => s.replace(/<br\s*\/?>/gi, " ").replace(/<[^>]+>/g, "").replace(/&times;/g, "×").replace(/&hellip;/g, "…").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\uFA10/g, "塚").replace(/\s+/g, " ").trim();
 async function loadShelters(unitNames) {
-  const cells = textCells(await fetchText(SOURCES.shelters));
-  const ui = cells.findIndex((c) => c.includes("更新日"));
-  const updated = ui < 0 ? null : cells.slice(ui, ui + 2).join("").match(/(\d{4})年(\d{1,2})月(\d{1,2})日/);
+  return parseShelters(await fetchText(SOURCES.shelters), unitNames);
+}
+export function parseShelters(page, unitNames) {
+  const main = (page.match(/<main[\s\S]*?<\/main>/) ?? [page])[0];
+  const updated = cellText(main).match(/更新日\s*(\d{4})年(\d{1,2})月(\d{1,2})日/);
   const list = [];
-  let district = null, type = null;
-  for (let i = 0; i < cells.length; i++) {
-    const c = cells[i];
-    if (/^第\d+地区$/.test(c)) district = c;
-    else if (/^(指定避難所|予備避難所|福祉避難所)$/.test(c)) type = c;
-    else if (c.startsWith("宝塚市") && /\d|地先/.test(c) && district && type && i > 0 && /^[〇○×]/.test(cells[i + 2] ?? "") && !/開設$/.test(cells[i - 1])) {
-      list.push({ name: cells[i - 1], address: c.replace(/^宝塚市/, ""), district, type, flood: cells[i + 2], landslide: cells[i + 3], unit: unitForAddress(c, unitNames) });
+  let heading = null;
+  const tokens = [...main.matchAll(/<h[2-6][^>]*>([\s\S]*?)<\/h[2-6]>|<table[\s\S]*?<\/table>|<p[^>]*>([\s\S]*?)<\/p>/g)];
+  let lastRows = [];
+  for (const tok of tokens) {
+    const raw = tok[0];
+    if (/^<h/.test(raw)) { heading = cellText(tok[1]); lastRows = []; continue; }
+    if (/^<p/.test(raw)) {
+      const note = cellText(tok[2] ?? "");
+      const nm = note.match(/^(※\d+)…?\s*(.+)$/);
+      if (nm) for (const r of lastRows) if (r.marks.includes(nm[1])) r.notes.push(`${nm[1]} ${nm[2]}`);
+      continue;
+    }
+    const caption = cellText((raw.match(/<caption>([\s\S]*?)<\/caption>/) ?? ["", ""])[1]);
+    const trs = [...raw.matchAll(/<tr[\s\S]*?<\/tr>/g)].map((m) => [...m[0].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((c) => cellText(c[1])));
+    if (trs.length < 2) continue;
+    const hdr = trs[0];
+    const col = (name) => hdr.findIndex((h) => h.includes(name));
+    const [cName, cAddr, cFlood, cSlide] = [col("名称"), col("所在地"), col("浸水時"), col("土砂災害時")];
+    if (cName < 0 || cAddr < 0 || cFlood < 0 || cSlide < 0) { lastRows = []; continue; }
+    const district = /^第\d+地区$/.test(heading ?? "") ? heading : null;
+    const type = /^(指定避難所|予備避難所|福祉避難所)$/.test(caption) ? caption : heading;
+    lastRows = [];
+    for (const cells of trs.slice(1)) {
+      if (cells.length !== hdr.length) throw new Error(`避難所の表の列数が見出しと合いません: ${cells.join(" | ")}`);
+      const split = (v) => ({ value: (v.match(/^[〇○×]/) ?? [""])[0], marks: v.match(/※\d+/g) ?? [] });
+      const f = split(cells[cFlood]), l = split(cells[cSlide]);
+      if (!f.value || !l.value) throw new Error(`避難所の開設区分を読めません: ${cells.join(" | ")}`);
+      const row = { name: cells[cName], address: cells[cAddr].replace(/^宝塚市/, ""), type, district, flood: f.value, landslide: l.value, marks: [...new Set([...f.marks, ...l.marks])], notes: [], unit: unitForAddress(cells[cAddr], unitNames) };
+      list.push(row); lastRows.push(row);
     }
   }
+  for (const r of list) delete r.marks;
   return { updatedAt: updated ? `${updated[1]}-${updated[2].padStart(2, "0")}-${updated[3].padStart(2, "0")}` : null, list };
 }
 
