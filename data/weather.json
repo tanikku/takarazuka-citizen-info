@@ -1,19 +1,19 @@
 {
-  "reportDatetime": "2026-12-06T11:00:00+09:00",
+  "reportDatetime": "2026-12-07T11:00:00+09:00",
   "areaLabel": "神戸（阪神地域代表地点）",
-  "weatherLabel": "雨",
-  "weatherEmoji": "🌧️",
-  "forecastDate": "2026-12-06",
-  "tempMin": "22",
-  "tempMax": "22",
+  "weatherLabel": "くもり",
+  "weatherEmoji": "☁️",
+  "forecastDate": "2026-12-07",
+  "tempMin": "20",
+  "tempMax": "20",
   "popBlocks": [
     {
       "label": "12〜18時",
-      "pop": "40"
+      "pop": "30"
     },
     {
       "label": "18〜0時",
-      "pop": "60"
+      "pop": "80"
     }
   ],
   "sourceUrl": "https://www.jma.go.jp/bosai/forecast/#area_type=class20s&area_code=2821100",
