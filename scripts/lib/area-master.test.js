@@ -1,0 +1,90 @@
+// まちカルテ S1（町丁目マスタ）のテスト
+// 実行: npm test
+import test from "node:test";
+import assert from "node:assert/strict";
+import { expandGarbageLabel, unitForAddress, half, TOWN_SLUGS } from "../update-area-master.js";
+import { loadMaster, validateMaster, townQualifies, townFacts } from "./area-master.js";
+
+test("ごみカレンダーの区分名を町丁目に展開する（範囲・列挙・コンテナ収集箇所・丁目なし）", () => {
+  assert.deepEqual(expandGarbageLabel("安倉北１～５丁目"), { container: false, units: ["安倉北1丁目", "安倉北2丁目", "安倉北3丁目", "安倉北4丁目", "安倉北5丁目"] });
+  assert.deepEqual(expandGarbageLabel("青葉台１・２丁目"), { container: false, units: ["青葉台1丁目", "青葉台2丁目"] });
+  assert.deepEqual(expandGarbageLabel("中山桜台５・６丁目(コンテナ収集箇所)"), { container: true, units: ["中山桜台5丁目", "中山桜台6丁目"] });
+  assert.deepEqual(expandGarbageLabel("泉町"), { container: false, units: ["泉町"] });
+  assert.deepEqual(expandGarbageLabel("西谷地区"), { container: false, units: ["西谷地区"] });
+});
+
+test("住所を町丁目に結び付けるのは、町丁目名のあとに番地が続くときだけ（推測で決めない）", () => {
+  const names = ["中筋1丁目", "中筋山手1丁目", "泉町", "泉ガ丘", "高司4丁目", "大字大原野", "切畑字長尾山", "大字切畑", "大字川面"];
+  assert.equal(unitForAddress("宝塚市中筋山手1丁目5番", names), "中筋山手1丁目");
+  assert.equal(unitForAddress("宝塚市中筋1丁目5番", names), "中筋1丁目");
+  assert.equal(unitForAddress("宝塚市泉町12番3", names), "泉町");
+  assert.equal(unitForAddress("宝塚市高司4丁目 4番55号", names), "高司4丁目", "番地の前の空白は無視する");
+  assert.equal(unitForAddress("宝塚市大原野字石保34-1", names), null, "地番の「字」表記は大字に結び付けない（位置を断定しない）");
+  assert.equal(unitForAddress("宝塚市切畑字長尾山12", names), "切畑字長尾山", "同名の字の行があればそちらを優先");
+  assert.equal(unitForAddress("宝塚市切畑字剣見1-2", names), null);
+  assert.equal(unitForAddress("宝塚市川面長尾山15-16", names), null, "字の表記がない住所は結び付けない");
+  assert.equal(unitForAddress("宝塚市東洋町地先", names), null);
+});
+
+test("表記の正規化：全角数字・異体字セレクタ・互換漢字（塚）", () => {
+  assert.equal(half("青葉台１丁目"), "青葉台1丁目");
+  assert.equal(half("宝塚\u{E0106}市"), "宝塚市");
+  assert.equal(half("宝" + String.fromCharCode(0xfa10) + "市"), "宝塚市");
+});
+
+const master = loadMaster();
+
+test("町丁目マスタ：検証エラーがなく、市全体の合計と町丁目の合計（非公表分を除く）が一致する", () => {
+  assert.ok(master, "data/area-master/takarazuka.json がありません");
+  assert.deepEqual(validateMaster(master), []);
+  const units = master.towns.flatMap((t) => t.units);
+  assert.ok(units.length >= 278, `町丁目が少なすぎます: ${units.length}`);
+  for (const t of master.towns) assert.equal(TOWN_SLUGS[t.town], t.slug);
+});
+
+test("町丁目マスタ：合計が合わないデータは検証で止まる", () => {
+  const broken = structuredClone(master);
+  broken.towns[0].units[0].population += 1;
+  assert.ok(validateMaster(broken).some((e) => e.includes("人口の合計")));
+});
+
+test("町名ページは、人口・ごみ収集日・町内の公園か避難所がそろう町だけに作る", () => {
+  const byName = Object.fromEntries(master.towns.map((t) => [t.town, t]));
+  assert.equal(townQualifies(byName["逆瀬川"], master), true);
+  assert.equal(townQualifies(byName["大字玉瀬"], master), false, "ごみの区分を町名から決められない大字");
+  assert.equal(townQualifies(byName["大字蔵人"], master), false, "人口が非公表の大字");
+  for (const t of master.towns.filter((x) => townQualifies(x, master))) {
+    const f = townFacts(master, t);
+    for (const g of f.garbage) assert.ok(g.unitsHere.length > 0, `${t.town}: 町に含まれないごみ区分`);
+    for (const p of f.parks) assert.ok(t.units.some((u) => u.name === p.unit));
+  }
+});
+
+test("広告：/area/ 配下はすべて除外し、ほかの記事・ガイド・トップは従来どおり", async () => {
+  const { adsAllowedFor } = await import("../templates.js");
+  for (const p of ["/area/", "/area/sakasegawa/", "/area/sakasegawa/sakasegawa-1/", "/area/nakasuji/"]) assert.equal(adsAllowedFor({ category: "", pathname: p }), false, p);
+  assert.equal(adsAllowedFor({ category: "行政・くらし", pathname: "/articles/zerocarbon-josei-2026" }), true);
+  assert.equal(adsAllowedFor({ category: "", pathname: "/category/kurashi/gomi-guide" }), true);
+  assert.equal(adsAllowedFor({ category: "", pathname: "/" }), true);
+  assert.equal(adsAllowedFor({ category: "防災", pathname: "/articles/x" }), false, "カテゴリでの除外は従来どおり");
+  assert.equal(adsAllowedFor({ category: "", pathname: "/livecam" }), false, "パスでの除外は従来どおり");
+  assert.equal(adsAllowedFor({ category: "", pathname: "/areas-other" }), true, "/area/ で始まらないパスは対象外");
+});
+
+test("段階公開：publish.json の町名だけを公開し、条件を満たさない町名が載っていればビルドを止める", async () => {
+  const fs = await import("node:fs");
+  const os = await import("node:os");
+  const path = await import("node:path");
+  const { publishedTowns, PUBLISH_FILE } = await import("./area-master.js");
+  const real = publishedTowns(master);
+  const list = JSON.parse(fs.readFileSync(PUBLISH_FILE, "utf-8")).published;
+  assert.deepEqual(real.published.map((t) => t.slug).sort(), [...list].sort());
+  assert.ok(list.includes("sakasegawa"), "既存の /area/sakasegawa/ を消さない");
+  assert.equal(real.published.length + real.preview.length, master.towns.filter((t) => townQualifies(t, master)).length);
+  const tmp = path.join(os.tmpdir(), `publish-test-${process.pid}.json`);
+  fs.writeFileSync(tmp, JSON.stringify({ published: ["oaza-tamase"] }));
+  assert.throws(() => publishedTowns(master, tmp), /公開条件/);
+  fs.writeFileSync(tmp, JSON.stringify({ published: ["no-such-town"] }));
+  assert.throws(() => publishedTowns(master, tmp), /マスタにありません/);
+  fs.unlinkSync(tmp);
+});

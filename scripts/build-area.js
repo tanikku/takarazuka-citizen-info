@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { layout, escapeHtml, icon, adsAllowedFor } from "./templates.js";
+import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, jpDate, jpMonthEnd } from "./lib/area-master.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -328,9 +329,11 @@ ${areas.map(areaCard).join("\n")}
   });
 }
 
-function areaIndexPage(districts) {
+function areaIndexPage(districts, masterHtml = "") {
   const title = "まちカルテ｜宝塚市の町丁目別 生活情報｜宝塚Today";
-  const description = "宝塚市の町丁目ごとに、ごみ収集日・学校区・投票所・子育て施設・防災などの生活情報を、公的な情報をもとにまとめた「まちカルテ」の一覧です。";
+  const description = masterHtml
+    ? "宝塚市の全町丁目（281）の世帯数・人口と、町名ごとのごみ収集日・町内の公園・避難所を、宝塚市の公開資料をもとにまとめた「まちカルテ」の一覧です。"
+    : "宝塚市の町丁目ごとに、ごみ収集日・学校区・投票所・子育て施設・防災などの生活情報を、公的な情報をもとにまとめた「まちカルテ」の一覧です。";
   const crumbs = [
     { name: "宝塚Today", path: "/" },
     { name: "まちカルテ", path: AREA_ROOT_PATH },
@@ -339,8 +342,9 @@ function areaIndexPage(districts) {
 <div class="page-content">
 <h1>まちカルテ｜宝塚市の町丁目別 生活情報</h1>
 <div class="machi-karte-banner"><img src="/img/${BANNER_FILE}" alt="宝塚Today まちカルテ。宝塚市の町丁目別の生活情報をまとめた案内バナー" width="1200" height="630"></div>
-<p class="lead">お住まいの町丁目のごみ収集日、学校区、投票所、子育て施設、AED、公園、防災・避難所などを1ページで確認できます。掲載している町丁目は順次追加します。</p>
+<p class="lead">${masterHtml ? "宝塚市の町名ごとに、町丁目別の世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。学校区・投票所・子育て施設などをまとめた詳しいページは、いまは逆瀬川1丁目だけです。ページは内容を確かめたものから順に追加します。" : "お住まいの町丁目のごみ収集日、学校区、投票所、子育て施設、AED、公園、防災・避難所などを1ページで確認できます。掲載している町丁目は順次追加します。"}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
+${masterHtml}
 ${districts
   .map(
     ({ district, areas }) => `<section class="guide-section">
@@ -358,7 +362,61 @@ ${areas.map(areaCard).join("\n")}
     canonicalUrl: `${SITE_URL}${AREA_ROOT_PATH}`,
     structuredData: [webPageLd({ name: "まちカルテ｜宝塚市の町丁目別 生活情報", description, pagePath: AREA_ROOT_PATH }), breadcrumbItems(crumbs)],
     adsAllowed: adsAllowedFor({ category: "", pathname: AREA_ROOT_PATH }),
+    extraScripts: masterHtml ? ["/js/area-search.js"] : [],
   });
+}
+
+// 町丁目マスタから作る町名ページ（S1）。詳しいまちカルテ（data/areas）がある町では、そのカードも載せる
+function townPage(master, town, detailAreas, noindex = false) {
+  const pagePath = townPath(town);
+  const title = `宝塚市${town.town}の生活情報｜世帯数・人口・ごみ収集日・公園・避難所｜まちカルテ｜宝塚Today`;
+  const description = townDescription(master, town);
+  const crumbs = [
+    { name: "宝塚Today", path: "/" },
+    { name: "まちカルテ", path: AREA_ROOT_PATH },
+    { name: town.town, path: pagePath },
+  ];
+  const bodyHtml = `${breadcrumbNav(crumbs)}
+<div class="page-content">
+<h1>宝塚市${escapeHtml(town.town)}｜まちカルテ</h1>
+<p class="lead">${escapeHtml(description)}</p>
+<p class="updated-at">データ確認日：${escapeHtml(jpDate(master.generatedAt))}</p>
+<div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
+${townSectionsHtml(master, town, { section, detailCards: detailAreas.map(areaCard).join("\n") })}
+<section class="guide-section">
+<h2>${icon("newspaper")}関連リンク</h2>
+<div class="related-links">
+<a href="${AREA_ROOT_PATH}">まちカルテ（宝塚市の町名一覧）→</a>
+<a href="/category/kurashi/gomi-guide">宝塚市のごみ出しガイド →</a>
+<a href="/category/bosai/guide">宝塚市の防災ガイド →</a>
+</div>
+</section>
+</div>`;
+  return layout({
+    title,
+    description,
+    bodyHtml,
+    canonicalUrl: `${SITE_URL}${pagePath}`,
+    structuredData: [webPageLd({ name: `宝塚市${town.town}｜まちカルテ`, description, pagePath, dateModified: master.generatedAt }), breadcrumbItems(crumbs)],
+    adsAllowed: adsAllowedFor({ category: "", pathname: pagePath }),
+    noindex,
+  });
+}
+
+function masterIndexHtml(master, published) {
+  const units = master.towns.flatMap((t) => t.units);
+  const s = master.sources;
+  return `<section class="guide-section" id="all-areas">
+<h2>${icon("building")}宝塚市の町名一覧（${master.towns.length}町名・${units.length}町丁目）</h2>
+<p>宝塚市の住民基本台帳による町丁・字別人口の表に載っている町丁目と字（${escapeHtml(jpMonthEnd(s.population.asOf))}時点）を、すべて載せています。町名のリンク先で、町丁目ごとの世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。町名ごとのページは、内容を確かめたものから順に公開しています。リンクのない町名は、まだページを公開していないか、ごみの収集日などを市の資料で町名から確認できなかった町名です。</p>
+<div id="area-filter-box" hidden>
+<label for="area-filter" style="display:block;font-weight:bold;margin:0.75rem 0 0.25rem;">町名で絞り込む</label>
+<input type="search" id="area-filter" placeholder="例：逆瀬川、中山桜台、仁川" autocomplete="off" style="width:100%;max-width:24rem;padding:0.5rem;font-size:1rem;">
+<p id="area-filter-status" role="status" aria-live="polite" style="min-height:1.2em;"></p>
+</div>
+${indexTableHtml(master, new Set(published.map((t) => t.slug)))}
+<p class="source-note">出典：<a href="${escapeHtml(s.population.pageUrl)}" target="_blank" rel="noopener">${escapeHtml(s.population.name)}</a>（${escapeHtml(jpMonthEnd(s.population.asOf))}時点。数値が極めて少ない地区は市が非公表）、<a href="${escapeHtml(s.garbage.url)}" target="_blank" rel="noopener">${escapeHtml(s.garbage.name)}</a>（${escapeHtml(s.garbage.fiscalYear ?? "")}年度）。市全体：${escapeHtml(master.total.households.toLocaleString("ja-JP"))}世帯・${escapeHtml(master.total.population.toLocaleString("ja-JP"))}人</p>
+</section>`;
 }
 
 function writePublic(urlPath, html) {
@@ -397,25 +455,49 @@ function main() {
     districtMap.get(area.district.slug).areas.push(area);
   }
   const districts = [...districtMap.values()];
+  const master = loadMaster();
+  // 段階公開：publish.json の町名だけを出す。AREA_PREVIEW_ALL=1 のときは残りも確認用に生成する（noindex、サイトマップ・検索・一覧のリンクには載せない）
+  const { published, preview } = master ? publishedTowns(master) : { published: [], preview: [] };
+  const previewAll = process.env.AREA_PREVIEW_ALL === "1";
+  const publishedSlugs = new Set(published.map((t) => t.slug));
 
   fs.mkdirSync(path.join(PUBLIC_DIR, "img"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "assets", BANNER_FILE), path.join(PUBLIC_DIR, "img", BANNER_FILE));
-  writePublic(AREA_ROOT_PATH, areaIndexPage(districts));
+  if (master) fs.copyFileSync(path.join(ROOT, "assets", "area-search.js"), path.join(PUBLIC_DIR, "js", "area-search.js"));
+  writePublic(AREA_ROOT_PATH, areaIndexPage(districts, master ? masterIndexHtml(master, published) : ""));
   const sitemapEntries = [];
   const searchEntries = [
     {
       title: "まちカルテ｜宝塚市の町丁目別 生活情報",
-      description: "宝塚市の町丁目ごとに、ごみ収集日・学校区・投票所・子育て施設・防災などの生活情報をまとめた一覧です。",
+      description: master ? "宝塚市の全町丁目の世帯数・人口と、町名ごとのごみ収集日・町内の公園・避難所をまとめた一覧です。" : "宝塚市の町丁目ごとに、ごみ収集日・学校区・投票所・子育て施設・防災などの生活情報をまとめた一覧です。",
       category: "まちカルテ",
       keywords: "まちカルテ 町丁目 生活情報",
       url: AREA_ROOT_PATH,
     },
   ];
-  const latest = areas.map((a) => a.verifiedAt).sort().at(-1);
+  const latest = [...areas.map((a) => a.verifiedAt), ...(master ? [master.generatedAt] : [])].sort().at(-1);
   sitemapEntries.push({ path: AREA_ROOT_PATH, lastmod: latest });
+  if (previewAll) {
+    for (const town of preview) writePublic(townPath(town), townPage(master, town, areas.filter((a) => a.district.slug === town.slug), true));
+  }
+  for (const town of published) {
+    const detailAreas = areas.filter((a) => a.district.slug === town.slug);
+    writePublic(townPath(town), townPage(master, town, detailAreas));
+    sitemapEntries.push({ path: townPath(town), lastmod: master.generatedAt });
+    searchEntries.push({
+      title: `宝塚市${town.town}｜まちカルテ`,
+      description: townDescription(master, town),
+      category: "まちカルテ",
+      keywords: [town.town, ...town.units.map((u) => u.name), "まちカルテ 人口 世帯数 ごみ 収集日 公園 避難所"].join(" "),
+      url: townPath(town),
+    });
+  }
   for (const { district, areas: districtAreas } of districts) {
-    writePublic(districtPath(district), districtPage(district, districtAreas));
-    sitemapEntries.push({ path: districtPath(district), lastmod: districtAreas.map((a) => a.verifiedAt).sort().at(-1) });
+    // 町丁目マスタの町名ページがある町では、従来の町名一覧ページは作らない（同じURLを町名ページが引き継ぐ）
+    if (!publishedSlugs.has(district.slug)) {
+      writePublic(districtPath(district), districtPage(district, districtAreas));
+      sitemapEntries.push({ path: districtPath(district), lastmod: districtAreas.map((a) => a.verifiedAt).sort().at(-1) });
+    }
     for (const area of districtAreas) {
       writePublic(areaPath(area), areaPage(area));
       sitemapEntries.push({ path: areaPath(area), lastmod: area.verifiedAt });
@@ -444,7 +526,7 @@ function main() {
   }
   updateSitemap(sitemapEntries);
   updateSearchIndex(searchEntries);
-  console.log(`まちカルテ: ${areas.length}町丁目 / ${districts.length}地区 / sitemap +${sitemapEntries.length} / search-index +${searchEntries.length}`);
+  console.log(`まちカルテ: 詳細${areas.length}町丁目 / 町丁目マスタ ${master ? master.towns.flatMap((t) => t.units).length : 0}件・町名ページ 公開${published.length}件（公開条件を満たす残り${preview.length}件は${previewAll ? "確認用に生成" : "未生成"}） / sitemap +${sitemapEntries.length} / search-index +${searchEntries.length}`);
 }
 
 main();

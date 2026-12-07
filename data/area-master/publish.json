@@ -1,0 +1,21 @@
+{
+  "_comment": "まちカルテ町名ページの段階公開リスト（2026-12 PM決定）。ここに載せた町名だけを本番に出す。載せる町名は、人口・ごみ収集日・町内の公園か避難所がそろう町（townQualifies）であること。残りはローカルで AREA_PREVIEW_ALL=1 のときだけ確認用に生成する（noindex・サイトマップと検索に載せない）",
+  "stage": 1,
+  "published": [
+    "sakasegawa",
+    "nakayama-sakuradai",
+    "isoshi",
+    "sumiregaoka",
+    "yamatedai-nishi",
+    "kohama",
+    "gotenyama",
+    "takatsukasa",
+    "mefu",
+    "kiyoshikojin",
+    "akura-minami",
+    "nigawa-kita",
+    "hibarigaoka",
+    "suehirocho",
+    "nakasuji"
+  ]
+}

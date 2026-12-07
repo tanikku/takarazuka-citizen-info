@@ -28,6 +28,8 @@ export const AD_CONFIG = JSON.parse(
 export function adsAllowedFor({ category = "", pathname = "" }) {
   if (AD_CONFIG.excludedCategories.includes(category)) return false;
   if (AD_CONFIG.excludedPaths.includes(pathname)) return false;
+  // 配下のページをまとめて除外する（例：/area/ はまちカルテ全体。2026-12 PM決定）
+  if ((AD_CONFIG.excludedPathPrefixes ?? []).some((prefix) => pathname.startsWith(prefix))) return false;
   return true;
 }
 
