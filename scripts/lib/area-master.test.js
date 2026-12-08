@@ -108,3 +108,15 @@ test("避難所一覧：表ごとの列の違い・区分・セル内の改行�
   assert.deepEqual([b.name, b.type, b.district, b.flood, b.landslide], ["特別養護老人ホーム ケアホーム 中山ちどり", "福祉避難所", null, "〇", "〇"], "セル内の改行で名前を切らない・地区を引き継がない");
   assert.deepEqual([c.name, c.type, c.district, c.flood, c.landslide], ["末広中央公園", "避難地", null, "×", "〇"], "電話の列がない表でも列を取り違えない");
 });
+
+test("都市公園条例：本則の別表第1の表だけを、名称の語で絞らずに読む（附則の改正前の位置・森・庭園。2026-12 不具合の再発防止）", async () => {
+  const { parseParks } = await import("../update-area-master.js");
+  const html = `<p>附則 ただし、別表第1の改正規定（「</p><table><tr><td>山手台北公園</td><td>宝塚市切畑字長尾山7番918</td></tr></table><p>」を…）</p>
+<p>別表第1 <span>(第3条関係)</span></p><table><tr><td>逆瀬川1丁目公園</td><td>宝塚市逆瀬川1丁目12番4</td></tr>
+<tr><td>北雲雀きずきの森</td><td>宝塚市切畑字長尾山1番165</td></tr>
+<tr><td>宝塚文化芸術センター庭園</td><td>宝` + String.fromCharCode(0xfa10) + `市武庫川町1030番</td></tr>
+<tr><td>名称</td><td>位置</td></tr><tr><td>第1条</td><td>この条例は</td><td>3列目</td></tr></table>
+<p>別表第2</p><table><tr><td>有料施設</td><td>宝塚市末広町1番</td></tr></table>`;
+  const parks = parseParks(html, ["逆瀬川1丁目", "切畑字長尾山", "武庫川町"]);
+  assert.deepEqual(parks.map((p) => [p.name, p.unit]), [["逆瀬川1丁目公園", "逆瀬川1丁目"], ["北雲雀きずきの森", "切畑字長尾山"], ["宝塚文化芸術センター庭園", "武庫川町"]]);
+});

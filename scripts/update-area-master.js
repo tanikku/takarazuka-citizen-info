@@ -163,13 +163,21 @@ export function unitForAddress(address, unitNames) {
   return hits[0] ?? null;
 }
 
+// 都市公園条例の別表は「名称｜位置」の2列の表。名称の語（公園・緑地など）では絞らず、2列で位置が「宝塚市」で始まる行をすべて読む
+// （名称に「森」「庭園」などを含む公園を落とさないため。2026-12 不具合の再発防止）
 export async function loadParks(unitNames) {
-  const cells = textCells(await fetchText(SOURCES.parks));
+  return parseParks(await fetchText(SOURCES.parks), unitNames);
+}
+export function parseParks(page, unitNames) {
+  // 読むのは本則の「別表第1（第3条関係）」の表だけ。附則には改正前後の位置を並べた表があり、過去の位置を拾ってしまうため除く（2026-12 不具合の再発防止）
+  const head = page.match(/別表第1(?:\s|<[^>]*>)*\(第3条関係\)/);
+  if (!head) throw new Error("都市公園条例の「別表第1（第3条関係）」が見つかりません");
+  const end = page.indexOf("別表第2", head.index);
+  const body = page.slice(head.index, end < 0 ? undefined : end);
   const parks = [];
-  for (let i = 1; i < cells.length; i++) {
-    if (cells[i].startsWith("宝塚市") && /公園|広場|緑地|墓園/.test(cells[i - 1]) && cells[i - 1].length < 30) {
-      parks.push({ name: cells[i - 1], address: cells[i].replace(/^宝塚市/, ""), unit: unitForAddress(cells[i], unitNames) });
-    }
+  for (const tr of body.matchAll(/<tr[\s\S]*?<\/tr>/g)) {
+    const cells = [...tr[0].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((c) => cellText(c[1]));
+    if (cells.length === 2 && cells[1].startsWith("宝塚市")) parks.push({ name: cells[0], address: cells[1].replace(/^宝塚市/, ""), unit: unitForAddress(cells[1], unitNames) });
   }
   return parks;
 }
