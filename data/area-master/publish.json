@@ -1,6 +1,6 @@
 {
   "_comment": "まちカルテ町名ページの段階公開リスト（2026-12 PM決定）。ここに載せた町名だけを本番に出す。載せる町名は、人口・ごみ収集日・町内の公園か避難所がそろう町（townQualifies）であること。残りはローカルで AREA_PREVIEW_ALL=1 のときだけ確認用に生成する（noindex・サイトマップと検索に載せない）",
-  "stage": 3,
+  "stage": 4,
   "published": [
     "sakasegawa",
     "nakayama-sakuradai",
@@ -62,6 +62,25 @@
     "nagaodai",
     "hibarigaoka-yamate",
     "yamamoto-higashi",
-    "nakanocho"
+    "nakanocho",
+    "maitani",
+    "minamiguchi",
+    "miyukicho",
+    "yamamoto-naka",
+    "yamamoto-nishi",
+    "yayoicho",
+    "aobadai",
+    "umenocho",
+    "goshonomaecho",
+    "taiseicho",
+    "nakayamadai",
+    "nigawa-uguisudai",
+    "nigawadai",
+    "hanayashiki-matsugaoka",
+    "fukuicho",
+    "mefu-jiyugaoka",
+    "yumotocho",
+    "nakasu",
+    "nigawa-takadai"
   ]
 }
