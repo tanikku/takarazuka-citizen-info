@@ -1,5 +1,6 @@
 // 町丁目マスタ（まちカルテ S1）を宝塚市の公開資料から作り直す手動ツール。ビルドでは実行しない（ネットワークを使うため）。
 // 実行: node scripts/update-area-master.js   → data/area-master/takarazuka.json を上書きする
+//       node scripts/update-area-master.js --dry-run   → 取得と検証だけ行い、書き込まない
 // 使う一次資料（すべて宝塚市公式）:
 //   人口・世帯数: 町丁・字別人口（住民基本台帳、Excel .xls）… 最新のシートだけを使う
 //   ごみ収集日: ごみの日カレンダー（携帯版、町名別。年度ごとに更新される）
@@ -17,7 +18,6 @@ const UA = { "User-Agent": "Mozilla/5.0 (compatible; TakarazukaToday-area-master
 
 export const SOURCES = {
   populationPage: "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html",
-  populationXls: "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/913/_cyou/cyou2611-2.xls",
   garbageTop: "https://www2.city.takarazuka.hyogo.jp/gomi/gomi_m.html",
   parks: "https://www2.city.takarazuka.hyogo.jp/reiki_int/reiki_honbun/k316RG00000525.html",
   shelters: "https://www.city.takarazuka.hyogo.jp/1013056/1001456/1002647/1001112.html",
@@ -103,16 +103,38 @@ const textCells = (html) =>
     .map((s) => s.trim())
     .filter(Boolean);
 
-async function loadPopulation() {
-  const xls = readXls(await fetchBuf(SOURCES.populationXls));
-  const [sheetName, cells] = xls[xls.length - 1];
-  const rows = [...new Set([...cells.keys()].map((k) => Number(k.split(",")[0])))].sort((a, b) => a - b);
-  const get = (r, c) => cells.get(`${r},${c}`);
-  const title = String(get(rows[0], 0) ?? "");
+// 人口のExcelは市が月ごとに差し替え、ファイル名も変わる（例：cyou2611-2.xls → cyou2612.xls）。
+// URLを固定せず、統計ページから「町丁・字別人口」のリンクを1つだけ探す。年齢別・5歳階級別など別の表は除く。
+// 候補が0件・複数・.xls以外のときは、推測で選ばずに止める
+export function findPopulationXlsLink(pageHtml, pageUrl) {
+  const links = [...pageHtml.matchAll(/<a\s[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => ({ href: m[1], text: cellText(m[2]) }));
+  const hits = links.filter((l) => /^町丁・字別人口/.test(l.text) && !/年齢|歳/.test(l.text) && /\.xlsx?$/i.test(l.href));
+  if (hits.length !== 1) throw new Error(`統計ページで「町丁・字別人口」のExcelリンクを1つに決められません（候補${hits.length}件）: ${hits.map((h) => h.text).join(" / ")}`);
+  if (!/\.xls$/i.test(hits[0].href)) throw new Error(`町丁・字別人口のファイル形式が .xls ではありません（${hits[0].href}）。読み取り器の対応が必要です`);
+  return { url: new URL(hits[0].href, pageUrl).href, text: hits[0].text };
+}
+
+// 最新のシートを選ぶ。シート名（例：2610）を年月として最大のものを選び、シートの表題の年月と一致することを確かめる
+export function pickLatestSheet(sheets) {
+  const named = sheets.filter(([name]) => /^\d{4}$/.test(name));
+  if (named.length === 0) throw new Error("年月の名前（例：2610）のシートがありません");
+  const [sheetName, cells] = named.reduce((a, b) => (Number(b[0]) > Number(a[0]) ? b : a));
+  const title = String(cells.get("0,0") ?? "");
   const tm = half(title).match(/令和(\d+)年(\d+)月末現在/);
   if (!tm) throw new Error(`人口シートの基準日を読めません: ${title}`);
-  const asOf = `${2018 + Number(tm[1])}-${String(tm[2]).padStart(2, "0")}-${new Date(2018 + Number(tm[1]), Number(tm[2]), 0).getDate()}`;
+  const yy = String(2018 + Number(tm[1]) - 2000).padStart(2, "0"), mm = String(tm[2]).padStart(2, "0");
+  if (`${yy}${mm}` !== sheetName) throw new Error(`シート名（${sheetName}）と表題の年月（${title}）が一致しません`);
+  return { sheetName, cells, title: title.trim(), asOf: `${2018 + Number(tm[1])}-${mm}-${new Date(2018 + Number(tm[1]), Number(tm[2]), 0).getDate()}` };
+}
+
+async function loadPopulation() {
+  const link = findPopulationXlsLink(await fetchText(SOURCES.populationPage), SOURCES.populationPage);
+  const { sheetName, cells, title, asOf } = pickLatestSheet(readXls(await fetchBuf(link.url)));
+  const rows = [...new Set([...cells.keys()].map((k) => Number(k.split(",")[0])))].sort((a, b) => a - b);
+  const get = (r, c) => cells.get(`${r},${c}`);
   const header = rows.find((r) => get(r, 0) === "漢字地区名");
+  const expected = ["漢字地区名", "面積", "世帯数", "人口", "男性", "女性"];
+  if (header === undefined || expected.some((h, c) => !String(get(header, c) ?? "").startsWith(h))) throw new Error("人口シートの見出し（漢字地区名・面積・世帯数・人口・男性・女性）が想定と違います");
   const units = [];
   let total = null;
   for (const r of rows.filter((r) => r > header)) {
@@ -128,7 +150,8 @@ async function loadPopulation() {
   const check = { households: total.households - sum("households"), population: total.population - sum("population") };
   if (check.households < 0 || check.population < 0) throw new Error(`合計が合いません: ${JSON.stringify(check)}`);
   if (units.some((u) => u.suppressed) === false && (check.households !== 0 || check.population !== 0)) throw new Error("秘匿なしで合計が一致しません");
-  return { sheetName, asOf, title: title.trim(), units, total, suppressedRemainder: check };
+  if (units.length < 250) throw new Error(`町丁・字の行が少なすぎます（${units.length}件）`);
+  return { sheetName, asOf, title, units, total, suppressedRemainder: check, url: link.url };
 }
 
 async function loadGarbage() {
@@ -270,7 +293,7 @@ async function main() {
     generatedAt: today,
     note: "宝塚市の公開資料から scripts/update-area-master.js で生成。手で書き換えない",
     sources: {
-      population: { name: "宝塚市「町丁・字別人口」（住民基本台帳）", url: SOURCES.populationXls, pageUrl: SOURCES.populationPage, sheet: pop.sheetName, title: pop.title, asOf: pop.asOf, retrievedAt: today, note: "数値が極めて少ない地区は市が秘匿のため空欄にしている" },
+      population: { name: "宝塚市「町丁・字別人口」（住民基本台帳）", url: pop.url, pageUrl: SOURCES.populationPage, sheet: pop.sheetName, title: pop.title, asOf: pop.asOf, retrievedAt: today, note: "数値が極めて少ない地区は市が秘匿のため空欄にしている" },
       garbage: { name: "宝塚市「ごみの日カレンダー（携帯版）」", url: SOURCES.garbageTop, fiscalYear: garbage[0]?.fiscalYear ?? null, retrievedAt: today },
       parks: { name: "宝塚市都市公園条例（別表）", url: SOURCES.parks, retrievedAt: today },
       shelters: { name: "宝塚市「宝塚市避難所・避難地等一覧」", url: SOURCES.shelters, updatedAt: shelters.updatedAt, retrievedAt: today },
@@ -285,6 +308,10 @@ async function main() {
     shelters: shelters.list,
     towns,
   };
+  if (process.argv.includes("--dry-run")) {
+    console.log(`（--dry-run：書き込みなし）人口 ${pop.url} / シート ${pop.sheetName} / 基準日 ${pop.asOf} / 町丁・字 ${pop.units.length}件 / 市全体 ${pop.total.households}世帯・${pop.total.population}人`);
+    return;
+  }
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(data, null, 1) + "\n");
   const nGarbage = units.filter((u) => u.garbage.length > 0).length;

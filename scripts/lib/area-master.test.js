@@ -120,3 +120,30 @@ test("都市公園条例：本則の別表第1の表だけを、名称の語で�
   const parks = parseParks(html, ["逆瀬川1丁目", "切畑字長尾山", "武庫川町"]);
   assert.deepEqual(parks.map((p) => [p.name, p.unit]), [["逆瀬川1丁目公園", "逆瀬川1丁目"], ["北雲雀きずきの森", "切畑字長尾山"], ["宝塚文化芸術センター庭園", "武庫川町"]]);
 });
+
+test("人口Excel：統計ページから「町丁・字別人口」のリンクだけを選び、決められなければ止める", async () => {
+  const { findPopulationXlsLink } = await import("../update-area-master.js");
+  const page = "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html";
+  const link = (href, text) => `<a href="${href}" target="_blank">${text}</a>`;
+  const base = [
+    link("../../../_res/x/_doutai/doutai-nenn.xlsx", "人口動態（年別）（平成15年から） （Excel 18.6 KB）"),
+    link("../../../_res/x/_tukibetu/tukibetusuikei2611.xlsx", "月別推計人口（平成7年1月から） （Excel 33.2 KB）"),
+    link("../../../_res/x/_nenrei/nenrei2612.xls", "年齢（1歳階級）別人口（令和7年1月から） （Excel 436.0 KB）"),
+    link("../../../_res/x/_5sai/5sai2612.xls", "町丁・字別年齢（5歳階級）別人口（令和7年1月から） （Excel）"),
+  ];
+  const ok = [...base, link("../../../_res/x/_cyou/cyou2612.xls", "町丁・字別人口（令和7年1月から） （Excel 647.5 KB）")].join("\n");
+  assert.equal(findPopulationXlsLink(ok, page).url, "https://www.city.takarazuka.hyogo.jp/_res/x/_cyou/cyou2612.xls", "ファイル名が変わってもリンクの名前で見つける");
+  assert.throws(() => findPopulationXlsLink(base.join("\n"), page), /候補0件/, "リンクがなければ止める（URLを推測しない）");
+  assert.throws(() => findPopulationXlsLink(ok + link("../../../_res/x/_cyou/old.xls", "町丁・字別人口（令和5年・6年）"), page), /候補2件/, "候補が複数なら止める");
+  assert.throws(() => findPopulationXlsLink([...base, link("../../../_res/x/_cyou/cyou2701.xlsx", "町丁・字別人口（令和7年1月から）")].join("\n"), page), /\.xls ではありません/, "形式が変わったら止める");
+});
+
+test("人口Excel：最新のシートを選び、シート名と表題の年月が合わなければ止める", async () => {
+  const { pickLatestSheet } = await import("../update-area-master.js");
+  const sheet = (name, title) => [name, new Map([["0,0", title]])];
+  const r = pickLatestSheet([sheet("2610", "宝塚市住民基本台帳人口（令和8年10月末現在）"), sheet("2611", "宝塚市住民基本台帳人口（令和８年１１月末現在）"), sheet("2509", "宝塚市住民基本台帳人口（令和7年9月末現在）")]);
+  assert.equal(r.sheetName, "2611");
+  assert.equal(r.asOf, "2026-11-30");
+  assert.throws(() => pickLatestSheet([sheet("2611", "宝塚市住民基本台帳人口（令和8年10月末現在）")]), /一致しません/);
+  assert.throws(() => pickLatestSheet([sheet("Sheet1", "x")]), /シートがありません/);
+});
