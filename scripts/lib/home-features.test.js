@@ -453,3 +453,14 @@ test("/photo の一覧は縮小版を表示して元画像へリンクし、最�
   assert.ok(imgs[0].includes('fetchpriority="high"') && !imgs[0].includes('loading="lazy"'));
   for (const img of imgs.slice(1)) assert.ok(img.includes('loading="lazy"') && !img.includes("fetchpriority"), img);
 });
+
+test("トップのまちカルテの入口：件数はデータから入れ、主リンクは「自分の町を調べる」（/area/）。ほかの3つの入口は変えない", () => {
+  const html = home({ areaStats: { units: 281, publishedTowns: 80 } });
+  const row = html.slice(html.indexOf('<nav class="pillar-row"'), html.indexOf("</nav>", html.indexOf('<nav class="pillar-row"'))).replace(/<wbr>/g, "");
+  assert.ok(row.includes('<p class="pillar-desc">全281町丁目の人口・世帯数と、80町名のごみ収集日・公園・避難所を確認できます</p>'));
+  assert.ok(row.includes('<a class="pillar-main" href="/area/"><span class="pillar-label">自分の町を調べる</span>'));
+  assert.ok(!row.includes("学校区"), "未公開の学校区を入口でうたわない");
+  for (const d of ["ゴミ・手続き・子育ての情報をまとめています", "実際に歩いた写真と観光ガイドをまとめています", "統計や議会の動きから宝塚を読み解きます"]) assert.ok(row.includes(`<p class="pillar-desc">${d}</p>`), d);
+  const links = [...row.matchAll(/<a class="(?:pillar-main|pillar-sub)" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(links, ["/category/kurashi", "/category/kosodate/guide", "/area/", "/area/sakasegawa/", "/category/kanko", "/photo", "/jitsuryoku", "/category/shigikai"]);
+});

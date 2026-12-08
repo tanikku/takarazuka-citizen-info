@@ -787,8 +787,18 @@ const pillarText = (text) => text.split("|").map((part) => escapeHtml(part).repl
 
 // 正式A案：見出し「宝塚Todayの4つの入口」。各カードは主リンク（大きく・カード全体が押せる）と補助リンク（控えめ）の2つ。
 // 主リンクの押せる範囲はカード全体に広げ（CSS）、補助リンクはその上に重ねる。リンクは入れ子にしない
-function pillarPanel() {
-  const cards = PILLAR_ITEMS.map((p) => {
+// まちカルテの入口だけ、町丁目マスタの件数から文言を作る（数字は手書きしない）。件数が無いときは従来の文言のまま
+function pillarItems(areaStats) {
+  if (!areaStats) return PILLAR_ITEMS;
+  return PILLAR_ITEMS.map((p) => (p.title === "まちカルテ" ? {
+    ...p,
+    desc: `全${areaStats.units}町丁目の|人口・世帯数と、|${areaStats.publishedTowns}町名の|ごみ収集日・公園・|避難所を確認できます`,
+    links: [{ href: "/area/", label: "自分の町を|調べる" }, p.links[1]],
+  } : p));
+}
+
+function pillarPanel(areaStats = null) {
+  const cards = pillarItems(areaStats).map((p) => {
     const [main, sub] = p.links;
     return `<div class="pillar-card">
 <p class="pillar-tag">${escapeHtml(p.tag)}</p>
@@ -879,7 +889,7 @@ ${notices}
 </div>`;
 }
 
-export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedArticles, ranking, weather, todayCounts, fieldReportPhoto, dateLabel, siteUrl, hasGianPage = false, activeNotices = [], gikaiNotices = [], latestEpisode = null, seriesPrevious = [] }) {
+export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedArticles, ranking, weather, todayCounts, fieldReportPhoto, dateLabel, siteUrl, hasGianPage = false, activeNotices = [], gikaiNotices = [], latestEpisode = null, seriesPrevious = [], areaStats = null }) {
   // 同じ記事を「注目・新着ニュース」「市議会情報」「新着記事」で重ねて出さない。上の枠から順に表示済みを除く
   // （注目枠は選定側で決まるので、重複を避けるために古い記事が繰り上がることはない。市議会情報は次の新しい市議会記事が出る）
   const explainerPanel = editorExplainerPanel(publishedArticles.find((a) => a.slug === EDITOR_EXPLAINER_SLUG));
@@ -898,7 +908,7 @@ export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedA
 ${searchBoxPanel()}
 ${quickAccessPanel()}
 ${weatherStrip(weather)}
-${pillarPanel()}
+${pillarPanel(areaStats)}
 ${featureCards(fieldReportPhoto, latestEpisode)}
 <div class="grid-2">
   <div class="col-main">

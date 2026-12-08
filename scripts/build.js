@@ -45,6 +45,7 @@ import { loadZaiseiKessan } from "./lib/zaisei-kessan.js";
 import { pickFieldReportPhoto, isRankingFresh, buildFieldReportGallery } from "./lib/home-features.js";
 import { validateExplainerImage, availableExplainerImage } from "./lib/explainer-image.js";
 import { selectHomeNews, jstDateKey } from "./lib/home-news.js";
+import { loadMaster, publishedTowns } from "./lib/area-master.js";
 import { loadFeature, jitsuryokuFeaturePage, FEATURE_POSE_FILES } from "./lib/jitsuryoku-feature.js";
 import { loadEpisodes, selectEpisodes, resolveNow, resolveApproverKey, episodePage, episodeListHtml, episodeDate, latestEpisodeNotice } from "./lib/series-episodes.js";
 
@@ -77,12 +78,19 @@ const RANKING_READY_THRESHOLD = 5;
 const HOMEPAGE_FEATURE_SCORES = new Set(["S", "A"]);
 
 // サイト自体のお知らせ（新機能追加等）。公式ニュース記事とは別枠で「今日の宝塚トピック」に一時的に表示する。untilを過ぎると自動的に消える
+// トップの「まちカルテ」入口に出す件数（町丁目マスタと publish.json から数える）。マスタが無ければ従来の文言にする
+function homeAreaStats() {
+  const master = loadMaster();
+  if (!master) return null;
+  return { units: master.towns.reduce((n, t) => n + t.units.length, 0), publishedTowns: publishedTowns(master).published.length };
+}
+
 const SITE_NOTICES = [
   { text: "「吹奏楽コンクールガイド」を追加しました", href: "/category/kyoiku/suisougaku-guide", until: "2026-07-19" },
   { text: "「宝塚おでかけガイド」を追加しました（手塚治虫記念館・中山寺・清荒神清澄寺など）", href: "/category/kanko", until: "2026-07-30" },
   { text: "サイト内検索を追加しました。ページ上部の検索窓からキーワードで探せます", href: "/search", until: "2026-08-06" },
   { text: "おでかけガイドに6ページ追加（宝塚北SA・武田尾温泉・宝塚温泉・廃線ハイキング・あいあいパーク・ダリア園）", href: "/category/kanko", until: "2026-08-07" },
-  { text: "市議会「議案採決一覧」に令和8年第3回定例会（9月）を追加しました。9月1日議決分を掲載中で、会期中に順次更新します", href: "/category/shigikai/gian", until: "2026-09-15" },
+  { text: "市議会「議案採決一覧」に令和8年第3回定例会（9月）を追加しました。9月1日議決分を掲載中で、会期中に順次更新します", href: "/category/shigikai/gian", until: "2026-09-15" },  { text: "「まちカルテ」に宝塚市の全281町丁目の人口・世帯数の一覧を載せました。80町名は、町名ごとのページでごみの収集日・町内の公園・避難所まで確認できます", href: "/area/", until: "2026-12-16" },
 ];
 
 // 市議会の日程などの案内。サイト自体のお知らせではなく市議会についての情報なので、「市議会情報」の枠に出す（until を過ぎると自動的に消える）。
@@ -573,6 +581,7 @@ function main() {
       gikaiNotices,
       latestEpisode,
       seriesPrevious,
+      areaStats: homeAreaStats(),
     }),
   );
 

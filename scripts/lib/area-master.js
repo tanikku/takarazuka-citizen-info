@@ -199,7 +199,7 @@ export function townDescription(master, town) {
 export function indexTableHtml(master, publishedSlugs) {
   const rows = master.towns.map((t) => {
     const f = townFacts(master, t);
-    const name = publishedSlugs.has(t.slug) ? `<a href="${escapeHtml(townPath(t))}">${escapeHtml(t.town)}</a>` : escapeHtml(t.town);
+    const name = publishedSlugs.has(t.slug) ? `<a class="area-town-link" href="${escapeHtml(townPath(t))}">${escapeHtml(t.town)}<span class="area-town-arrow" aria-hidden="true">›</span></a>` : escapeHtml(t.town);
     const units = t.units.length > 1 || t.units[0].chome !== null ? t.units.map((u) => (u.chome === null ? u.name : `${u.chome}丁目`)).join("・") : "—";
     const q = [t.town, ...t.units.map((u) => u.name)].join(" ");
     const garbage = publishedSlugs.has(t.slug)

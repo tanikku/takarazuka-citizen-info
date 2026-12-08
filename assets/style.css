@@ -2027,6 +2027,42 @@ html[data-theme="dark"] .point-box-plain .point-box-title {
 }
 
 /* まちカルテのトップ（/area/）のバナー。文字入り画像なのでトリミングせず全体を表示する */
+/* まちカルテ一覧（/area/）：ページを公開している町名だけをリンクに見せる（2026-12-09）。
+   色だけに頼らず、太字・下線・「›」でも見分けられるようにする。リンクのない町名は通常の文字のまま */
+.area-town-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--ah-maroon);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.area-town-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.area-town-arrow {
+  font-size: 1.15em;
+  line-height: 1;
+}
+
+.area-link-guide {
+  padding: 0.5rem 0.75rem;
+  border-left: 3px solid var(--ah-maroon);
+  background: var(--accent-soft);
+}
+
+/* スマートフォンでは指で押しやすい高さにする */
+@media (max-width: 767px) {
+  .area-town-link {
+    min-height: 44px;
+  }
+}
+
 .machi-karte-banner {
   margin: 10px 0 12px;
 }

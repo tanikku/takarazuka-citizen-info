@@ -147,3 +147,20 @@ test("人口Excel：最新のシートを選び、シート名と表題の年月
   assert.throws(() => pickLatestSheet([sheet("2611", "宝塚市住民基本台帳人口（令和8年10月末現在）")]), /一致しません/);
   assert.throws(() => pickLatestSheet([sheet("Sheet1", "x")]), /シートがありません/);
 });
+
+test("一覧の町名リンク：公開している町名だけをリンク（えんじ色の太字・下線・矢印のクラス）にし、ほかの町名はリンクに見せない", async () => {
+  const { publishedTowns, indexTableHtml, townPath } = await import("./area-master.js");
+  const master = loadMaster();
+  const { published } = publishedTowns(master);
+  const slugs = new Set(published.map((t) => t.slug));
+  const html = indexTableHtml(master, slugs);
+  const links = [...html.matchAll(/<a class="area-town-link" href="([^"]+)">([^<]+)<span class="area-town-arrow" aria-hidden="true">›<\/span><\/a>/g)];
+  assert.equal(links.length, published.length);
+  assert.deepEqual(links.map((m) => m[1]).sort(), published.map((t) => townPath(t)).sort());
+  const rows = html.split("\n").filter((l) => l.startsWith("<tr data-q="));
+  assert.equal(rows.length, master.towns.length);
+  const unlinked = rows.filter((r) => !r.includes('class="area-town-link"'));
+  assert.equal(unlinked.length, master.towns.length - published.length);
+  for (const r of unlinked) assert.ok(!/^<tr data-q="[^"]*"><td[^>]*><a /.test(r), "未公開の町名をリンクにしない");
+  for (const t of master.towns) assert.ok(html.includes(`<tr data-q="${[t.town, ...t.units.map((u) => u.name)].join(" ")}">`), `絞り込みの data-q は従来どおり：${t.town}`);
+});

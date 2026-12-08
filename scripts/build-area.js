@@ -409,6 +409,7 @@ function masterIndexHtml(master, published) {
   return `<section class="guide-section" id="all-areas">
 <h2>${icon("building")}宝塚市の町名一覧（${master.towns.length}町名・${units.length}町丁目）</h2>
 <p>宝塚市の住民基本台帳による町丁・字別人口の表に載っている町丁目と字（${escapeHtml(jpMonthEnd(s.population.asOf))}時点）を、すべて載せています。町名のリンク先で、町丁目ごとの世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。町名ごとのページは、内容を確かめたものから順に公開しています。リンクのない町名は、まだページを公開していないか、ごみの収集日などを市の資料で町名から確認できなかった町名です。</p>
+<p class="area-link-guide">${published.length}町名は、町名をクリックすると詳しい生活情報（ごみの収集日・町内の公園・避難所など）を確認できます。太字で下線と「›」が付いた町名がリンクです。</p>
 <div id="area-filter-box" hidden>
 <label for="area-filter" style="display:block;font-weight:bold;margin:0.75rem 0 0.25rem;">町名で絞り込む</label>
 <input type="search" id="area-filter" placeholder="例：逆瀬川、中山桜台、仁川" autocomplete="off" style="width:100%;max-width:24rem;padding:0.5rem;font-size:1rem;">
