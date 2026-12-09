@@ -1,0 +1,1961 @@
+{
+ "generatedAt": "2026-12-09",
+ "note": "町丁目マスタの人口と同じ月のシートから、総数・0〜14歳（0-4・5-9・10-14歳の合計）・65歳以上（表の「再掲65以上」）を取り出したもの。空欄（市の秘匿）は null のまま",
+ "source": {
+  "name": "宝塚市「町丁・字別年齢（5歳階級）別人口」（住民基本台帳）",
+  "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/913/_5sai/5sai2612.xls",
+  "pageUrl": "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html",
+  "sheet": "2610",
+  "title": "宝塚市 町別年齢(５歳階級)人口 (令和8年10月末現在)",
+  "asOf": "2026-10-31",
+  "retrievedAt": "2026-12-09"
+ },
+ "units": [
+  {
+   "name": "青葉台1丁目",
+   "sourceName": "青葉台１丁目",
+   "total": 551,
+   "age0to14": 39,
+   "age65plus": 249
+  },
+  {
+   "name": "青葉台2丁目",
+   "sourceName": "青葉台２丁目",
+   "total": 516,
+   "age0to14": 48,
+   "age65plus": 183
+  },
+  {
+   "name": "安倉北1丁目",
+   "sourceName": "安倉北１丁目",
+   "total": 224,
+   "age0to14": 16,
+   "age65plus": 80
+  },
+  {
+   "name": "安倉北2丁目",
+   "sourceName": "安倉北２丁目",
+   "total": 688,
+   "age0to14": 79,
+   "age65plus": 214
+  },
+  {
+   "name": "安倉北3丁目",
+   "sourceName": "安倉北３丁目",
+   "total": 660,
+   "age0to14": 44,
+   "age65plus": 234
+  },
+  {
+   "name": "安倉北4丁目",
+   "sourceName": "安倉北４丁目",
+   "total": 27,
+   "age0to14": 4,
+   "age65plus": 13
+  },
+  {
+   "name": "安倉北5丁目",
+   "sourceName": "安倉北５丁目",
+   "total": 595,
+   "age0to14": 221,
+   "age65plus": 14
+  },
+  {
+   "name": "安倉中1丁目",
+   "sourceName": "安倉中１丁目",
+   "total": 367,
+   "age0to14": 23,
+   "age65plus": 116
+  },
+  {
+   "name": "安倉中2丁目",
+   "sourceName": "安倉中２丁目",
+   "total": 625,
+   "age0to14": 86,
+   "age65plus": 135
+  },
+  {
+   "name": "安倉中3丁目",
+   "sourceName": "安倉中３丁目",
+   "total": 431,
+   "age0to14": 45,
+   "age65plus": 155
+  },
+  {
+   "name": "安倉中4丁目",
+   "sourceName": "安倉中４丁目",
+   "total": 825,
+   "age0to14": 92,
+   "age65plus": 255
+  },
+  {
+   "name": "安倉中5丁目",
+   "sourceName": "安倉中５丁目",
+   "total": 1230,
+   "age0to14": 204,
+   "age65plus": 159
+  },
+  {
+   "name": "安倉中6丁目",
+   "sourceName": "安倉中６丁目",
+   "total": 419,
+   "age0to14": 51,
+   "age65plus": 111
+  },
+  {
+   "name": "安倉西1丁目",
+   "sourceName": "安倉西１丁目",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "安倉西2丁目",
+   "sourceName": "安倉西２丁目",
+   "total": 1121,
+   "age0to14": 111,
+   "age65plus": 534
+  },
+  {
+   "name": "安倉西3丁目",
+   "sourceName": "安倉西３丁目",
+   "total": 350,
+   "age0to14": 13,
+   "age65plus": 188
+  },
+  {
+   "name": "安倉西4丁目",
+   "sourceName": "安倉西４丁目",
+   "total": 638,
+   "age0to14": 46,
+   "age65plus": 252
+  },
+  {
+   "name": "安倉南1丁目",
+   "sourceName": "安倉南１丁目",
+   "total": 957,
+   "age0to14": 102,
+   "age65plus": 302
+  },
+  {
+   "name": "安倉南2丁目",
+   "sourceName": "安倉南２丁目",
+   "total": 715,
+   "age0to14": 86,
+   "age65plus": 142
+  },
+  {
+   "name": "安倉南3丁目",
+   "sourceName": "安倉南３丁目",
+   "total": 953,
+   "age0to14": 48,
+   "age65plus": 380
+  },
+  {
+   "name": "安倉南4丁目",
+   "sourceName": "安倉南４丁目",
+   "total": 2003,
+   "age0to14": 276,
+   "age65plus": 450
+  },
+  {
+   "name": "旭町1丁目",
+   "sourceName": "旭町１丁目",
+   "total": 1266,
+   "age0to14": 150,
+   "age65plus": 354
+  },
+  {
+   "name": "旭町2丁目",
+   "sourceName": "旭町２丁目",
+   "total": 822,
+   "age0to14": 80,
+   "age65plus": 230
+  },
+  {
+   "name": "旭町3丁目",
+   "sourceName": "旭町３丁目",
+   "total": 887,
+   "age0to14": 110,
+   "age65plus": 272
+  },
+  {
+   "name": "泉ガ丘",
+   "sourceName": "泉ガ丘",
+   "total": 932,
+   "age0to14": 155,
+   "age65plus": 261
+  },
+  {
+   "name": "泉町",
+   "sourceName": "泉町",
+   "total": 2382,
+   "age0to14": 301,
+   "age65plus": 629
+  },
+  {
+   "name": "伊孑志1丁目",
+   "sourceName": "伊孑志１丁目",
+   "total": 628,
+   "age0to14": 65,
+   "age65plus": 189
+  },
+  {
+   "name": "伊孑志2丁目",
+   "sourceName": "伊孑志２丁目",
+   "total": 1305,
+   "age0to14": 189,
+   "age65plus": 332
+  },
+  {
+   "name": "伊孑志3丁目",
+   "sourceName": "伊孑志３丁目",
+   "total": 1710,
+   "age0to14": 181,
+   "age65plus": 481
+  },
+  {
+   "name": "伊孑志4丁目",
+   "sourceName": "伊孑志４丁目",
+   "total": 1486,
+   "age0to14": 128,
+   "age65plus": 614
+  },
+  {
+   "name": "今里町",
+   "sourceName": "今里町",
+   "total": 944,
+   "age0to14": 91,
+   "age65plus": 258
+  },
+  {
+   "name": "梅野町",
+   "sourceName": "梅野町",
+   "total": 2186,
+   "age0to14": 243,
+   "age65plus": 655
+  },
+  {
+   "name": "大吹町",
+   "sourceName": "大吹町",
+   "total": 920,
+   "age0to14": 122,
+   "age65plus": 265
+  },
+  {
+   "name": "小林1丁目",
+   "sourceName": "小林１丁目",
+   "total": 860,
+   "age0to14": 82,
+   "age65plus": 259
+  },
+  {
+   "name": "小林2丁目",
+   "sourceName": "小林２丁目",
+   "total": 1104,
+   "age0to14": 88,
+   "age65plus": 329
+  },
+  {
+   "name": "小林3丁目",
+   "sourceName": "小林３丁目",
+   "total": 958,
+   "age0to14": 123,
+   "age65plus": 251
+  },
+  {
+   "name": "小林4丁目",
+   "sourceName": "小林４丁目",
+   "total": 953,
+   "age0to14": 106,
+   "age65plus": 253
+  },
+  {
+   "name": "小林5丁目",
+   "sourceName": "小林５丁目",
+   "total": 1605,
+   "age0to14": 180,
+   "age65plus": 399
+  },
+  {
+   "name": "鹿塩1丁目",
+   "sourceName": "鹿塩１丁目",
+   "total": 2045,
+   "age0to14": 228,
+   "age65plus": 498
+  },
+  {
+   "name": "鹿塩2丁目",
+   "sourceName": "鹿塩２丁目",
+   "total": 1046,
+   "age0to14": 105,
+   "age65plus": 272
+  },
+  {
+   "name": "金井町",
+   "sourceName": "金井町",
+   "total": 122,
+   "age0to14": 7,
+   "age65plus": 45
+  },
+  {
+   "name": "亀井町",
+   "sourceName": "亀井町",
+   "total": 2149,
+   "age0to14": 179,
+   "age65plus": 858
+  },
+  {
+   "name": "川面1丁目",
+   "sourceName": "川面１丁目",
+   "total": 364,
+   "age0to14": 39,
+   "age65plus": 71
+  },
+  {
+   "name": "川面2丁目",
+   "sourceName": "川面２丁目",
+   "total": 474,
+   "age0to14": 84,
+   "age65plus": 82
+  },
+  {
+   "name": "川面3丁目",
+   "sourceName": "川面３丁目",
+   "total": 1013,
+   "age0to14": 148,
+   "age65plus": 258
+  },
+  {
+   "name": "川面4丁目",
+   "sourceName": "川面４丁目",
+   "total": 690,
+   "age0to14": 127,
+   "age65plus": 129
+  },
+  {
+   "name": "川面5丁目",
+   "sourceName": "川面５丁目",
+   "total": 1750,
+   "age0to14": 212,
+   "age65plus": 465
+  },
+  {
+   "name": "川面6丁目",
+   "sourceName": "川面６丁目",
+   "total": 1084,
+   "age0to14": 84,
+   "age65plus": 357
+  },
+  {
+   "name": "清荒神1丁目",
+   "sourceName": "清荒神１丁目",
+   "total": 1290,
+   "age0to14": 167,
+   "age65plus": 341
+  },
+  {
+   "name": "清荒神2丁目",
+   "sourceName": "清荒神２丁目",
+   "total": 951,
+   "age0to14": 98,
+   "age65plus": 305
+  },
+  {
+   "name": "清荒神3丁目",
+   "sourceName": "清荒神３丁目",
+   "total": 636,
+   "age0to14": 55,
+   "age65plus": 181
+  },
+  {
+   "name": "清荒神4丁目",
+   "sourceName": "清荒神４丁目",
+   "total": 525,
+   "age0to14": 66,
+   "age65plus": 208
+  },
+  {
+   "name": "清荒神5丁目",
+   "sourceName": "清荒神５丁目",
+   "total": 542,
+   "age0to14": 72,
+   "age65plus": 72
+  },
+  {
+   "name": "口谷西1丁目",
+   "sourceName": "口谷西１丁目",
+   "total": 741,
+   "age0to14": 69,
+   "age65plus": 129
+  },
+  {
+   "name": "口谷西2丁目",
+   "sourceName": "口谷西２丁目",
+   "total": 352,
+   "age0to14": 67,
+   "age65plus": 63
+  },
+  {
+   "name": "口谷西3丁目",
+   "sourceName": "口谷西３丁目",
+   "total": 1330,
+   "age0to14": 141,
+   "age65plus": 341
+  },
+  {
+   "name": "口谷東1丁目",
+   "sourceName": "口谷東１丁目",
+   "total": 1280,
+   "age0to14": 176,
+   "age65plus": 298
+  },
+  {
+   "name": "口谷東2丁目",
+   "sourceName": "口谷東２丁目",
+   "total": 464,
+   "age0to14": 73,
+   "age65plus": 110
+  },
+  {
+   "name": "口谷東3丁目",
+   "sourceName": "口谷東３丁目",
+   "total": 1299,
+   "age0to14": 214,
+   "age65plus": 278
+  },
+  {
+   "name": "向月町",
+   "sourceName": "向月町",
+   "total": 431,
+   "age0to14": 30,
+   "age65plus": 151
+  },
+  {
+   "name": "光明町",
+   "sourceName": "光明町",
+   "total": 2163,
+   "age0to14": 196,
+   "age65plus": 734
+  },
+  {
+   "name": "寿町",
+   "sourceName": "寿町",
+   "total": 834,
+   "age0to14": 100,
+   "age65plus": 257
+  },
+  {
+   "name": "小浜1丁目",
+   "sourceName": "小浜１丁目",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "小浜2丁目",
+   "sourceName": "小浜２丁目",
+   "total": 1260,
+   "age0to14": 151,
+   "age65plus": 488
+  },
+  {
+   "name": "小浜3丁目",
+   "sourceName": "小浜３丁目",
+   "total": 476,
+   "age0to14": 44,
+   "age65plus": 124
+  },
+  {
+   "name": "小浜4丁目",
+   "sourceName": "小浜４丁目",
+   "total": 195,
+   "age0to14": 18,
+   "age65plus": 71
+  },
+  {
+   "name": "小浜5丁目",
+   "sourceName": "小浜５丁目",
+   "total": 879,
+   "age0to14": 112,
+   "age65plus": 264
+  },
+  {
+   "name": "駒の町",
+   "sourceName": "駒の町",
+   "total": 46,
+   "age0to14": 3,
+   "age65plus": 11
+  },
+  {
+   "name": "御所の前町",
+   "sourceName": "御所の前町",
+   "total": 525,
+   "age0to14": 55,
+   "age65plus": 186
+  },
+  {
+   "name": "御殿山1丁目",
+   "sourceName": "御殿山１丁目",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "御殿山2丁目",
+   "sourceName": "御殿山２丁目",
+   "total": 1790,
+   "age0to14": 224,
+   "age65plus": 536
+  },
+  {
+   "name": "御殿山3丁目",
+   "sourceName": "御殿山３丁目",
+   "total": 976,
+   "age0to14": 144,
+   "age65plus": 238
+  },
+  {
+   "name": "御殿山4丁目",
+   "sourceName": "御殿山４丁目",
+   "total": 770,
+   "age0to14": 81,
+   "age65plus": 308
+  },
+  {
+   "name": "栄町1丁目",
+   "sourceName": "栄町１丁目",
+   "total": 590,
+   "age0to14": 47,
+   "age65plus": 177
+  },
+  {
+   "name": "栄町2丁目",
+   "sourceName": "栄町２丁目",
+   "total": 594,
+   "age0to14": 39,
+   "age65plus": 256
+  },
+  {
+   "name": "栄町3丁目",
+   "sourceName": "栄町３丁目",
+   "total": 2999,
+   "age0to14": 347,
+   "age65plus": 698
+  },
+  {
+   "name": "逆瀬川1丁目",
+   "sourceName": "逆瀬川１丁目",
+   "total": 1584,
+   "age0to14": 145,
+   "age65plus": 576
+  },
+  {
+   "name": "逆瀬川2丁目",
+   "sourceName": "逆瀬川２丁目",
+   "total": 551,
+   "age0to14": 49,
+   "age65plus": 216
+  },
+  {
+   "name": "逆瀬台1丁目",
+   "sourceName": "逆瀬台１丁目",
+   "total": 2137,
+   "age0to14": 106,
+   "age65plus": 1079
+  },
+  {
+   "name": "逆瀬台2丁目",
+   "sourceName": "逆瀬台２丁目",
+   "total": 501,
+   "age0to14": 41,
+   "age65plus": 197
+  },
+  {
+   "name": "逆瀬台3丁目",
+   "sourceName": "逆瀬台３丁目",
+   "total": 411,
+   "age0to14": 36,
+   "age65plus": 185
+  },
+  {
+   "name": "逆瀬台4丁目",
+   "sourceName": "逆瀬台４丁目",
+   "total": 419,
+   "age0to14": 49,
+   "age65plus": 177
+  },
+  {
+   "name": "逆瀬台5丁目",
+   "sourceName": "逆瀬台５丁目",
+   "total": 760,
+   "age0to14": 89,
+   "age65plus": 328
+  },
+  {
+   "name": "逆瀬台6丁目",
+   "sourceName": "逆瀬台６丁目",
+   "total": 454,
+   "age0to14": 37,
+   "age65plus": 192
+  },
+  {
+   "name": "桜ガ丘",
+   "sourceName": "桜ガ丘",
+   "total": 1155,
+   "age0to14": 126,
+   "age65plus": 280
+  },
+  {
+   "name": "新明和町",
+   "sourceName": "新明和町",
+   "total": 202,
+   "age0to14": 24,
+   "age65plus": 0
+  },
+  {
+   "name": "寿楽荘",
+   "sourceName": "寿楽荘",
+   "total": 1160,
+   "age0to14": 138,
+   "age65plus": 318
+  },
+  {
+   "name": "末成町",
+   "sourceName": "末成町",
+   "total": 2135,
+   "age0to14": 268,
+   "age65plus": 632
+  },
+  {
+   "name": "末広町",
+   "sourceName": "末広町",
+   "total": 394,
+   "age0to14": 78,
+   "age65plus": 42
+  },
+  {
+   "name": "すみれガ丘1丁目",
+   "sourceName": "すみれガ丘１丁目",
+   "total": 1077,
+   "age0to14": 89,
+   "age65plus": 428
+  },
+  {
+   "name": "すみれガ丘2丁目",
+   "sourceName": "すみれガ丘２丁目",
+   "total": 1758,
+   "age0to14": 97,
+   "age65plus": 717
+  },
+  {
+   "name": "すみれガ丘3丁目",
+   "sourceName": "すみれガ丘３丁目",
+   "total": 3798,
+   "age0to14": 278,
+   "age65plus": 1130
+  },
+  {
+   "name": "大成町",
+   "sourceName": "大成町",
+   "total": 783,
+   "age0to14": 66,
+   "age65plus": 231
+  },
+  {
+   "name": "高司1丁目",
+   "sourceName": "高司１丁目",
+   "total": 1384,
+   "age0to14": 147,
+   "age65plus": 342
+  },
+  {
+   "name": "高司2丁目",
+   "sourceName": "高司２丁目",
+   "total": 1131,
+   "age0to14": 103,
+   "age65plus": 342
+  },
+  {
+   "name": "高司3丁目",
+   "sourceName": "高司３丁目",
+   "total": 1129,
+   "age0to14": 153,
+   "age65plus": 305
+  },
+  {
+   "name": "高司4丁目",
+   "sourceName": "高司４丁目",
+   "total": 564,
+   "age0to14": 52,
+   "age65plus": 231
+  },
+  {
+   "name": "高司5丁目",
+   "sourceName": "高司５丁目",
+   "total": 820,
+   "age0to14": 71,
+   "age65plus": 162
+  },
+  {
+   "name": "高松町",
+   "sourceName": "高松町",
+   "total": 1139,
+   "age0to14": 100,
+   "age65plus": 407
+  },
+  {
+   "name": "谷口町",
+   "sourceName": "谷口町",
+   "total": 865,
+   "age0to14": 59,
+   "age65plus": 300
+  },
+  {
+   "name": "千種1丁目",
+   "sourceName": "千種１丁目",
+   "total": 1028,
+   "age0to14": 145,
+   "age65plus": 265
+  },
+  {
+   "name": "千種2丁目",
+   "sourceName": "千種２丁目",
+   "total": 461,
+   "age0to14": 59,
+   "age65plus": 126
+  },
+  {
+   "name": "千種3丁目",
+   "sourceName": "千種３丁目",
+   "total": 743,
+   "age0to14": 113,
+   "age65plus": 228
+  },
+  {
+   "name": "千種4丁目",
+   "sourceName": "千種４丁目",
+   "total": 856,
+   "age0to14": 115,
+   "age65plus": 272
+  },
+  {
+   "name": "長寿ガ丘",
+   "sourceName": "長寿ガ丘",
+   "total": 744,
+   "age0to14": 108,
+   "age65plus": 203
+  },
+  {
+   "name": "月見山1丁目",
+   "sourceName": "月見山１丁目",
+   "total": 1049,
+   "age0to14": 100,
+   "age65plus": 316
+  },
+  {
+   "name": "月見山2丁目",
+   "sourceName": "月見山２丁目",
+   "total": 1025,
+   "age0to14": 109,
+   "age65plus": 285
+  },
+  {
+   "name": "鶴の荘",
+   "sourceName": "鶴の荘",
+   "total": 574,
+   "age0to14": 48,
+   "age65plus": 234
+  },
+  {
+   "name": "塔の町",
+   "sourceName": "塔の町",
+   "total": 371,
+   "age0to14": 63,
+   "age65plus": 104
+  },
+  {
+   "name": "東洋町",
+   "sourceName": "東洋町",
+   "total": 936,
+   "age0to14": 215,
+   "age65plus": 189
+  },
+  {
+   "name": "中州1丁目",
+   "sourceName": "中州１丁目",
+   "total": 1326,
+   "age0to14": 146,
+   "age65plus": 428
+  },
+  {
+   "name": "中州2丁目",
+   "sourceName": "中州２丁目",
+   "total": 698,
+   "age0to14": 82,
+   "age65plus": 259
+  },
+  {
+   "name": "中筋1丁目",
+   "sourceName": "中筋１丁目",
+   "total": 673,
+   "age0to14": 79,
+   "age65plus": 150
+  },
+  {
+   "name": "中筋2丁目",
+   "sourceName": "中筋２丁目",
+   "total": 1005,
+   "age0to14": 109,
+   "age65plus": 162
+  },
+  {
+   "name": "中筋3丁目",
+   "sourceName": "中筋３丁目",
+   "total": 343,
+   "age0to14": 28,
+   "age65plus": 39
+  },
+  {
+   "name": "中筋4丁目",
+   "sourceName": "中筋４丁目",
+   "total": 439,
+   "age0to14": 58,
+   "age65plus": 64
+  },
+  {
+   "name": "中筋5丁目",
+   "sourceName": "中筋５丁目",
+   "total": 554,
+   "age0to14": 56,
+   "age65plus": 93
+  },
+  {
+   "name": "中筋6丁目",
+   "sourceName": "中筋６丁目",
+   "total": 520,
+   "age0to14": 41,
+   "age65plus": 103
+  },
+  {
+   "name": "中筋7丁目",
+   "sourceName": "中筋７丁目",
+   "total": 565,
+   "age0to14": 76,
+   "age65plus": 75
+  },
+  {
+   "name": "中筋8丁目",
+   "sourceName": "中筋８丁目",
+   "total": 667,
+   "age0to14": 92,
+   "age65plus": 188
+  },
+  {
+   "name": "中筋9丁目",
+   "sourceName": "中筋９丁目",
+   "total": 769,
+   "age0to14": 65,
+   "age65plus": 210
+  },
+  {
+   "name": "中筋山手1丁目",
+   "sourceName": "中筋山手１丁目",
+   "total": 557,
+   "age0to14": 58,
+   "age65plus": 170
+  },
+  {
+   "name": "中筋山手2丁目",
+   "sourceName": "中筋山手２丁目",
+   "total": 790,
+   "age0to14": 90,
+   "age65plus": 175
+  },
+  {
+   "name": "中筋山手3丁目",
+   "sourceName": "中筋山手３丁目",
+   "total": 405,
+   "age0to14": 43,
+   "age65plus": 123
+  },
+  {
+   "name": "中筋山手4丁目",
+   "sourceName": "中筋山手４丁目",
+   "total": 742,
+   "age0to14": 144,
+   "age65plus": 120
+  },
+  {
+   "name": "中筋山手5丁目",
+   "sourceName": "中筋山手５丁目",
+   "total": 297,
+   "age0to14": 23,
+   "age65plus": 120
+  },
+  {
+   "name": "中筋山手6丁目",
+   "sourceName": "中筋山手６丁目",
+   "total": 270,
+   "age0to14": 36,
+   "age65plus": 28
+  },
+  {
+   "name": "中筋山手7丁目",
+   "sourceName": "中筋山手７丁目",
+   "total": 970,
+   "age0to14": 263,
+   "age65plus": 39
+  },
+  {
+   "name": "中野町",
+   "sourceName": "中野町",
+   "total": 1427,
+   "age0to14": 113,
+   "age65plus": 505
+  },
+  {
+   "name": "中山桜台1丁目",
+   "sourceName": "中山桜台１丁目",
+   "total": 278,
+   "age0to14": 19,
+   "age65plus": 110
+  },
+  {
+   "name": "中山桜台2丁目",
+   "sourceName": "中山桜台２丁目",
+   "total": 759,
+   "age0to14": 70,
+   "age65plus": 368
+  },
+  {
+   "name": "中山桜台3丁目",
+   "sourceName": "中山桜台３丁目",
+   "total": 305,
+   "age0to14": 34,
+   "age65plus": 135
+  },
+  {
+   "name": "中山桜台4丁目",
+   "sourceName": "中山桜台４丁目",
+   "total": 556,
+   "age0to14": 63,
+   "age65plus": 233
+  },
+  {
+   "name": "中山桜台5丁目",
+   "sourceName": "中山桜台５丁目",
+   "total": 520,
+   "age0to14": 24,
+   "age65plus": 255
+  },
+  {
+   "name": "中山桜台6丁目",
+   "sourceName": "中山桜台６丁目",
+   "total": 1789,
+   "age0to14": 109,
+   "age65plus": 849
+  },
+  {
+   "name": "中山桜台7丁目",
+   "sourceName": "中山桜台７丁目",
+   "total": 147,
+   "age0to14": 10,
+   "age65plus": 64
+  },
+  {
+   "name": "中山五月台1丁目",
+   "sourceName": "中山五月台１丁目",
+   "total": 330,
+   "age0to14": 28,
+   "age65plus": 153
+  },
+  {
+   "name": "中山五月台2丁目",
+   "sourceName": "中山五月台２丁目",
+   "total": 410,
+   "age0to14": 47,
+   "age65plus": 178
+  },
+  {
+   "name": "中山五月台3丁目",
+   "sourceName": "中山五月台３丁目",
+   "total": 741,
+   "age0to14": 74,
+   "age65plus": 344
+  },
+  {
+   "name": "中山五月台4丁目",
+   "sourceName": "中山五月台４丁目",
+   "total": 575,
+   "age0to14": 52,
+   "age65plus": 250
+  },
+  {
+   "name": "中山五月台5丁目",
+   "sourceName": "中山五月台５丁目",
+   "total": 911,
+   "age0to14": 51,
+   "age65plus": 418
+  },
+  {
+   "name": "中山五月台6丁目",
+   "sourceName": "中山五月台６丁目",
+   "total": 1386,
+   "age0to14": 39,
+   "age65plus": 743
+  },
+  {
+   "name": "中山五月台7丁目",
+   "sourceName": "中山五月台７丁目",
+   "total": 985,
+   "age0to14": 59,
+   "age65plus": 481
+  },
+  {
+   "name": "中山荘園",
+   "sourceName": "中山荘園",
+   "total": 260,
+   "age0to14": 27,
+   "age65plus": 99
+  },
+  {
+   "name": "中山台1丁目",
+   "sourceName": "中山台１丁目",
+   "total": 838,
+   "age0to14": 100,
+   "age65plus": 317
+  },
+  {
+   "name": "中山台2丁目",
+   "sourceName": "中山台２丁目",
+   "total": 683,
+   "age0to14": 77,
+   "age65plus": 231
+  },
+  {
+   "name": "中山寺1丁目",
+   "sourceName": "中山寺１丁目",
+   "total": 713,
+   "age0to14": 63,
+   "age65plus": 208
+  },
+  {
+   "name": "中山寺2丁目",
+   "sourceName": "中山寺２丁目",
+   "total": 255,
+   "age0to14": 27,
+   "age65plus": 75
+  },
+  {
+   "name": "中山寺3丁目",
+   "sourceName": "中山寺３丁目",
+   "total": 846,
+   "age0to14": 80,
+   "age65plus": 268
+  },
+  {
+   "name": "長尾台1丁目",
+   "sourceName": "長尾台１丁目",
+   "total": 454,
+   "age0to14": 46,
+   "age65plus": 150
+  },
+  {
+   "name": "長尾台2丁目",
+   "sourceName": "長尾台２丁目",
+   "total": 242,
+   "age0to14": 23,
+   "age65plus": 92
+  },
+  {
+   "name": "長尾町",
+   "sourceName": "長尾町",
+   "total": 1098,
+   "age0to14": 121,
+   "age65plus": 370
+  },
+  {
+   "name": "仁川旭ガ丘",
+   "sourceName": "仁川旭ガ丘",
+   "total": 580,
+   "age0to14": 54,
+   "age65plus": 186
+  },
+  {
+   "name": "仁川うぐいす台",
+   "sourceName": "仁川うぐいす台",
+   "total": 296,
+   "age0to14": 24,
+   "age65plus": 84
+  },
+  {
+   "name": "仁川北1丁目",
+   "sourceName": "仁川北１丁目",
+   "total": 519,
+   "age0to14": 45,
+   "age65plus": 164
+  },
+  {
+   "name": "仁川北2丁目",
+   "sourceName": "仁川北２丁目",
+   "total": 1823,
+   "age0to14": 142,
+   "age65plus": 598
+  },
+  {
+   "name": "仁川北3丁目",
+   "sourceName": "仁川北３丁目",
+   "total": 720,
+   "age0to14": 96,
+   "age65plus": 206
+  },
+  {
+   "name": "仁川清風台",
+   "sourceName": "仁川清風台",
+   "total": 98,
+   "age0to14": 44,
+   "age65plus": 0
+  },
+  {
+   "name": "仁川高台1丁目",
+   "sourceName": "仁川高台１丁目",
+   "total": 1155,
+   "age0to14": 124,
+   "age65plus": 364
+  },
+  {
+   "name": "仁川高台2丁目",
+   "sourceName": "仁川高台２丁目",
+   "total": 308,
+   "age0to14": 35,
+   "age65plus": 139
+  },
+  {
+   "name": "仁川高丸1丁目",
+   "sourceName": "仁川高丸１丁目",
+   "total": 397,
+   "age0to14": 48,
+   "age65plus": 137
+  },
+  {
+   "name": "仁川高丸2丁目",
+   "sourceName": "仁川高丸２丁目",
+   "total": 604,
+   "age0to14": 80,
+   "age65plus": 191
+  },
+  {
+   "name": "仁川高丸3丁目",
+   "sourceName": "仁川高丸３丁目",
+   "total": 655,
+   "age0to14": 63,
+   "age65plus": 166
+  },
+  {
+   "name": "仁川台",
+   "sourceName": "仁川台",
+   "total": 1143,
+   "age0to14": 136,
+   "age65plus": 407
+  },
+  {
+   "name": "仁川団地",
+   "sourceName": "仁川団地",
+   "total": 484,
+   "age0to14": 38,
+   "age65plus": 217
+  },
+  {
+   "name": "仁川月見ガ丘",
+   "sourceName": "仁川月見ガ丘",
+   "total": 1272,
+   "age0to14": 131,
+   "age65plus": 418
+  },
+  {
+   "name": "仁川宮西町",
+   "sourceName": "仁川宮西町",
+   "total": 198,
+   "age0to14": 19,
+   "age65plus": 74
+  },
+  {
+   "name": "野上1丁目",
+   "sourceName": "野上１丁目",
+   "total": 974,
+   "age0to14": 113,
+   "age65plus": 268
+  },
+  {
+   "name": "野上2丁目",
+   "sourceName": "野上２丁目",
+   "total": 521,
+   "age0to14": 47,
+   "age65plus": 181
+  },
+  {
+   "name": "野上3丁目",
+   "sourceName": "野上３丁目",
+   "total": 1619,
+   "age0to14": 260,
+   "age65plus": 300
+  },
+  {
+   "name": "野上4丁目",
+   "sourceName": "野上４丁目",
+   "total": 1243,
+   "age0to14": 185,
+   "age65plus": 338
+  },
+  {
+   "name": "野上5丁目",
+   "sourceName": "野上５丁目",
+   "total": 819,
+   "age0to14": 88,
+   "age65plus": 223
+  },
+  {
+   "name": "野上6丁目",
+   "sourceName": "野上６丁目",
+   "total": 1484,
+   "age0to14": 148,
+   "age65plus": 587
+  },
+  {
+   "name": "花屋敷荘園1丁目",
+   "sourceName": "花屋敷荘園１丁目",
+   "total": 560,
+   "age0to14": 59,
+   "age65plus": 152
+  },
+  {
+   "name": "花屋敷荘園2丁目",
+   "sourceName": "花屋敷荘園２丁目",
+   "total": 225,
+   "age0to14": 18,
+   "age65plus": 85
+  },
+  {
+   "name": "花屋敷荘園3丁目",
+   "sourceName": "花屋敷荘園３丁目",
+   "total": 547,
+   "age0to14": 60,
+   "age65plus": 180
+  },
+  {
+   "name": "花屋敷荘園4丁目",
+   "sourceName": "花屋敷荘園４丁目",
+   "total": 199,
+   "age0to14": 5,
+   "age65plus": 100
+  },
+  {
+   "name": "花屋敷つつじガ丘",
+   "sourceName": "花屋敷つつじガ丘",
+   "total": 676,
+   "age0to14": 80,
+   "age65plus": 248
+  },
+  {
+   "name": "花屋敷松ガ丘",
+   "sourceName": "花屋敷松ガ丘",
+   "total": 756,
+   "age0to14": 63,
+   "age65plus": 280
+  },
+  {
+   "name": "光ガ丘1丁目",
+   "sourceName": "光ガ丘１丁目",
+   "total": 877,
+   "age0to14": 76,
+   "age65plus": 345
+  },
+  {
+   "name": "光ガ丘2丁目",
+   "sourceName": "光ガ丘２丁目",
+   "total": 422,
+   "age0to14": 40,
+   "age65plus": 202
+  },
+  {
+   "name": "雲雀丘1丁目",
+   "sourceName": "雲雀丘１丁目",
+   "total": 950,
+   "age0to14": 86,
+   "age65plus": 295
+  },
+  {
+   "name": "雲雀丘2丁目",
+   "sourceName": "雲雀丘２丁目",
+   "total": 899,
+   "age0to14": 81,
+   "age65plus": 238
+  },
+  {
+   "name": "雲雀丘3丁目",
+   "sourceName": "雲雀丘３丁目",
+   "total": 739,
+   "age0to14": 108,
+   "age65plus": 216
+  },
+  {
+   "name": "雲雀丘4丁目",
+   "sourceName": "雲雀丘４丁目",
+   "total": 73,
+   "age0to14": 11,
+   "age65plus": 17
+  },
+  {
+   "name": "雲雀丘山手1丁目",
+   "sourceName": "雲雀丘山手１丁目",
+   "total": 871,
+   "age0to14": 87,
+   "age65plus": 312
+  },
+  {
+   "name": "雲雀丘山手2丁目",
+   "sourceName": "雲雀丘山手２丁目",
+   "total": 635,
+   "age0to14": 64,
+   "age65plus": 211
+  },
+  {
+   "name": "平井1丁目",
+   "sourceName": "平井１丁目",
+   "total": 869,
+   "age0to14": 111,
+   "age65plus": 193
+  },
+  {
+   "name": "平井2丁目",
+   "sourceName": "平井２丁目",
+   "total": 806,
+   "age0to14": 98,
+   "age65plus": 229
+  },
+  {
+   "name": "平井3丁目",
+   "sourceName": "平井３丁目",
+   "total": 781,
+   "age0to14": 137,
+   "age65plus": 118
+  },
+  {
+   "name": "平井4丁目",
+   "sourceName": "平井４丁目",
+   "total": 689,
+   "age0to14": 81,
+   "age65plus": 135
+  },
+  {
+   "name": "平井5丁目",
+   "sourceName": "平井５丁目",
+   "total": 666,
+   "age0to14": 103,
+   "age65plus": 157
+  },
+  {
+   "name": "平井6丁目",
+   "sourceName": "平井６丁目",
+   "total": 376,
+   "age0to14": 88,
+   "age65plus": 39
+  },
+  {
+   "name": "平井7丁目",
+   "sourceName": "平井７丁目",
+   "total": 24,
+   "age0to14": 2,
+   "age65plus": 11
+  },
+  {
+   "name": "平井山荘",
+   "sourceName": "平井山荘",
+   "total": 958,
+   "age0to14": 124,
+   "age65plus": 300
+  },
+  {
+   "name": "福井町",
+   "sourceName": "福井町",
+   "total": 1475,
+   "age0to14": 175,
+   "age65plus": 575
+  },
+  {
+   "name": "ふじガ丘",
+   "sourceName": "ふじガ丘",
+   "total": 614,
+   "age0to14": 36,
+   "age65plus": 208
+  },
+  {
+   "name": "宝松苑",
+   "sourceName": "宝松苑",
+   "total": 1347,
+   "age0to14": 147,
+   "age65plus": 328
+  },
+  {
+   "name": "宝梅1丁目",
+   "sourceName": "宝梅１丁目",
+   "total": 773,
+   "age0to14": 128,
+   "age65plus": 231
+  },
+  {
+   "name": "宝梅2丁目",
+   "sourceName": "宝梅２丁目",
+   "total": 1338,
+   "age0to14": 118,
+   "age65plus": 570
+  },
+  {
+   "name": "宝梅3丁目",
+   "sourceName": "宝梅３丁目",
+   "total": 342,
+   "age0to14": 35,
+   "age65plus": 93
+  },
+  {
+   "name": "星の荘",
+   "sourceName": "星の荘",
+   "total": 1359,
+   "age0to14": 127,
+   "age65plus": 454
+  },
+  {
+   "name": "米谷1丁目",
+   "sourceName": "米谷１丁目",
+   "total": 1489,
+   "age0to14": 156,
+   "age65plus": 499
+  },
+  {
+   "name": "米谷2丁目",
+   "sourceName": "米谷２丁目",
+   "total": 1214,
+   "age0to14": 142,
+   "age65plus": 285
+  },
+  {
+   "name": "三笠町",
+   "sourceName": "三笠町",
+   "total": 397,
+   "age0to14": 33,
+   "age65plus": 119
+  },
+  {
+   "name": "美座1丁目",
+   "sourceName": "美座１丁目",
+   "total": 73,
+   "age0to14": 1,
+   "age65plus": 38
+  },
+  {
+   "name": "美座2丁目",
+   "sourceName": "美座２丁目",
+   "total": 651,
+   "age0to14": 96,
+   "age65plus": 164
+  },
+  {
+   "name": "南口1丁目",
+   "sourceName": "南口１丁目",
+   "total": 951,
+   "age0to14": 76,
+   "age65plus": 350
+  },
+  {
+   "name": "南口2丁目",
+   "sourceName": "南口２丁目",
+   "total": 1913,
+   "age0to14": 225,
+   "age65plus": 561
+  },
+  {
+   "name": "南ひばりガ丘1丁目",
+   "sourceName": "南ひばりガ丘１丁目",
+   "total": 756,
+   "age0to14": 124,
+   "age65plus": 199
+  },
+  {
+   "name": "南ひばりガ丘2丁目",
+   "sourceName": "南ひばりガ丘２丁目",
+   "total": 971,
+   "age0to14": 133,
+   "age65plus": 243
+  },
+  {
+   "name": "南ひばりガ丘3丁目",
+   "sourceName": "南ひばりガ丘３丁目",
+   "total": 847,
+   "age0to14": 80,
+   "age65plus": 247
+  },
+  {
+   "name": "宮の町",
+   "sourceName": "宮の町",
+   "total": 514,
+   "age0to14": 52,
+   "age65plus": 133
+  },
+  {
+   "name": "美幸町",
+   "sourceName": "美幸町",
+   "total": 322,
+   "age0to14": 26,
+   "age65plus": 105
+  },
+  {
+   "name": "武庫川町",
+   "sourceName": "武庫川町",
+   "total": 3110,
+   "age0to14": 227,
+   "age65plus": 921
+  },
+  {
+   "name": "武庫山1丁目",
+   "sourceName": "武庫山１丁目",
+   "total": 857,
+   "age0to14": 107,
+   "age65plus": 261
+  },
+  {
+   "name": "武庫山2丁目",
+   "sourceName": "武庫山２丁目",
+   "total": 2517,
+   "age0to14": 301,
+   "age65plus": 547
+  },
+  {
+   "name": "売布1丁目",
+   "sourceName": "売布１丁目",
+   "total": 719,
+   "age0to14": 88,
+   "age65plus": 260
+  },
+  {
+   "name": "売布2丁目",
+   "sourceName": "売布２丁目",
+   "total": 906,
+   "age0to14": 85,
+   "age65plus": 308
+  },
+  {
+   "name": "売布3丁目",
+   "sourceName": "売布３丁目",
+   "total": 1010,
+   "age0to14": 75,
+   "age65plus": 310
+  },
+  {
+   "name": "売布4丁目",
+   "sourceName": "売布４丁目",
+   "total": 1254,
+   "age0to14": 140,
+   "age65plus": 347
+  },
+  {
+   "name": "売布ガ丘",
+   "sourceName": "売布ガ丘",
+   "total": 522,
+   "age0to14": 59,
+   "age65plus": 137
+  },
+  {
+   "name": "売布きよしガ丘",
+   "sourceName": "売布きよしガ丘",
+   "total": 608,
+   "age0to14": 68,
+   "age65plus": 199
+  },
+  {
+   "name": "売布自由ガ丘",
+   "sourceName": "売布自由ガ丘",
+   "total": 491,
+   "age0to14": 200,
+   "age65plus": 13
+  },
+  {
+   "name": "売布東の町",
+   "sourceName": "売布東の町",
+   "total": 949,
+   "age0to14": 84,
+   "age65plus": 306
+  },
+  {
+   "name": "売布山手町",
+   "sourceName": "売布山手町",
+   "total": 304,
+   "age0to14": 38,
+   "age65plus": 101
+  },
+  {
+   "name": "紅葉ガ丘",
+   "sourceName": "紅葉ガ丘",
+   "total": 456,
+   "age0to14": 74,
+   "age65plus": 101
+  },
+  {
+   "name": "社町",
+   "sourceName": "社町",
+   "total": 861,
+   "age0to14": 64,
+   "age65plus": 198
+  },
+  {
+   "name": "山手台西1丁目",
+   "sourceName": "山手台西１丁目",
+   "total": 128,
+   "age0to14": 4,
+   "age65plus": 53
+  },
+  {
+   "name": "山手台西2丁目",
+   "sourceName": "山手台西２丁目",
+   "total": 890,
+   "age0to14": 45,
+   "age65plus": 360
+  },
+  {
+   "name": "山手台西4丁目",
+   "sourceName": "山手台西４丁目",
+   "total": 1536,
+   "age0to14": 248,
+   "age65plus": 199
+  },
+  {
+   "name": "山手台東1丁目",
+   "sourceName": "山手台東１丁目",
+   "total": 1155,
+   "age0to14": 124,
+   "age65plus": 164
+  },
+  {
+   "name": "山手台東2丁目",
+   "sourceName": "山手台東２丁目",
+   "total": 526,
+   "age0to14": 47,
+   "age65plus": 118
+  },
+  {
+   "name": "山手台東3丁目",
+   "sourceName": "山手台東３丁目",
+   "total": 1092,
+   "age0to14": 363,
+   "age65plus": 49
+  },
+  {
+   "name": "山手台東4丁目",
+   "sourceName": "山手台東４丁目",
+   "total": 655,
+   "age0to14": 250,
+   "age65plus": 16
+  },
+  {
+   "name": "山手台東5丁目",
+   "sourceName": "山手台東５丁目",
+   "total": 1515,
+   "age0to14": 530,
+   "age65plus": 66
+  },
+  {
+   "name": "山本台1丁目",
+   "sourceName": "山本台１丁目",
+   "total": 445,
+   "age0to14": 61,
+   "age65plus": 148
+  },
+  {
+   "name": "山本台2丁目",
+   "sourceName": "山本台２丁目",
+   "total": 398,
+   "age0to14": 48,
+   "age65plus": 138
+  },
+  {
+   "name": "山本台3丁目",
+   "sourceName": "山本台３丁目",
+   "total": 974,
+   "age0to14": 96,
+   "age65plus": 222
+  },
+  {
+   "name": "山本中1丁目",
+   "sourceName": "山本中１丁目",
+   "total": 734,
+   "age0to14": 99,
+   "age65plus": 161
+  },
+  {
+   "name": "山本中2丁目",
+   "sourceName": "山本中２丁目",
+   "total": 904,
+   "age0to14": 129,
+   "age65plus": 163
+  },
+  {
+   "name": "山本中3丁目",
+   "sourceName": "山本中３丁目",
+   "total": 869,
+   "age0to14": 134,
+   "age65plus": 157
+  },
+  {
+   "name": "山本西1丁目",
+   "sourceName": "山本西１丁目",
+   "total": 276,
+   "age0to14": 26,
+   "age65plus": 81
+  },
+  {
+   "name": "山本西2丁目",
+   "sourceName": "山本西２丁目",
+   "total": 874,
+   "age0to14": 89,
+   "age65plus": 219
+  },
+  {
+   "name": "山本西3丁目",
+   "sourceName": "山本西３丁目",
+   "total": 798,
+   "age0to14": 70,
+   "age65plus": 174
+  },
+  {
+   "name": "山本野里1丁目",
+   "sourceName": "山本野里１丁目",
+   "total": 1526,
+   "age0to14": 171,
+   "age65plus": 394
+  },
+  {
+   "name": "山本野里2丁目",
+   "sourceName": "山本野里２丁目",
+   "total": 793,
+   "age0to14": 90,
+   "age65plus": 249
+  },
+  {
+   "name": "山本野里3丁目",
+   "sourceName": "山本野里３丁目",
+   "total": 503,
+   "age0to14": 124,
+   "age65plus": 2
+  },
+  {
+   "name": "山本東1丁目",
+   "sourceName": "山本東１丁目",
+   "total": 341,
+   "age0to14": 18,
+   "age65plus": 124
+  },
+  {
+   "name": "山本東2丁目",
+   "sourceName": "山本東２丁目",
+   "total": 338,
+   "age0to14": 26,
+   "age65plus": 94
+  },
+  {
+   "name": "山本東3丁目",
+   "sourceName": "山本東３丁目",
+   "total": 737,
+   "age0to14": 94,
+   "age65plus": 132
+  },
+  {
+   "name": "山本丸橋1丁目",
+   "sourceName": "山本丸橋１丁目",
+   "total": 1073,
+   "age0to14": 174,
+   "age65plus": 178
+  },
+  {
+   "name": "山本丸橋2丁目",
+   "sourceName": "山本丸橋２丁目",
+   "total": 1172,
+   "age0to14": 126,
+   "age65plus": 373
+  },
+  {
+   "name": "山本丸橋3丁目",
+   "sourceName": "山本丸橋３丁目",
+   "total": 852,
+   "age0to14": 157,
+   "age65plus": 114
+  },
+  {
+   "name": "山本丸橋4丁目",
+   "sourceName": "山本丸橋４丁目",
+   "total": 508,
+   "age0to14": 49,
+   "age65plus": 148
+  },
+  {
+   "name": "山本南1丁目",
+   "sourceName": "山本南１丁目",
+   "total": 1864,
+   "age0to14": 309,
+   "age65plus": 390
+  },
+  {
+   "name": "山本南2丁目",
+   "sourceName": "山本南２丁目",
+   "total": 453,
+   "age0to14": 65,
+   "age65plus": 51
+  },
+  {
+   "name": "山本南3丁目",
+   "sourceName": "山本南３丁目",
+   "total": 1599,
+   "age0to14": 256,
+   "age65plus": 368
+  },
+  {
+   "name": "弥生町",
+   "sourceName": "弥生町",
+   "total": 1021,
+   "age0to14": 110,
+   "age65plus": 191
+  },
+  {
+   "name": "ゆずり葉台2丁目",
+   "sourceName": "ゆずり葉台２丁目",
+   "total": 255,
+   "age0to14": 23,
+   "age65plus": 103
+  },
+  {
+   "name": "ゆずり葉台3丁目",
+   "sourceName": "ゆずり葉台３丁目",
+   "total": 292,
+   "age0to14": 0,
+   "age65plus": 288
+  },
+  {
+   "name": "湯本町",
+   "sourceName": "湯本町",
+   "total": 2085,
+   "age0to14": 276,
+   "age65plus": 561
+  },
+  {
+   "name": "大字伊孑志",
+   "sourceName": "大字伊孑志",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "大字大原野",
+   "sourceName": "大字大原野",
+   "total": 656,
+   "age0to14": 25,
+   "age65plus": 328
+  },
+  {
+   "name": "大字小林",
+   "sourceName": "大字小林",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "大字上佐曽利",
+   "sourceName": "大字上佐曽利",
+   "total": 179,
+   "age0to14": 7,
+   "age65plus": 93
+  },
+  {
+   "name": "大字川面",
+   "sourceName": "大字川面",
+   "total": 62,
+   "age0to14": 1,
+   "age65plus": 45
+  },
+  {
+   "name": "大字切畑",
+   "sourceName": "大字切畑",
+   "total": 180,
+   "age0to14": 3,
+   "age65plus": 93
+  },
+  {
+   "name": "大字蔵人",
+   "sourceName": "大字蔵人",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "大字香合新田",
+   "sourceName": "大字香合新田",
+   "total": 15,
+   "age0to14": 0,
+   "age65plus": 13
+  },
+  {
+   "name": "大字境野",
+   "sourceName": "大字境野",
+   "total": 176,
+   "age0to14": 4,
+   "age65plus": 84
+  },
+  {
+   "name": "大字芝辻新田",
+   "sourceName": "大字芝辻新田",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "大字下佐曽利",
+   "sourceName": "大字下佐曽利",
+   "total": 83,
+   "age0to14": 6,
+   "age65plus": 38
+  },
+  {
+   "name": "大字玉瀬",
+   "sourceName": "大字玉瀬",
+   "total": 350,
+   "age0to14": 12,
+   "age65plus": 175
+  },
+  {
+   "name": "大字長谷",
+   "sourceName": "大字長谷",
+   "total": 256,
+   "age0to14": 13,
+   "age65plus": 134
+  },
+  {
+   "name": "大字波豆",
+   "sourceName": "大字波豆",
+   "total": 93,
+   "age0to14": 4,
+   "age65plus": 53
+  },
+  {
+   "name": "大字米谷",
+   "sourceName": "大字米谷",
+   "total": null,
+   "age0to14": null,
+   "age65plus": null
+  },
+  {
+   "name": "切畑字長尾山",
+   "sourceName": "切畑字長尾山",
+   "total": 161,
+   "age0to14": 3,
+   "age65plus": 130
+  }
+ ]
+}

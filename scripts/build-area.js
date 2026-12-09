@@ -5,6 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { layout, escapeHtml, icon, adsAllowedFor } from "./templates.js";
+import { loadAge, computeRankings, rankingBody, RANKING_PATH } from "./lib/area-ranking.js";
 import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, jpDate, jpMonthEnd } from "./lib/area-master.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -409,6 +410,7 @@ function masterIndexHtml(master, published) {
   return `<section class="guide-section" id="all-areas">
 <h2>${icon("building")}宝塚市の町名一覧（${master.towns.length}町名・${units.length}町丁目）</h2>
 <p>宝塚市の住民基本台帳による町丁・字別人口の表に載っている町丁目と字（${escapeHtml(jpMonthEnd(s.population.asOf))}時点）を、すべて載せています。町名のリンク先で、町丁目ごとの世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。町名ごとのページは、内容を確かめたものから順に公開しています。リンクのない町名は、まだページを公開していないか、ごみの収集日などを市の資料で町名から確認できなかった町名です。</p>
+<p><a href="${RANKING_PATH}">数字で見る宝塚市の町丁目（人口・人口密度・年齢別の上位10位）→</a></p>
 <p class="area-link-guide">${published.length}町名は、町名をクリックすると詳しい生活情報（ごみの収集日・町内の公園・避難所など）を確認できます。太字で下線と「›」が付いた町名がリンクです。</p>
 <div id="area-filter-box" hidden>
 <label for="area-filter" style="display:block;font-weight:bold;margin:0.75rem 0 0.25rem;">町名で絞り込む</label>
@@ -418,6 +420,31 @@ function masterIndexHtml(master, published) {
 ${indexTableHtml(master, new Set(published.map((t) => t.slug)))}
 <p class="source-note">出典：<a href="${escapeHtml(s.population.pageUrl)}" target="_blank" rel="noopener">${escapeHtml(s.population.name)}</a>（${escapeHtml(jpMonthEnd(s.population.asOf))}時点。数値が極めて少ない地区は市が非公表）、<a href="${escapeHtml(s.garbage.url)}" target="_blank" rel="noopener">${escapeHtml(s.garbage.name)}</a>（${escapeHtml(s.garbage.fiscalYear ?? "")}年度）。市全体：${escapeHtml(master.total.households.toLocaleString("ja-JP"))}世帯・${escapeHtml(master.total.population.toLocaleString("ja-JP"))}人</p>
 </section>`;
+}
+
+// 地域ランキング（数字で見る宝塚市の町丁目）。人口と年齢別人口の基準日が違うときは computeRankings が止める（2026-12-09 公開）
+function rankingPage(master, publishedSlugs) {
+  const result = computeRankings(master, loadAge());
+  const crumbs = [
+    { name: "宝塚Today", path: "/" },
+    { name: "まちカルテ", path: AREA_ROOT_PATH },
+    { name: "数字で見る町丁目", path: RANKING_PATH },
+  ];
+  const title = "数字で見る宝塚市の町丁目（人口・人口密度・年齢別ランキング）｜まちカルテ｜宝塚Today";
+  const description = `宝塚市の町丁目ごとの人口・人口密度・1世帯あたりの人数・0〜14歳と65歳以上の人口を、市の統計（${jpDate(result.asOf)}時点）から多い順・高い順に並べました。`;
+  const bodyHtml = `${breadcrumbNav(crumbs)}
+<div class="page-content">
+<h1>数字で見る宝塚市の町丁目</h1>
+${rankingBody(result, publishedSlugs)}
+<section class="guide-section">
+<h2>${icon("newspaper")}関連リンク</h2>
+<div class="related-links">
+<a href="${AREA_ROOT_PATH}">まちカルテ（宝塚市の町名一覧）→</a>
+<a href="/jitsuryoku">宝塚の実力（他市との比較）→</a>
+</div>
+</section>
+</div>`;
+  return layout({ title, description, bodyHtml, canonicalUrl: `${SITE_URL}${RANKING_PATH}`, structuredData: [webPageLd({ name: title, description, pagePath: RANKING_PATH, dateModified: result.asOf }), breadcrumbItems(crumbs)], adsAllowed: adsAllowedFor({ category: "", pathname: RANKING_PATH }) });
 }
 
 function writePublic(urlPath, html) {
@@ -478,6 +505,12 @@ function main() {
   ];
   const latest = [...areas.map((a) => a.verifiedAt), ...(master ? [master.generatedAt] : [])].sort().at(-1);
   sitemapEntries.push({ path: AREA_ROOT_PATH, lastmod: latest });
+  const age = master ? loadAge() : null;
+  if (age) {
+    writePublic(RANKING_PATH, rankingPage(master, publishedSlugs));
+    sitemapEntries.push({ path: RANKING_PATH, lastmod: age.generatedAt });
+    searchEntries.push({ title: "数字で見る宝塚市の町丁目", description: "宝塚市の町丁目ごとの人口・人口密度・1世帯あたりの人数・0〜14歳と65歳以上の人口を、市の統計から多い順・高い順に並べたページです。", category: "まちカルテ", keywords: "ランキング 人口 人口密度 世帯 子ども 高齢者 0〜14歳 65歳以上 町丁目", url: RANKING_PATH });
+  }
   if (previewAll) {
     for (const town of preview) writePublic(townPath(town), townPage(master, town, areas.filter((a) => a.district.slug === town.slug), true));
   }

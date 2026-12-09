@@ -76,7 +76,7 @@ export function expandGarbageLabel(label) {
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function fetchBuf(url) {
+export async function fetchBuf(url) {
   for (let i = 0; i < 3; i++) {
     try {
       const res = await fetch(url, { headers: UA });
@@ -90,7 +90,7 @@ async function fetchBuf(url) {
     }
   }
 }
-const fetchText = async (url, enc = "utf-8") => new TextDecoder(enc).decode(await fetchBuf(url));
+export const fetchText = async (url, enc = "utf-8") => new TextDecoder(enc).decode(await fetchBuf(url));
 const textCells = (html) =>
   html
     .replace(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, "")
