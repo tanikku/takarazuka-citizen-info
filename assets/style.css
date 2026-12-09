@@ -2056,6 +2056,64 @@ html[data-theme="dark"] .point-box-plain .point-box-title {
   background: var(--accent-soft);
 }
 
+.area-link-guide a {
+  color: var(--ah-maroon);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* まちカルテ一覧の冒頭のランキングへのカード（2026-12-09）。淡い面にえんじ色の見出しと左罫線。ダークモードは変数で切り替わる */
+.area-feature-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  margin: 12px 0 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--ah-maroon);
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.area-feature-card:hover .area-feature-card__title {
+  text-decoration: underline;
+}
+
+.area-feature-card__tag {
+  grid-column: 1;
+  justify-self: start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ah-maroon);
+}
+
+.area-feature-card__title {
+  grid-column: 1;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--ah-maroon);
+}
+
+.area-feature-card__sub {
+  grid-column: 1;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--text-sub);
+}
+
+.area-feature-card__arrow {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  align-self: center;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--ah-maroon);
+}
+
 /* スマートフォンでは指で押しやすい高さにする */
 @media (max-width: 767px) {
   .area-town-link {

@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { layout, escapeHtml, icon, adsAllowedFor } from "./templates.js";
 import { loadAge, computeRankings, rankingBody, RANKING_PATH } from "./lib/area-ranking.js";
-import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, jpDate, jpMonthEnd } from "./lib/area-master.js";
+import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, indexIntro, jpDate, jpMonthEnd } from "./lib/area-master.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -330,7 +330,8 @@ ${areas.map(areaCard).join("\n")}
   });
 }
 
-function areaIndexPage(districts, masterHtml = "") {
+// intro：町丁目マスタがあるときの冒頭（lead・ランキングのカード）。町名ページを公開している地区の旧詳細ページは、町名ページから案内する（一覧の末尾には出さない）
+function areaIndexPage(districts, masterHtml = "", intro = null) {
   const title = "まちカルテ｜宝塚市の町丁目別 生活情報｜宝塚Today";
   const description = masterHtml
     ? "宝塚市の全町丁目（281）の世帯数・人口と、町名ごとのごみ収集日・町内の公園・避難所を、宝塚市の公開資料をもとにまとめた「まちカルテ」の一覧です。"
@@ -343,10 +344,12 @@ function areaIndexPage(districts, masterHtml = "") {
 <div class="page-content">
 <h1>まちカルテ｜宝塚市の町丁目別 生活情報</h1>
 <div class="machi-karte-banner"><img src="/img/${BANNER_FILE}" alt="宝塚Today まちカルテ。宝塚市の町丁目別の生活情報をまとめた案内バナー" width="1200" height="630"></div>
-<p class="lead">${masterHtml ? "宝塚市の町名ごとに、町丁目別の世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。学校区・投票所・子育て施設などをまとめた詳しいページは、いまは逆瀬川1丁目だけです。ページは内容を確かめたものから順に追加します。" : "お住まいの町丁目のごみ収集日、学校区、投票所、子育て施設、AED、公園、防災・避難所などを1ページで確認できます。掲載している町丁目は順次追加します。"}</p>
+<p class="lead">${masterHtml && intro ? escapeHtml(intro.lead) : "お住まいの町丁目のごみ収集日、学校区、投票所、子育て施設、AED、公園、防災・避難所などを1ページで確認できます。掲載している町丁目は順次追加します。"}</p>
+${intro?.featureHtml ?? ""}
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
 ${masterHtml}
 ${districts
+  .filter(({ district }) => !intro?.townSlugs?.has(district.slug))
   .map(
     ({ district, areas }) => `<section class="guide-section">
 <h2>${icon("building")}${escapeHtml(district.name)}</h2>
@@ -383,7 +386,7 @@ function townPage(master, town, detailAreas, noindex = false) {
 <p class="lead">${escapeHtml(description)}</p>
 <p class="updated-at">データ確認日：${escapeHtml(jpDate(master.generatedAt))}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
-${townSectionsHtml(master, town, { section, detailCards: detailAreas.map(areaCard).join("\n") })}
+${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
 <div class="related-links">
@@ -410,7 +413,6 @@ function masterIndexHtml(master, published) {
   return `<section class="guide-section" id="all-areas">
 <h2>${icon("building")}宝塚市の町名一覧（${master.towns.length}町名・${units.length}町丁目）</h2>
 <p>宝塚市の住民基本台帳による町丁・字別人口の表に載っている町丁目と字（${escapeHtml(jpMonthEnd(s.population.asOf))}時点）を、すべて載せています。町名のリンク先で、町丁目ごとの世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。町名ごとのページは、内容を確かめたものから順に公開しています。リンクのない町名は、まだページを公開していないか、ごみの収集日などを市の資料で町名から確認できなかった町名です。</p>
-<p><a href="${RANKING_PATH}">数字で見る宝塚市の町丁目（人口・人口密度・年齢別の上位10位）→</a></p>
 <p class="area-link-guide">${published.length}町名は、町名をクリックすると詳しい生活情報（ごみの収集日・町内の公園・避難所など）を確認できます。太字で下線と「›」が付いた町名がリンクです。</p>
 <div id="area-filter-box" hidden>
 <label for="area-filter" style="display:block;font-weight:bold;margin:0.75rem 0 0.25rem;">町名で絞り込む</label>
@@ -492,7 +494,8 @@ function main() {
   fs.mkdirSync(path.join(PUBLIC_DIR, "img"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "assets", BANNER_FILE), path.join(PUBLIC_DIR, "img", BANNER_FILE));
   if (master) fs.copyFileSync(path.join(ROOT, "assets", "area-search.js"), path.join(PUBLIC_DIR, "js", "area-search.js"));
-  writePublic(AREA_ROOT_PATH, areaIndexPage(districts, master ? masterIndexHtml(master, published) : ""));
+  const age = master ? loadAge() : null;
+  writePublic(AREA_ROOT_PATH, areaIndexPage(districts, master ? masterIndexHtml(master, published) : "", master ? indexIntro(master, published, areas, age, RANKING_PATH) : null));
   const sitemapEntries = [];
   const searchEntries = [
     {
@@ -505,7 +508,6 @@ function main() {
   ];
   const latest = [...areas.map((a) => a.verifiedAt), ...(master ? [master.generatedAt] : [])].sort().at(-1);
   sitemapEntries.push({ path: AREA_ROOT_PATH, lastmod: latest });
-  const age = master ? loadAge() : null;
   if (age) {
     writePublic(RANKING_PATH, rankingPage(master, publishedSlugs));
     sitemapEntries.push({ path: RANKING_PATH, lastmod: age.generatedAt });

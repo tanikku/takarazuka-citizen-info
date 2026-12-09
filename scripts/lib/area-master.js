@@ -221,3 +221,18 @@ ${rows.join("\n")}
 </table>
 </div>`;
 }
+
+// 一覧ページの冒頭：全町丁目の一覧・町名ページ（標準）・先行版の詳しいページの違いと、ランキングへのカード（件数はデータから）
+export function indexIntro(master, published, areas, age, rankingPath) {
+  const units = master.towns.reduce((n, t) => n + t.units.length, 0);
+  const townSlugs = new Set(published.map((t) => t.slug));
+  const detail = areas.filter((a) => townSlugs.has(a.district.slug));
+  const detailText = detail.length
+    ? `${detail.map((a) => a.name).join("・")}には、投票所・子育て施設・AEDなども載せた先行版の詳しいページがあり、${[...new Set(detail.map((a) => a.district.name))].join("・")}の町名ページから移動できます。`
+    : "";
+  const lead = `宝塚市の全${units}町丁目（${master.towns.length}町名）の世帯数・人口を一覧にしています。うち${published.length}町名は、町名ごとのページで、町丁目別の世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。${detailText}町名ごとのページは、内容を確かめたものから順に追加します。`;
+  const featureHtml = age
+    ? `<a class="area-feature-card" href="${escapeHtml(rankingPath)}"><span class="area-feature-card__tag">ランキング</span><span class="area-feature-card__title">数字で見る宝塚市の町丁目</span><span class="area-feature-card__sub">人口・人口密度・1世帯あたり人数、0〜14歳の人数と割合、65歳以上の割合を比較できます（${escapeHtml(jpDate(age.source.asOf))}時点）</span><span class="area-feature-card__arrow" aria-hidden="true">›</span></a>`
+    : "";
+  return { lead, featureHtml, townSlugs };
+}

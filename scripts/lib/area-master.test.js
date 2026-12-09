@@ -164,3 +164,20 @@ test("一覧の町名リンク：公開している町名だけをリンク（�
   for (const r of unlinked) assert.ok(!/^<tr data-q="[^"]*"><td[^>]*><a /.test(r), "未公開の町名をリンクにしない");
   for (const t of master.towns) assert.ok(html.includes(`<tr data-q="${[t.town, ...t.units.map((u) => u.name)].join(" ")}">`), `絞り込みの data-q は従来どおり：${t.town}`);
 });
+
+test("まちカルテ一覧の冒頭：全町丁目・町名ページ・先行版の詳しいページの違いを件数つきで説明し、ランキングへのカードを置く", async () => {
+  const { publishedTowns, indexIntro } = await import("./area-master.js");
+  const master = loadMaster();
+  const { published } = publishedTowns(master);
+  const areas = [{ name: "逆瀬川1丁目", district: { slug: "sakasegawa", name: "逆瀬川" } }];
+  const age = { source: { asOf: "2026-10-31" } };
+  const intro = indexIntro(master, published, areas, age, "/area/ranking/");
+  assert.equal(intro.lead, `宝塚市の全281町丁目（126町名）の世帯数・人口を一覧にしています。うち${published.length}町名は、町名ごとのページで、町丁目別の世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。逆瀬川1丁目には、投票所・子育て施設・AEDなども載せた先行版の詳しいページがあり、逆瀬川の町名ページから移動できます。町名ごとのページは、内容を確かめたものから順に追加します。`);
+  assert.ok(!/逆瀬川1丁目だけ/.test(intro.lead), "古い説明を残さない");
+  assert.match(intro.featureHtml, /^<a class="area-feature-card" href="\/area\/ranking\/">/);
+  assert.match(intro.featureHtml, /<span class="area-feature-card__title">数字で見る宝塚市の町丁目<\/span>/);
+  assert.match(intro.featureHtml, /人口・人口密度・1世帯あたり人数、0〜14歳の人数と割合、65歳以上の割合を比較できます（2026年10月31日時点）/);
+  assert.match(intro.featureHtml, /2026年10月31日時点/);
+  assert.ok(intro.townSlugs.has("sakasegawa"), "町名ページのある地区は一覧の末尾に出さない");
+  assert.equal(indexIntro(master, published, areas, null, "/area/ranking/").featureHtml, "", "年齢別人口が無ければカードを出さない");
+});
