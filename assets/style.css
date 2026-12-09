@@ -38,6 +38,20 @@ a {
   text-decoration: none;
 }
 
+/* 文中リンク（2026-12-10、リンク監査P1）：出典・注記・目次など、文章の中のリンクだけに色と下線を付ける。
+   :where() で詳細度を a:not([class]) と同じに抑え、後に書かれた部品の専用デザイン（.rule-card a、.related-links a など）を優先させる。
+   クラスの付いた部品のリンクとトップ（正式A案）は対象外。全体の a {} は変えない */
+:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc) a:not([class]) {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc) a:not([class]):hover {
+  text-decoration-thickness: 2px;
+}
+
 .icon {
   width: 1.2em;
   height: 1.2em;
@@ -2919,6 +2933,11 @@ html[data-theme="dark"] .note-box {
   text-decoration: none;
 }
 
+/* ダークモードでは --accent が明るい赤（#ff5d6c）になり、白文字とのコントラストが2.99で不足するため、ライトモードと同じ赤にする（2026-12-10） */
+html[data-theme="dark"] .gian-cta-card {
+  background: #c8102e;
+}
+
 .gian-cta-card .icon {
   color: #fff;
 }
@@ -3756,10 +3775,13 @@ a:focus-visible, button:focus-visible {
   }
 
   .toc li a {
-    display: block;
-    padding: 2px 4px;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 4px;
     margin: 0 -4px;
     border-radius: 4px;
+    overflow-wrap: anywhere;
   }
 
   .toc li a:hover,
