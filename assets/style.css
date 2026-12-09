@@ -4322,6 +4322,28 @@ a:focus-visible, button:focus-visible {
   outline-offset: 2px;
 }
 
+/* 企画紹介ページ（/jitsuryoku）の連載一覧。トップと同じカードに「記事を読む」を添える（2026-12-10） */
+.jitsuryoku-sub--page {
+  margin: 16px 0 20px;
+}
+
+.jitsuryoku-sub--page .jitsuryoku-sub__head {
+  font-size: inherit;
+}
+
+.jitsuryoku-sub__cta {
+  grid-column: 2 / -1;
+  justify-self: end;
+  color: #c8102e;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.jitsuryoku-sub__item:hover .jitsuryoku-sub__cta {
+  text-decoration: underline;
+}
+
 /* 狭い幅では、日付を題名の下に回す */
 @media (max-width: 480px) {
   .jitsuryoku-sub__item {

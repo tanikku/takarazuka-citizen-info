@@ -994,7 +994,7 @@ export function jitsuryokuPage(siteUrl, seriesListHtml = "", latest = null) {
 <p class="jitsuryoku-lead">宝塚を、知っているつもりだった。</p>
 <p>毎日の暮らしの中で、宝塚市のことは分かっているつもりでも、データで見ると意外な姿が見えてくることがあります。この企画は、宝塚市を、規模や性格が近い他の都市と、公的な統計で並べて見直す調査です。</p>
 ${notice}
-
+${seriesListHtml}
 ${staticSectionHeading("企画の目的")}
 <ul>
 <li>宝塚市の特徴を、感覚だけでなくデータで知る手がかりをつくります。</li>
@@ -1030,7 +1030,7 @@ ${staticSectionHeading("調査のルール")}
 <li>確認できなかった数字は、推測で補わず、分からないこととして書きます。</li>
 </ul>
 
-${seriesListHtml}${staticSectionHeading("関連するページ")}
+${staticSectionHeading("関連するページ")}
 <ul>
 <li><a href="/category/shigikai/zaisei-watch">宝塚市財政ウォッチ</a>：宝塚市の財政状況と決算を、公式資料をもとに整理しています。</li>
 <li><a href="/about">運営者情報</a>：本サイトの編集方針や情報源を説明しています。</li>

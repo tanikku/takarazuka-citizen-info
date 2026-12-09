@@ -361,11 +361,18 @@ export function latestEpisodeNotice(episodes) {
 
 // 企画紹介ページの「これまでの連載」。公開できる回が1つも無いときは空文字を返し、既存の出力を変えない。
 // firstEpisode は仕組みの対象外の第1弾。{ slug, title, date } を渡すと一覧の末尾に並べる
+// 企画紹介ページの連載一覧（2026-12-10）。公開判定を通った回だけを、新しい順にカード型のリンクで並べる（トップの「これまでの回」と同じ部品）。
+// カード全体が1つのリンクで、回数・題名・公開日・「記事を読む」を出す
 export function episodeListHtml(episodes, firstEpisode = null) {
   if (episodes.length === 0) return "";
-  const items = [...episodes].sort((a, b) => b.episode - a.episode).map((ep) => `<li><a href="/jitsuryoku/${escapeHtml(ep.slug)}">第${ep.episode}弾　${escapeHtml(ep.title)}</a>（${jpDate(episodeDate(ep))}）</li>`);
-  if (firstEpisode) items.push(`<li><a href="/jitsuryoku/${escapeHtml(firstEpisode.slug)}">第1弾　${escapeHtml(firstEpisode.title)}</a>（${jpDate(firstEpisode.date)}）</li>`);
-  return `<h2 id="series-list" class="guide-q" style="font-size:1rem;">これまでの連載</h2>\n<ul>${items.join("")}</ul>\n`;
+  const card = (no, slug, title, date) => `<li><a class="jitsuryoku-sub__item" href="/jitsuryoku/${escapeHtml(slug)}"><span class="jitsuryoku-sub__no">第${no}弾</span><span class="jitsuryoku-sub__ttl">${escapeHtml(title)}</span><span class="jitsuryoku-sub__date">${jpDate(date)}公開</span><span class="jitsuryoku-sub__cta" aria-hidden="true">記事を読む ›</span></a></li>`;
+  const items = [...episodes].sort((a, b) => b.episode - a.episode).map((ep) => card(ep.episode, ep.slug, ep.title, episodeDate(ep)));
+  if (firstEpisode) items.push(card(1, firstEpisode.slug, firstEpisode.title, firstEpisode.date));
+  return `<section class="jitsuryoku-sub jitsuryoku-sub--page" id="series-list" aria-labelledby="series-list-title">
+<h2 class="jitsuryoku-sub__head"><span class="jitsuryoku-sub__label" id="series-list-title">全${items.length}回を読む</span><span class="jitsuryoku-sub__note">これまでの連載（新しい順）</span></h2>
+<ol class="jitsuryoku-sub__list">${items.join("")}</ol>
+</section>
+`;
 }
 
 // 承認者の公開鍵（PEM。鍵の更新中は複数を並べてよい）。リポジトリの外（ビルド環境の変数）から受け取る。無い・不正なときは null（予約・公開済みは出さない）

@@ -314,8 +314,16 @@ test("連載一覧：第N弾の表記で新しい順に並べ、第1弾を末尾
   const first = { slug: "zeishu-shigoto", title: "第1弾の題", date: "2026-10-30" };
   const list = episodeListHtml([approve(draft())], first);
   assert.ok(list.includes('id="series-list"'));
-  assert.ok(list.indexOf("第2弾　第2回のテスト") < list.indexOf("第1弾　第1弾の題"));
-  assert.ok(list.includes('href="/jitsuryoku/zeishu-shigoto"') && list.includes("2026年10月30日"));
+  assert.ok(list.indexOf("第2回のテスト") < list.indexOf("第1弾の題"), "新しい順");
+  assert.ok(list.includes('href="/jitsuryoku/zeishu-shigoto"') && list.includes("2026年10月30日公開"));
+  assert.match(list, /全2回を読む/);
+  // カード全体が1つのリンクで、回数・題名・公開日・「記事を読む」を持つ。リンクは入れ子にしない
+  const cards = [...list.matchAll(/<a class="jitsuryoku-sub__item" href="([^"]+)">(.*?)<\/a>/g)];
+  assert.deepEqual(cards.map((m) => m[1]), ["/jitsuryoku/ep2-sample", "/jitsuryoku/zeishu-shigoto"]);
+  for (const [, , inner] of cards) {
+    assert.match(inner, /<span class="jitsuryoku-sub__no">第\d+弾<\/span><span class="jitsuryoku-sub__ttl">[^<]+<\/span><span class="jitsuryoku-sub__date">[^<]+公開<\/span><span class="jitsuryoku-sub__cta" aria-hidden="true">記事を読む ›<\/span>/);
+    assert.ok(!inner.includes("<a "), "入れ子のリンクなし");
+  }
   assert.equal(episodeListHtml([], first), "");
 });
 
@@ -336,4 +344,16 @@ test("ビルドの配線：sitemap・検索インデックス・ページ・一�
   assert.match(build, /if \(seriesSelection\.errors\.length > 0\) throw/);
   assert.equal((build.match(/loadEpisodes\(/g) ?? []).length, 1, "読み込みは1箇所だけ");
   assert.doesNotMatch(build, /seriesSelection\.excluded\.map\(\(x\) => .*(episodePage|writeFile)/);
+});
+
+test("企画紹介ページ：連載一覧はページ冒頭（企画の目的より前）に1つだけ。公開判定を通らない回は出さない", () => {
+  const ep2 = approve(draft());
+  const ep3 = draft({ slug: "ep3-sample", episode: 3, title: "第3回のテスト", scheduledAt: SLOT2 });
+  const after3 = SLOT2_UTC - SLOT_UTC + SEC;
+  const shown = selectEpisodes([ep2, ep3], ctx(after3)).publish; // ep3 は未承認
+  const page = jitsuryokuPage(SITE, episodeListHtml(shown, { slug: "zeishu-shigoto", title: "第1弾の題", date: "2026-10-30" }), latestEpisodeNotice(shown));
+  assert.equal((page.match(/id="series-list"/g) || []).length, 1, "一覧は1つ");
+  assert.ok(page.indexOf('id="series-list"') < page.indexOf("企画の目的"), "冒頭付近に置く");
+  assert.ok(!page.includes("ep3-sample") && !page.includes("第3回のテスト"), "未承認の回を出さない");
+  assert.match(page, /全2回を読む/);
 });
