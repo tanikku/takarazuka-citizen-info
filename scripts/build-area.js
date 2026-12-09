@@ -6,6 +6,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { layout, escapeHtml, icon, adsAllowedFor } from "./templates.js";
 import { loadAge, computeRankings, rankingBody, RANKING_PATH } from "./lib/area-ranking.js";
+import { loadMapPoints, townMapLinksHtml, rankingMapCell, rankingMapNote } from "./lib/area-map.js";
+
+// 周辺地図リンク（地理院地図・外部サイト）。点は全件照合済みの町丁目だけ（data/area-master/map-points.json）
+const MAP_POINTS = loadMapPoints();
 import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, indexIntro, jpDate, jpMonthEnd } from "./lib/area-master.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -386,7 +390,7 @@ function townPage(master, town, detailAreas, noindex = false) {
 <p class="lead">${escapeHtml(description)}</p>
 <p class="updated-at">データ確認日：${escapeHtml(jpDate(master.generatedAt))}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
-${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
+${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
 <div class="related-links">
@@ -437,7 +441,8 @@ function rankingPage(master, publishedSlugs) {
   const bodyHtml = `${breadcrumbNav(crumbs)}
 <div class="page-content">
 <h1>数字で見る宝塚市の町丁目</h1>
-${rankingBody(result, publishedSlugs)}
+${rankingBody(result, publishedSlugs, MAP_POINTS ? (name) => rankingMapCell(MAP_POINTS, name) : null)}${MAP_POINTS ? `
+${rankingMapNote(MAP_POINTS)}` : ""}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
 <div class="related-links">

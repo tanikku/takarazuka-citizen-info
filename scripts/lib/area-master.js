@@ -111,7 +111,7 @@ function populationCell(u) {
 }
 
 // 町名ページの本文（パンくず・見出しは呼び出し側）。icon/section は build-area.js のものを受け取る
-export function townSectionsHtml(master, town, { section, detailCards = "" }) {
+export function townSectionsHtml(master, town, { section, detailCards = "", mapLinksHtml = "" }) {
   const f = townFacts(master, town);
   const src = master.sources;
   const parts = [];
@@ -125,6 +125,7 @@ export function townSectionsHtml(master, town, { section, detailCards = "" }) {
 <p class="source-note">出典：${ext(src.population.pageUrl, src.population.name)}（${escapeHtml(jpMonthEnd(src.population.asOf))}時点の住民基本台帳。数値が極めて少ない地区は市が非公表にしています）</p>`,
     ),
   );
+  if (mapLinksHtml) parts.push(section("map", "building", "地図で見る（外部サイト）", mapLinksHtml));
 
   if (f.garbage.length > 0) {
     const blocks = f.garbage.map((g) => {

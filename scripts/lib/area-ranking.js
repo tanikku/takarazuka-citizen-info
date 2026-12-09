@@ -66,7 +66,8 @@ const cell = (tag, v, right = false) => `<${tag} style="padding:0.5rem;text-alig
 const ext = (url, text) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
 
 // 本文。リンクは公開している町名のページにだけ付ける
-export function rankingBody(result, publishedSlugs) {
+// mapCell：地図の列（第1段階の試作）。渡さなければ列を出さない
+export function rankingBody(result, publishedSlugs, mapCell = null) {
   const asOf = jpDate(result.asOf);
   const name = (x) => (publishedSlugs.has(x.slug) ? `<a class="area-town-link" href="/area/${escapeHtml(x.slug)}/">${escapeHtml(x.name)}<span class="area-town-arrow" aria-hidden="true">›</span></a>` : escapeHtml(x.name));
   // 人口密度の1位は、元の人口と面積を添える（統計の値から計算したことだけを書き、理由の推測はしない）
@@ -79,9 +80,9 @@ export function rankingBody(result, publishedSlugs) {
 <h2>${escapeHtml(r.label)}（上位${TOP_N}位）</h2>
 <p class="source-note">計算式：${escapeHtml(r.formula)}。対象：${escapeHtml(r.target)}（${r.list.length}町丁目）。</p>
 <div class="table-scroll"><table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
-<thead><tr style="background:var(--bg);">${cell("th", "順位")}${cell("th", "町丁目")}${cell("th", r.unit === "%" ? "割合" : r.unit === "人/ha" ? "人口密度" : "人数", true)}</tr></thead>
+<thead><tr style="background:var(--bg);">${cell("th", "順位")}${cell("th", "町丁目")}${cell("th", r.unit === "%" ? "割合" : r.unit === "人/ha" ? "人口密度" : "人数", true)}${mapCell ? cell("th", "地図") : ""}</tr></thead>
 <tbody>
-${topN(r.list).map((x) => `<tr>${cell("td", `${x.rank}位`)}${cell("td", name(x))}${cell("td", `${fmt(x.value, r.digits)}${escapeHtml(r.unit)}`, true)}</tr>`).join("\n")}
+${topN(r.list).map((x) => `<tr>${cell("td", `${x.rank}位`)}${cell("td", name(x))}${cell("td", `<span style="white-space:nowrap;">${fmt(x.value, r.digits)}${escapeHtml(r.unit)}</span>`, true)}${mapCell ? cell("td", mapCell(x.name)) : ""}</tr>`).join("\n")}
 </tbody></table></div>
 ${densityNote(r)}</section>`);
   const ex = result.excluded;
