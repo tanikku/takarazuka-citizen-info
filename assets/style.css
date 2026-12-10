@@ -40,15 +40,16 @@ a {
 
 /* 文中リンク（2026-12-10、リンク監査P1）：出典・注記・目次など、文章の中のリンクだけに色と下線を付ける。
    :where() で詳細度を a:not([class]) と同じに抑え、後に書かれた部品の専用デザイン（.rule-card a、.related-links a など）を優先させる。
-   クラスの付いた部品のリンクとトップ（正式A案）は対象外。全体の a {} は変えない */
-:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc) a:not([class]) {
+   クラスの付いた部品のリンクとトップ（正式A案）は対象外。全体の a {} は変えない。
+   2026-12-10 追加：宝塚の実力の出典（.jf-source）、/area/ の表、固定ページ（.page-content > .panel 直下）の本文 */
+:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc, .jf-source, #area-table td, body:not(.ah-home) .page-content > .panel > p, body:not(.ah-home) .page-content > .panel > ul:not([class]) > li, body:not(.ah-home) .page-content > .panel > ol:not([class]) > li) a:not([class]) {
   color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc) a:not([class]):hover {
+:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc, .jf-source, #area-table td, body:not(.ah-home) .page-content > .panel > p, body:not(.ah-home) .page-content > .panel > ul:not([class]) > li, body:not(.ah-home) .page-content > .panel > ol:not([class]) > li) a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
 
@@ -3784,6 +3785,13 @@ a:focus-visible, button:focus-visible {
     overflow-wrap: anywhere;
   }
 
+  /* 注記の段落のリンク1つ（「→ 一覧へ」など）：インラインのまま上下に余白を付け、押せる範囲だけ広げる（高さ16px→28px以上）。
+     インライン要素の上下の余白は行の高さを変えないので、文の中のリンクの折り返しや段落の高さは変わらない。
+     縦に並ぶリンク（吹奏楽ガイド・財政ウォッチ）で押せる範囲が重ならない大きさ（8px以上は重なる）にする（2026-12-10） */
+  body:not(.ah-home) p.panel-note > a:only-child {
+    padding: 6px 0;
+  }
+
   .toc li a:hover,
   .toc li a:focus-visible {
     background: var(--accent-soft);
@@ -4805,6 +4813,9 @@ html[data-theme="dark"] .jf-hero__tag, html[data-theme="dark"] .jf-h2__no { colo
 .jf-city__list li:first-child { border-top: 0; }
 .jf-kind { display: inline-block; font-size: 0.9rem; border: 1px solid var(--border); border-radius: 4px; padding: 0 0.5em; margin-right: 0.5em; color: var(--text-sub); }
 .jf-city__detail, .jf-city__src { display: block; font-size: 1rem; color: var(--text-sub); }
+/* 都市カードの出典リンク：リンク色と下線（2026-12-10、リンク監査の残件） */
+a.jf-city__src { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a.jf-city__src:hover { text-decoration-thickness: 2px; }
 /* まとめ */
 .jf-sum { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }
 .jf-sum__box { border: 2px solid var(--border); border-radius: 12px; padding: 0.75rem 1rem; background: var(--surface); }

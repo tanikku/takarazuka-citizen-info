@@ -36,11 +36,21 @@ test("この変更はスマホ幅（600px以下）の規則の中だけにある
 
 test("文中リンク（出典・注記・目次など）だけに色と下線。:where() で詳細度を抑え、全体の a {} は変えない（2026-12-10）", () => {
   assert.match(CSS, /^a \{\s*color: inherit;\s*text-decoration: none;\s*\}/m, "全体の a {} はそのまま");
-  const rule = CSS.match(/:where\(([^)]*\([^)]*\)[^)]*|[^)]*)\) a:not\(\[class\]\) \{([^}]*)\}/);
-  assert.ok(rule, "文中リンクの規則がある");
-  for (const sel of [".article-source", ".source-note", "body:not(.ah-home) .panel-note", ".disclosure-box", ".guide-section p", ".jf-sources", ".toc"]) assert.ok(rule[1].includes(sel), sel);
-  assert.match(rule[2], /color: var\(--link\);/);
-  assert.match(rule[2], /text-decoration: underline;/);
+  const start = CSS.indexOf(":where(.article-source");
+  assert.ok(start >= 0, "文中リンクの規則がある");
+  const head = CSS.slice(start, CSS.indexOf("{", start));
+  assert.ok(head.trim().endsWith(") a:not([class])"), "クラスの付いた部品リンクは対象外");
+  const body = CSS.slice(CSS.indexOf("{", start) + 1, CSS.indexOf("}", start));
+  for (const sel of [".article-source", ".source-note", "body:not(.ah-home) .panel-note", ".disclosure-box", ".guide-section p", ".jf-sources", ".toc", ".jf-source", "#area-table td", "body:not(.ah-home) .page-content > .panel > p"]) assert.ok(head.includes(sel), sel);
+  assert.match(body, /color: var\(--link\);/);
+  assert.match(body, /text-decoration: underline;/);
+  assert.match(CSS, /a\.jf-city__src \{ color: var\(--link\); text-decoration: underline;/, "都市カードの出典リンク");
+});
+
+test("注記の段落のリンク1つは、スマホで上下の余白だけを足して押せる範囲を広げる（表示形式・行の高さは変えない）", () => {
+  const rule = lastMobileBlock.match(/body:not\(\.ah-home\) p\.panel-note > a:only-child \{([^}]*)\}/)?.[1] ?? "";
+  assert.match(rule, /padding: 6px 0;/, "縦に並ぶリンクの押せる範囲が重ならない大きさ");
+  assert.doesNotMatch(rule, /display:/);
 });
 
 test("ダークモードの赤いカード（.gian-cta-card）は、白文字とのコントラストが4.5以上の背景にする", () => {
