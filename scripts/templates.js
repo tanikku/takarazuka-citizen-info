@@ -777,9 +777,9 @@ const GUIDE_NAV_ITEMS = [
 // 文言の「|」は狭い画面で改行してよい位置（表示しない）。「・」の後も改行してよい
 const PILLAR_ITEMS = [
   { tag: "暮らし", title: "暮らしのガイド", desc: "ゴミ・手続き・子育ての|情報を|まとめています", links: [{ href: "/category/kurashi", label: "くらしのガイド・記事" }, { href: "/category/kosodate/guide", label: "子育て支援|まとめ" }] },
-  { tag: "地域情報", title: "まちカルテ", desc: "町丁目ごとの|生活情報を|確認できます", links: [{ href: "/area/", label: "町丁目別の|生活情報" }, { href: "/area/sakasegawa/", label: "逆瀬川の|まちカルテ" }] },
+  { tag: "地域情報", title: "まちカルテ", desc: "町丁目ごとの|生活情報を|確認できます", links: [{ href: "/area/", label: "町丁目別の|生活情報" }, { href: "/area/ranking/", label: "数字で見る|町丁目ランキング" }] },
   { tag: "現地取材", title: "現地取材・観光", desc: "実際に歩いた|写真と|観光ガイドを|まとめています", links: [{ href: "/category/kanko", label: "観光ガイド・記事" }, { href: "/photo", label: "現地取材|フォト" }] },
-  { tag: "分析・記録", title: "宝塚の実力・市議会ウォッチ", desc: "統計や|議会の動きから|宝塚を|読み解きます", links: [{ href: "/jitsuryoku", label: "宝塚の実力" }, { href: "/category/shigikai", label: "市議会|ウォッチ" }] },
+  { tag: "分析・記録", title: "宝塚を読み解く", desc: "他都市との比較と、|市議会の動きを|それぞれ|確認できます", links: [{ href: "/jitsuryoku", label: "宝塚の実力を|読む" }, { href: "/category/shigikai", label: "市議会ウォッチを|見る" }] },
 ];
 
 // 語の途中で折り返さないよう、「|」と「・」の後にだけ改行の候補（<wbr>）を置く（CSS の word-break: keep-all と組み合わせる）

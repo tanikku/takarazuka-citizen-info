@@ -17,13 +17,13 @@ test("トップの4つの入口：ラベル・見出し・要約・リンク8件
   const plain = row.replace(/<wbr>/g, "");
   assert.ok(html.includes('<h2 class="ah-sec-title" id="pillars-title"><span>宝塚Todayの4つの入口</span></h2>'));
   assert.ok(row.startsWith('<nav class="pillar-row" aria-labelledby="pillars-title">'));
-  for (const t of ["暮らしのガイド", "まちカルテ", "現地取材・観光", "宝塚の実力・市議会ウォッチ"]) assert.ok(plain.includes(`<h3 class="pillar-title">${t}</h3>`), t);
-  for (const d of ["ゴミ・手続き・子育ての情報をまとめています", "町丁目ごとの生活情報を確認できます", "実際に歩いた写真と観光ガイドをまとめています", "統計や議会の動きから宝塚を読み解きます"]) assert.ok(plain.includes(`<p class="pillar-desc">${d}</p>`), d);
+  for (const t of ["暮らしのガイド", "まちカルテ", "現地取材・観光", "宝塚を読み解く"]) assert.ok(plain.includes(`<h3 class="pillar-title">${t}</h3>`), t);
+  for (const d of ["ゴミ・手続き・子育ての情報をまとめています", "町丁目ごとの生活情報を確認できます", "実際に歩いた写真と観光ガイドをまとめています", "他都市との比較と、市議会の動きをそれぞれ確認できます"]) assert.ok(plain.includes(`<p class="pillar-desc">${d}</p>`), d);
   assert.deepEqual([...plain.matchAll(/<p class="pillar-tag">([^<]+)<\/p>/g)].map((m) => m[1]), ["暮らし", "地域情報", "現地取材", "分析・記録"]);
   assert.ok(!row.includes("<svg") && !row.includes("pillar-icon"), "4つの入口にアイコンは出さない");
   assert.ok(!row.includes("|"), "改行位置の印（|）は表示しない");
   const links = [...row.matchAll(/<a class="(pillar-main|pillar-sub)" href="([^"]+)"/g)].map((m) => [m[1], m[2]]);
-  assert.deepEqual(links.map((l) => l[1]), ["/category/kurashi", "/category/kosodate/guide", "/area/", "/area/sakasegawa/", "/category/kanko", "/photo", "/jitsuryoku", "/category/shigikai"]);
+  assert.deepEqual(links.map((l) => l[1]), ["/category/kurashi", "/category/kosodate/guide", "/area/", "/area/ranking/", "/category/kanko", "/photo", "/jitsuryoku", "/category/shigikai"]);
   assert.deepEqual(links.map((l) => l[0]), ["pillar-main", "pillar-sub", "pillar-main", "pillar-sub", "pillar-main", "pillar-sub", "pillar-main", "pillar-sub"]);
   assert.equal((row.match(/<span class="pillar-arrow" aria-hidden="true">›<\/span>/g) ?? []).length, 4);
   assert.ok(!/<a [^>]*>(?:(?!<\/a>)[\s\S])*<a /.test(row), "リンクを入れ子にしない");
@@ -460,7 +460,17 @@ test("トップのまちカルテの入口：件数はデータから入れ、�
   assert.ok(row.includes('<p class="pillar-desc">全281町丁目の人口・世帯数と、80町名のごみ収集日・公園・避難所を確認できます</p>'));
   assert.ok(row.includes('<a class="pillar-main" href="/area/"><span class="pillar-label">自分の町を調べる</span>'));
   assert.ok(!row.includes("学校区"), "未公開の学校区を入口でうたわない");
-  for (const d of ["ゴミ・手続き・子育ての情報をまとめています", "実際に歩いた写真と観光ガイドをまとめています", "統計や議会の動きから宝塚を読み解きます"]) assert.ok(row.includes(`<p class="pillar-desc">${d}</p>`), d);
+  for (const d of ["ゴミ・手続き・子育ての情報をまとめています", "実際に歩いた写真と観光ガイドをまとめています", "他都市との比較と、市議会の動きをそれぞれ確認できます"]) assert.ok(row.includes(`<p class="pillar-desc">${d}</p>`), d);
   const links = [...row.matchAll(/<a class="(?:pillar-main|pillar-sub)" href="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(links, ["/category/kurashi", "/category/kosodate/guide", "/area/", "/area/sakasegawa/", "/category/kanko", "/photo", "/jitsuryoku", "/category/shigikai"]);
+  assert.deepEqual(links, ["/category/kurashi", "/category/kosodate/guide", "/area/", "/area/ranking/", "/category/kanko", "/photo", "/jitsuryoku", "/category/shigikai"]);
+});
+
+test("トップの分析・記録の入口：宝塚の実力と市議会ウォッチを別々の主・補助リンクで示し、まちカルテの補助リンクはランキング（2026-12-10）", () => {
+  const html = home({ areaStats: { units: 281, publishedTowns: 80 } });
+  const row = html.slice(html.indexOf('<nav class="pillar-row"'), html.indexOf("</nav>", html.indexOf('<nav class="pillar-row"'))).replace(/<wbr>/g, "");
+  assert.ok(row.includes('<a class="pillar-main" href="/jitsuryoku"><span class="pillar-label">宝塚の実力を読む</span>'));
+  assert.ok(row.includes('<a class="pillar-sub" href="/category/shigikai">市議会ウォッチを見る</a>'));
+  assert.ok(row.includes('<a class="pillar-sub" href="/area/ranking/">数字で見る町丁目ランキング</a>'));
+  assert.ok(!row.includes("逆瀬川"), "逆瀬川だけを入口に出さない");
+  assert.equal((row.match(/<div class="pillar-card">/g) || []).length, 4, "4カード構成のまま");
 });
