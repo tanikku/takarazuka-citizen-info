@@ -128,7 +128,8 @@ export function townSectionsHtml(master, town, { section, detailCards = "", mapL
   if (mapLinksHtml) parts.push(section("map", "building", "地図で見る（外部サイト）", mapLinksHtml));
 
   if (f.garbage.length > 0) {
-    const blocks = f.garbage.map((g) => {
+    // 通常の収集日を先に、一部の集積場所だけが対象の「コンテナ収集箇所」を後に並べる
+    const blocks = [...f.garbage.filter((g) => !g.container), ...f.garbage.filter((g) => g.container)].map((g) => {
       const heading = g.container ? `${displayLabel(g.label)}のコンテナ収集箇所（市の案内による区分）` : displayLabel(g.label);
       return `<div class="rule-card"><strong>${escapeHtml(heading)}</strong>${g.unitsHere.length < g.units.length || g.units.length > 1 ? `<br>対象：${escapeHtml(g.units.join("・"))}` : ""}</div>
 ${table(["ごみの種類", "収集日"], g.schedule.map((s) => [s.type, s.days]))}
@@ -170,6 +171,18 @@ ${table(["施設・場所", "区分", "浸水時の開設", "土砂災害時の�
 ${f.shelters.some((s) => s.notes?.length) ? `<ul>${f.shelters.filter((s) => s.notes?.length).map((s) => `<li>${escapeHtml(s.name)}：${escapeHtml(s.notes.join("／"))}（市の一覧の注記）</li>`).join("")}</ul>` : ""}
 <p class="source-note">出典：${ext(src.shelters.url, src.shelters.name)}（${src.shelters.updatedAt ? `${escapeHtml(jpDate(src.shelters.updatedAt))}更新、` : ""}${escapeHtml(jpDate(src.shelters.retrievedAt))}確認）</p>
 <p class="source-note">〇・×は、市の一覧の「浸水時の開設」「土砂災害時の開設」欄の表示です。〇はその災害のときに開設の対象となる施設、×は対象とならない施設を表し、いま開設しているという意味ではありません。市は、避難所を開設するときはホームページや安心メールなどで知らせるとしています。</p>`,
+      ),
+    );
+  } else {
+    // 一覧に町内の施設が無い町。節ごと消すと「載せ忘れ」か「無い」か分からないので、無いことと確かめ方だけを書く（近くの避難所は推測で挙げない）
+    parts.push(
+      section(
+        "shelters",
+        "alert",
+        "避難所・避難地",
+        `<p>市の避難所・避難地等一覧には、${escapeHtml(town.town)}の中に所在地がある施設・場所は載っていません。近くの避難所は、${ext(src.shelters.url, "市の一覧")}で周辺の町を含めて確認してください。</p>
+<div class="disclosure-box">災害の種類や状況によって開設される避難所は異なるため、避難するときは宝塚市の最新の避難所開設情報を確認してください。</div>
+<p class="source-note">出典：${ext(src.shelters.url, src.shelters.name)}（${src.shelters.updatedAt ? `${escapeHtml(jpDate(src.shelters.updatedAt))}更新、` : ""}${escapeHtml(jpDate(src.shelters.retrievedAt))}確認）</p>`,
       ),
     );
   }

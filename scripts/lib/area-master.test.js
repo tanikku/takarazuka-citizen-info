@@ -181,3 +181,39 @@ test("まちカルテ一覧の冒頭：全町丁目・町名ページ・先行�
   assert.ok(intro.townSlugs.has("sakasegawa"), "町名ページのある地区は一覧の末尾に出さない");
   assert.equal(indexIntro(master, published, areas, null, "/area/ranking/").featureHtml, "", "年齢別人口が無ければカードを出さない");
 });
+
+test("町名ページ：町内に避難所の掲載がない町は、無いことと市の一覧への案内を出し、施設名を補わない", async () => {
+  const { loadMaster, publishedTowns, townFacts, townSectionsHtml } = await import("./area-master.js");
+  const master = loadMaster();
+  const section = (id, _icon, heading, html) => `<section id="${id}"><h2>${heading}</h2>${html}</section>`;
+  const towns = publishedTowns(master).published;
+  const none = towns.filter((t) => townFacts(master, t).shelters.length === 0);
+  assert.ok(none.length > 0 && none.length < towns.length);
+  for (const t of towns) {
+    const part = /<section id="shelters">.*?<\/section>/s.exec(townSectionsHtml(master, t, { section }))[0];
+    const isNone = none.includes(t);
+    assert.equal(part.includes(`${t.town}の中に所在地がある施設・場所は載っていません`), isNone, t.town);
+    assert.ok(part.includes(master.sources.shelters.url), t.town);
+    if (isNone) {
+      assert.ok(!part.includes("<table"), t.town);
+      for (const s of master.shelters) assert.ok(!part.includes(s.name), `${t.town}: ${s.name}`);
+    }
+  }
+  // 「載っていない」と書く町の名前が、町丁目に結び付けられなかった施設の所在地にも無いこと
+  for (const s of master.shelters.filter((x) => !x.unit)) for (const t of none) assert.ok(!s.address.startsWith(t.town), `${t.town}: ${s.name}`);
+});
+
+test("町名ページ：コンテナ収集箇所は、通常の収集日より後に出す", async () => {
+  const { loadMaster, publishedTowns, townFacts, townSectionsHtml } = await import("./area-master.js");
+  const master = loadMaster();
+  const section = (id, _icon, heading, html) => `<section id="${id}"><h2>${heading}</h2>${html}</section>`;
+  const towns = publishedTowns(master).published.filter((t) => townFacts(master, t).garbage.some((g) => g.container));
+  assert.ok(towns.length > 0);
+  for (const t of towns) {
+    const part = /<section id="garbage">.*?<\/section>/s.exec(townSectionsHtml(master, t, { section }))[0];
+    const heads = [...part.matchAll(/<div class="rule-card"><strong>(.*?)<\/strong>/g)].map((m) => m[1].includes("コンテナ収集箇所"));
+    assert.equal(heads.length, townFacts(master, t).garbage.length, t.town);
+    assert.deepEqual(heads, [...heads].sort((a, b) => a - b), t.town);
+    assert.ok(part.indexOf("note-box") < part.indexOf("rule-card"), "コンテナ収集箇所があることの注意は先頭のまま");
+  }
+});
