@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadRejectedUrlSet, isRejectedUrl } from "./lib/pending-shared.js";
+import { SourceError, fetchText } from "./lib/fetch-source.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PENDING_DIR = path.join(__dirname, "..", "data", "pending");
@@ -30,9 +31,12 @@ function slugify(link) {
 }
 
 async function main() {
-  const res = await fetch(LIST_URL);
-  const html = await res.text();
+  const { text: html } = await fetchText(LIST_URL);
   const $ = cheerio.load(html);
+
+  // 新着情報が1件もないトップページは考えにくいので、画面の変更とみなす（無言の0件にしない）
+  const rows = $("#shintyaku dl.new dt");
+  if (rows.length === 0) throw new SourceError("structure", `新着情報の一覧がありません（#shintyaku dl.new dt が0件）: ${LIST_URL}`);
 
   fs.mkdirSync(PENDING_DIR, { recursive: true });
   const rejectedUrls = loadRejectedUrlSet();
@@ -41,7 +45,7 @@ async function main() {
   let skippedCount = 0;
   let rejectedSkipped = 0;
 
-  $("#shintyaku dl.new dt").each((_, dt) => {
+  rows.each((_, dt) => {
     const dateText = $(dt).clone().children().remove().end().text().trim(); // 例: 2026/06/18
     const category = $(dt).find("span").first().text().trim();
     const dd = $(dt).next("dd");
@@ -87,11 +91,11 @@ async function main() {
     savedCount += 1;
   });
 
-  console.log(`兵庫県警察 新着情報: 新規候補保存 ${savedCount}件 / スキップ ${skippedCount}件 / 却下済み再取得防止 ${rejectedSkipped}件`);
+  console.log(`兵庫県警察 新着情報: 一覧 ${rows.length}件 / 新規候補保存 ${savedCount}件 / スキップ ${skippedCount}件 / 却下済み再取得防止 ${rejectedSkipped}件`);
   console.log(`保存先: ${PENDING_DIR}`);
 }
 
 main().catch((error) => {
-  console.error("兵庫県警察 新着情報の取得に失敗しました:", error);
+  console.error(`兵庫県警察 新着情報の取得に失敗しました: ${error.message}`);
   process.exitCode = 1;
 });

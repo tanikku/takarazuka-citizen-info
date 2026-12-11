@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { SourceError, fetchText } from "./lib/fetch-source.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WEATHER_JSON = path.join(__dirname, "..", "data", "weather.json");
@@ -21,9 +22,7 @@ function weatherCodeToLabel(code) {
 }
 
 async function main() {
-  const res = await fetch(FORECAST_URL);
-  if (!res.ok) throw new Error(`気象庁データの取得に失敗しました (${res.status})`);
-  const data = await res.json();
+  const data = JSON.parse((await fetchText(FORECAST_URL)).text);
 
   const shortTerm = data[0];
   const nanbu = shortTerm.timeSeries[0].areas.find((a) => a.area.name === "南部");
@@ -36,6 +35,8 @@ async function main() {
   const { label, emoji } = weatherCodeToLabel(weatherCode);
 
   const forecastDate = kobeTemps?.timeDefines?.[0]?.slice(0, 10) ?? "";
+  // 必要な値が欠けた予報で、前回の正しい予報を上書きしない
+  if (!weatherCode || !forecastDate || !shortTerm.reportDatetime) throw new SourceError("structure", `予報データの形が想定と違います: ${FORECAST_URL}`);
   const tempMin = kobeArea?.temps?.[0] ?? null;
   const tempMax = kobeArea?.temps?.[1] ?? null;
 
@@ -69,6 +70,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error("天気データの取得に失敗しました:", error);
+  console.error(`天気データの取得に失敗しました: ${error.message}`);
   process.exitCode = 1;
 });

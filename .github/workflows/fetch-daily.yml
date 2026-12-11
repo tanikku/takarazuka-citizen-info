@@ -25,11 +25,20 @@ jobs:
 
       - run: npm install
 
-      - run: npm run fetch:all
+      # 1つの取得に失敗しても、取れた分の整理・天気の更新・コミットまで進める。失敗は最後のステップでジョブの失敗にする
+      - name: 候補記事の取得
+        id: sources
+        continue-on-error: true
+        timeout-minutes: 10
+        run: npm run fetch:all
 
       - run: npm run clean:pending
 
-      - run: npm run fetch:weather
+      - name: 天気の取得
+        id: weather
+        continue-on-error: true
+        timeout-minutes: 5
+        run: npm run fetch:weather
 
       - name: 取得した候補・天気データをコミット
         run: |
@@ -38,3 +47,9 @@ jobs:
           git add data/pending/ data/weather.json
           git diff --staged --quiet || git commit -m "候補記事・天気データの自動取得（$(date -u +%Y-%m-%d)）"
           git push
+
+      - name: 取得の失敗を知らせる
+        if: steps.sources.outcome == 'failure' || steps.weather.outcome == 'failure'
+        run: |
+          echo "::error::取得に失敗した情報源があります（候補記事: ${{ steps.sources.outcome }} / 天気: ${{ steps.weather.outcome }}）。取れた分はコミット済みです"
+          exit 1

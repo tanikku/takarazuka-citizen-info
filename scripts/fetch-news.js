@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadRejectedUrlSet, isRejectedUrl } from "./lib/pending-shared.js";
+import { SourceError, fetchText } from "./lib/fetch-source.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PENDING_DIR = path.join(__dirname, "..", "data", "pending");
@@ -39,7 +40,9 @@ function slugify(link) {
 
 async function main() {
   const parser = new Parser();
-  const feed = await parser.parseURL(RSS_URL);
+  const feed = await parser.parseString((await fetchText(RSS_URL)).text);
+  // RSSには常に数十件が載っている。0件は配信側の異常とみなす（無言の0件にしない）
+  if (feed.items.length === 0) throw new SourceError("structure", `RSSの記事が0件です: ${RSS_URL}`);
 
   fs.mkdirSync(PENDING_DIR, { recursive: true });
   const rejectedUrls = loadRejectedUrlSet();
@@ -91,6 +94,6 @@ async function main() {
 }
 
 main().catch((error) => {
-  console.error("RSS取得に失敗しました:", error);
+  console.error(`RSS取得に失敗しました: ${error.message}`);
   process.exitCode = 1;
 });

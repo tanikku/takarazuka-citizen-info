@@ -1,104 +1,56 @@
-import * as cheerio from "cheerio";
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadRejectedUrlSet, isRejectedUrl } from "./lib/pending-shared.js";
+import { PENDING_DIR, loadRejectedUrlSet, isRejectedUrl } from "./lib/pending-shared.js";
+import { SourceError, fetchText } from "./lib/fetch-source.js";
+import { LOOKBACK_DAYS, classifyPress, jstDateKey, monthUrl, monthsToFetch, parsePressList } from "./lib/hyogo-pref-press.js";
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PENDING_DIR = path.join(__dirname, "..", "data", "pending");
-
-// 兵庫県公式サイト「記者発表」一覧
-// robots.txt不在（制限なし）・利用規約上は引用・私的使用のみ許可のため、要約＋出典明記で対応する前提
-const LIST_URL = "https://web.pref.hyogo.lg.jp/pref/cate3_650.html";
-const BASE_URL = "https://web.pref.hyogo.lg.jp";
+// 兵庫県公式サイト「記者発表資料」
+// robots.txt不在（制限なし）・利用規約上は引用・私的使用のみ許可のため、要約＋出典明記で対応する前提（2026-12-11再確認）
 const SOURCE_NAME = "兵庫県公式サイト";
-
-// 宝塚市が属さない県民局・県民センターの地域限定発表を除外する
-// （本庁部局＝県全域が対象の発表はdepartmentにこれらの語を含まないため除外対象外）
-const EXCLUDE_REGION_KEYWORDS = [
-  "東播磨県民局",
-  "北播磨県民局",
-  "西播磨県民局",
-  "中播磨県民センター",
-  "但馬県民局",
-  "神戸県民センター",
-  "阪神南県民センター",
-];
-
-function isExcludedRegion(department) {
-  return EXCLUDE_REGION_KEYWORDS.some((keyword) => department.includes(keyword));
-}
-
-function extractDate(href) {
-  const match = href.match(/(\d{4})(\d{2})(\d{2})/);
-  if (!match) return "";
-  const [, y, m, d] = match;
-  return `${y}-${m}-${d}`;
-}
 
 function slugify(link) {
   return crypto.createHash("sha1").update(link).digest("base64url").slice(0, 16);
 }
 
-async function main() {
-  const res = await fetch(LIST_URL);
-  const html = await res.text();
-  const $ = cheerio.load(html);
+export async function fetchPress({ todayKey = jstDateKey(), pendingDir = PENDING_DIR, rejectedUrls = loadRejectedUrlSet(), dryRun = false, fetchOptions = {} } = {}) {
+  const items = [];
+  let malformed = 0;
+  for (const target of monthsToFetch(todayKey)) {
+    const page = await fetchText(monthUrl(target), fetchOptions);
+    const parsed = parsePressList(page.text, page.url, target);
+    items.push(...parsed.items);
+    malformed += parsed.malformed;
+  }
+  // 新規保存が0件の日は普通にある。一覧そのものが0件（月初は前月も見たうえで）なのは、画面の変更などの異常とみなす
+  if (items.length === 0) throw new SourceError("structure", "記者発表の一覧が0件です（月別の画面は開けたが、発表が1件もない）");
 
-  fs.mkdirSync(PENDING_DIR, { recursive: true });
-  const rejectedUrls = loadRejectedUrlSet();
-
-  let savedCount = 0;
-  let skippedCount = 0;
-  let rejectedSkipped = 0;
-
-  $("ul.idx_list > li").each((_, el) => {
-    const anchor = $(el).find("a").first();
-    const href = anchor.attr("href");
-    const title = anchor.text().trim();
-    if (!href || !title) {
-      skippedCount += 1;
-      return;
+  const fileOf = (link) => path.join(pendingDir, `pref_${slugify(link)}.json`);
+  const result = classifyPress(items, { todayKey, known: (link) => fs.existsSync(fileOf(link)), rejected: (link) => isRejectedUrl(link, rejectedUrls) });
+  if (!dryRun) {
+    fs.mkdirSync(pendingDir, { recursive: true });
+    for (const { title, link, pubDate, department } of result.save) {
+      fs.writeFileSync(fileOf(link), JSON.stringify({ title, link, pubDate, department, sourceName: SOURCE_NAME }, null, 2));
     }
-
-    const link = href.startsWith("http") ? href : `${BASE_URL}${href}`;
-    const department = $(el).find(".idx_list_r").text().trim();
-    if (isExcludedRegion(department)) {
-      skippedCount += 1;
-      return;
-    }
-
-    if (isRejectedUrl(link, rejectedUrls)) {
-      rejectedSkipped += 1;
-      return;
-    }
-
-    const filePath = path.join(PENDING_DIR, `pref_${slugify(link)}.json`);
-    if (fs.existsSync(filePath)) return;
-
-    fs.writeFileSync(
-      filePath,
-      JSON.stringify(
-        {
-          title,
-          link,
-          pubDate: extractDate(href),
-          department,
-          sourceName: SOURCE_NAME,
-        },
-        null,
-        2,
-      ),
-    );
-    savedCount += 1;
-  });
-
-  console.log(`兵庫県記者発表: 新規候補保存 ${savedCount}件 / スキップ ${skippedCount}件 / 却下済み再取得防止 ${rejectedSkipped}件`);
-  console.log(`保存先: ${PENDING_DIR}`);
+  }
+  return { listed: items.length, malformed, ...result };
 }
 
-main().catch((error) => {
-  console.error("兵庫県記者発表の取得に失敗しました:", error);
-  process.exitCode = 1;
-});
+async function main() {
+  const dryRun = process.argv.includes("--dry-run");
+  const r = await fetchPress({ dryRun });
+  console.log(
+    `兵庫県記者発表${dryRun ? "（確認のみ・保存なし）" : ""}: 一覧 ${r.listed}件 / 新規候補保存 ${r.save.length}件 / 地域外 ${r.excludedRegion.length}件 / 却下済み再取得防止 ${r.rejected.length}件 / 取得済み ${r.known.length}件 / ${LOOKBACK_DAYS}日より前 ${r.old.length}件`,
+  );
+  if (r.malformed > 0) console.log(`::warning title=兵庫県記者発表::書式が読めず飛ばした項目が ${r.malformed}件あります`);
+  if (dryRun) for (const x of r.save) console.log(`  ${x.pubDate} ${x.department} ${x.title} ${x.link}`);
+  else console.log(`保存先: ${PENDING_DIR}`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(`兵庫県記者発表の取得に失敗しました: ${error.message}`);
+    process.exitCode = 1;
+  });
+}
