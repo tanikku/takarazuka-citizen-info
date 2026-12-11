@@ -477,7 +477,7 @@ ${article.relatedGuides.map((href) => recommendationCard(findRecommendation(href
 <article class="article-detail">
 <p class="category-tag">${sourceBadge(article.sourceName)}${categoryMeta ? icon(categoryMeta.icon) : icon("newspaper")}${escapeHtml(article.category)}</p>
 <h1>${escapeHtml(article.title)}</h1>
-<p class="article-meta">${escapeHtml(article.publishedAt)}${updatedAtHtml}</p>${articleStatusBox(article)}${figureBeforePoints}
+<p class="article-meta">${escapeHtml(article.publishedAt)}${updatedAtHtml}</p>${prNoticeBox(article)}${articleStatusBox(article)}${figureBeforePoints}
 ${aiEditorialBadge}
 ${quickLinksHtml(article.quickLinks)}${keyPointsBox}
 <p class="article-summary">${escapeHtml(article.summary)}</p>${figureAfterSummary}${sectionsHtml}
@@ -496,7 +496,7 @@ ${recommendedPagesPanel(categoryMeta?.key ?? "", `/articles/${article.slug}`)}`;
   return layout({
     title: `${article.title}｜Takarazuka Today`,
     description: metaDescription,
-    bodyHtml,
+    bodyHtml: article.prNotice ? markSponsoredLinks(bodyHtml) : bodyHtml,
     canonicalUrl,
     ogType: "article",
     structuredData: [jsonLd, breadcrumbLd],
@@ -585,6 +585,21 @@ function thumbHtml(article) {
   return photo ? `<div class="headline-thumb"><img src="${escapeHtml(photo)}" alt="" loading="lazy" decoding="async"></div>\n` : "";
 }
 
+// 店舗・団体の依頼で掲載した記事（article.prNotice）は、一覧でも必ず PR と分かるようにする
+function prTag(article) {
+  return article.prNotice ? `<span class="status-tag" style="background:#c8102e;">PR</span>` : "";
+}
+
+// PR記事の冒頭に出す、依頼と編集の関係の説明。文面は先方の了承を得たものを使うので、ここで文を足さない
+function prNoticeBox(article) {
+  return article.prNotice ? `\n<p class="article-status" role="note">${prTag(article)}${escapeHtml(article.prNotice)}</p>` : "";
+}
+
+// PR記事から外部へ出るリンクに rel="sponsored" を足す（自サイトと宝塚Todayの公式Xは除く）
+export function markSponsoredLinks(html) {
+  return html.replace(/<a\b[^>]*\bhref="https:\/\/(?!takarazuka-today\.jp[/"]|x\.com\/TakaTodayJP")[^>]*>/g, (tag) => (/\brel="/.test(tag) ? tag.replace(/\brel="/, 'rel="sponsored ') : tag.replace(/>$/, ' rel="sponsored">')));
+}
+
 // 一覧で「終了」「受付終了」「復旧済み」を見分けるためのタグ。status 未設定・active は空文字（従来と同一）
 function statusTag(article) {
   const notice = articleStatusNotice(article);
@@ -603,7 +618,7 @@ function headlineRowWith(article, reasonTag) {
   const reason = reasonTag ? `<span class="reason-tag">${escapeHtml(reasonTag)}</span>` : "";
   return `<a class="headline-row" href="/articles/${article.slug}">
 ${thumbHtml(article)}<div>
-  <p class="headline-title">${reason}${sourceBadge(article.sourceName)}<span class="topic-tag">${escapeHtml(article.category)}</span>${statusTag(article)}${escapeHtml(article.title)}</p>
+  <p class="headline-title">${reason}${prTag(article)}${sourceBadge(article.sourceName)}<span class="topic-tag">${escapeHtml(article.category)}</span>${statusTag(article)}${escapeHtml(article.title)}</p>
   <p class="headline-meta">${escapeHtml(article.publishedAt)}・${escapeHtml(article.sourceName)}</p>
 </div>
 </a>`;
@@ -649,6 +664,18 @@ function featuredNewsPanel(featuredNews, activeNotices, todayKey) {
 ${body}
 ${notices}
 </div>`;
+}
+
+// 「地域のお店・団体から【PR】」枠（data/local-pr.json、選定は lib/local-pr.js）。注目・新着ニュースとは別の枠にして、公共のニュースに混ぜない。
+// 掲載が無い期間は何も出さない。終了日を過ぎても再ビルドされるまでHTMLには残るので、閲覧時にも日本時間の日付で確かめて消す
+function localPrPanel(localPr) {
+  if (!localPr) return "";
+  return `<div class="panel" id="local-pr" data-pr-end="${escapeHtml(localPr.end)}">
+<p class="panel-title">${icon("newspaper")}地域のお店・団体から【PR】</p>
+${headlineRowWith(localPr.article, "")}
+<p class="panel-note">お店・団体からの依頼で掲載しています（<a href="/ad-policy" style="text-decoration:underline;">PR・広告掲載ポリシー</a>）</p>
+</div>
+<script>(function(){var p=document.getElementById("local-pr");if(new Date(Date.now()+324e5).toISOString().slice(0,10)>p.getAttribute("data-pr-end"))p.remove()})();</script>`;
 }
 
 // 正式A案の写真付きカード2枚（現地取材・独自連載）。
@@ -718,12 +745,13 @@ function visibleRankingEntries(ranking, publishedArticles) {
 // titleTag：/ranking/ ではこの見出しがページ名なので "h1" を渡す。トップは従来どおり "p"
 function rankingOrRecentPanel(ranking, recentArticles, limit = 5, showMoreLink = true, titleTag = "p") {
   if (ranking) {
+    const prPaths = new Set(recentArticles.filter((a) => a.prNotice).map((a) => `/articles/${a.slug}`));
     const items = visibleRankingEntries(ranking, recentArticles)
       .slice(0, limit)
       .map(
         (entry, i) => `<li class="ranking-item">
 <span class="rank-num">${i + 1}</span>
-<a class="rank-title" href="${escapeHtml(entry.path)}">${escapeHtml(entry.title)}</a>
+<a class="rank-title" href="${escapeHtml(entry.path)}">${prPaths.has(entry.path) ? prTag({ prNotice: true }) : ""}${escapeHtml(entry.title)}</a>
 </li>`,
       )
       .join("\n");
@@ -739,7 +767,7 @@ ${showMoreLink ? '<p class="panel-note"><a href="/ranking/">ランキングを�
     .map(
       (a, i) => `<li class="ranking-item">
 <span class="rank-num">${i + 1}</span>
-<a class="rank-title" href="/articles/${a.slug}">${escapeHtml(a.title)}</a>
+<a class="rank-title" href="/articles/${a.slug}">${prTag(a)}${escapeHtml(a.title)}</a>
 </li>`,
     )
     .join("\n");
@@ -889,13 +917,15 @@ ${notices}
 </div>`;
 }
 
-export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedArticles, ranking, weather, todayCounts, fieldReportPhoto, dateLabel, siteUrl, hasGianPage = false, activeNotices = [], gikaiNotices = [], latestEpisode = null, seriesPrevious = [], areaStats = null }) {
+export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedArticles, ranking, weather, todayCounts, fieldReportPhoto, dateLabel, siteUrl, hasGianPage = false, activeNotices = [], gikaiNotices = [], latestEpisode = null, seriesPrevious = [], areaStats = null, localPr = null }) {
   // 同じ記事を「注目・新着ニュース」「市議会情報」「新着記事」で重ねて出さない。上の枠から順に表示済みを除く
   // （注目枠は選定側で決まるので、重複を避けるために古い記事が繰り上がることはない。市議会情報は次の新しい市議会記事が出る）
   const explainerPanel = editorExplainerPanel(publishedArticles.find((a) => a.slug === EDITOR_EXPLAINER_SLUG));
   const shown = new Set(featuredNews.map(({ article }) => article.slug));
   // 解説コーナーに出す記事は、新着記事では重ねて出さない
   if (explainerPanel) shown.add(EDITOR_EXPLAINER_SLUG);
+  // PR枠に出す記事も、新着記事では重ねて出さない
+  if (localPr) shown.add(localPr.article.slug);
   const notShown = (a) => !shown.has(a.slug);
   // 最新の市議会記事3件のうち、注目枠に出したものだけを除く。足りない分を古い市議会記事で補わない（不自然な繰り上げをしない）
   const gikaiArticles = publishedArticles.filter((a) => a.category === "市議会").slice(0, 3).filter(notShown);
@@ -913,6 +943,7 @@ ${featureCards(fieldReportPhoto, latestEpisode)}
 <div class="grid-2">
   <div class="col-main">
     ${featuredNewsPanel(featuredNews, activeNotices, todayKey)}
+    ${localPrPanel(localPr)}
     ${shigikaiCornerPanel({ hasGianPage, gikaiArticles, gikaiNotices })}
     ${explainerPanel}
     ${guideNavPanel()}
@@ -1476,7 +1507,7 @@ function eventRow(occurrence) {
   const dateLabel = new Date(`${date}T00:00:00+09:00`).toLocaleDateString("ja-JP", { timeZone: "Asia/Tokyo", month: "long", day: "numeric", weekday: "short" });
   return `<a class="headline-row" href="/articles/${article.slug}" data-date="${escapeHtml(date)}">
 ${thumbHtml(article)}<div>
-  <p class="headline-title">${escapeHtml(dateLabel)}　${statusTag(article)}${escapeHtml(article.title)}</p>
+  <p class="headline-title">${escapeHtml(dateLabel)}　${prTag(article)}${statusTag(article)}${escapeHtml(article.title)}</p>
   <p class="headline-meta">${escapeHtml(article.eventLocation ?? "")}</p>
 </div>
 </a>`;
@@ -3188,7 +3219,7 @@ export function adPolicyPage(siteUrl) {
 <p>本サイト「Takarazuka Today（宝塚Today）」では、掲載する情報を以下のように区別しています。</p>
 
 ${staticSectionHeading("現在の広告掲載について")}
-<p>現在、本サイトでは広告の募集は行っておりません。将来的には、地域の企業・店舗の皆様に向けた広告掲載枠を設けることを予定しています。これは地域経済の活性化に貢献することを目的とした取り組みで、開始時期・掲載条件が決まり次第、本ページでお知らせします。掲載にご関心をお持ちの場合は、<a href="/contact">お問い合わせページ</a>からご連絡ください。</p>
+<p>現在、本サイトでは有料広告の一般募集は行っておりません。将来的には、地域の企業・店舗の皆様に向けた広告掲載枠を設けることを予定しています。これは地域経済の活性化に貢献することを目的とした取り組みで、開始時期・掲載条件が決まり次第、本ページでお知らせします。掲載にご関心をお持ちの場合は、<a href="/contact">お問い合わせページ</a>からご連絡ください。</p>
 
 ${staticSectionHeading("第三者配信広告について")}
 <p>本サイトでは、Google AdSenseなどの第三者配信広告を利用する場合があります。広告配信にともなうCookieの取り扱いや、パーソナライズ広告を無効にする方法については、<a href="/privacy">プライバシーポリシー</a>をご確認ください。</p>
@@ -3199,9 +3230,11 @@ ${staticSectionHeading("通常記事")}
 
 ${staticSectionHeading("店舗・団体提供情報")}
 <p>店舗、企業、団体などから提供された情報をもとに掲載する情報です。掲載の可否は編集部が判断します。情報提供をいただいた場合でも、掲載を保証するものではありません。内容に誤りがないか確認するため、必要に応じて提供元へ確認を行う場合があります。</p>
+<p>店舗・団体からの依頼を受けて掲載する記事には、対価の有無にかかわらず「PR」と表示します。</p>
 
 ${staticSectionHeading("PR記事・広告掲載枠")}
-<p>対価を受けて掲載する記事または広告枠です。PR記事・広告掲載枠には、<span class="badge-ai-editorial" style="background:#c8102e;">PR</span> ・ <span class="badge-ai-editorial" style="background:#c8102e;">広告</span> などの表記を付け、通常記事と区別します。また、必要に応じて広告主・提供者の名称を明記します。</p>
+<p>店舗・団体からの依頼を受けて掲載する記事、または対価を受けて掲載する記事・広告枠です。PR記事・広告掲載枠には、<span class="badge-ai-editorial" style="background:#c8102e;">PR</span> ・ <span class="badge-ai-editorial" style="background:#c8102e;">広告</span> などの表記を付け、通常記事と区別します。また、必要に応じて広告主・提供者の名称を明記します。</p>
+<p>依頼を受けて掲載するPR記事は、宝塚Todayが取材・編集し、記事の冒頭に依頼元を記載します。トップページの「地域のお店・団体から【PR】」では、こうした記事を1件ずつ、原則14日間ご紹介します。掲載場所・期間・表示の形は、どの店舗・団体も同じです。</p>
 
 ${staticSectionHeading("編集の独立性について")}
 <p>有料掲載であっても、事実と異なる内容、根拠のない表現、誇張した表現は掲載しません。広告主・提供者には、事実誤認がないか確認を依頼する場合がありますが、掲載内容の最終判断は編集部が行います。</p>

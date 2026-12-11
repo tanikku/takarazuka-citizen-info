@@ -45,6 +45,7 @@ import { loadZaiseiKessan } from "./lib/zaisei-kessan.js";
 import { pickFieldReportPhoto, isRankingFresh, buildFieldReportGallery } from "./lib/home-features.js";
 import { validateExplainerImage, availableExplainerImage } from "./lib/explainer-image.js";
 import { selectHomeNews, jstDateKey } from "./lib/home-news.js";
+import { selectLocalPr, validateLocalPr } from "./lib/local-pr.js";
 import { loadMaster, publishedTowns } from "./lib/area-master.js";
 import { loadFeature, jitsuryokuFeaturePage, FEATURE_POSE_FILES } from "./lib/jitsuryoku-feature.js";
 import { loadEpisodes, selectEpisodes, resolveNow, resolveApproverKey, episodePage, episodeListHtml, episodeDate, latestEpisodeNotice } from "./lib/series-episodes.js";
@@ -326,7 +327,7 @@ function buildSearchIndex({ publishedArticles, categorySections, guides, gianSes
 
   for (const article of publishedArticles) {
     entries.push({
-      title: article.title,
+      title: article.prNotice ? `【PR】${article.title}` : article.title,
       description: article.description ?? article.summary ?? "",
       category: article.category,
       keywords: "",
@@ -545,6 +546,13 @@ function main() {
   // トップの「注目・新着ニュース」。通常記事に加えて、公開済みの連載の最新回（7日未満）を、枠を占領しない形で含める。
   // seriesEpisodes は公開判定を通った回だけなので、未公開・承認前の回は入らない（lib/home-news.js）
   const featuredNews = selectHomeNews(featuredArticles, todayKey, seriesEpisodes);
+  // トップの「地域のお店・団体から【PR】」枠
+  const localPrPath = path.join(ROOT, "data", "local-pr.json");
+  const localPrList = fs.existsSync(localPrPath) ? JSON.parse(fs.readFileSync(localPrPath, "utf-8")) : [];
+  const prArticles = new Map(publishedArticles.map((a) => [a.slug, a]));
+  const localPrErrors = validateLocalPr(localPrList, prArticles);
+  if (localPrErrors.length > 0) throw new Error(`PR枠の掲載リストにエラー: ${localPrErrors.join(" / ")}`);
+  const localPr = selectLocalPr(localPrList, todayKey, prArticles);
   // トップの「これまでの回」カード：最新回を除く公開済みの回を新しい順に、第1弾（仕組みの対象外）を末尾に並べる
   const md = (key) => { const [, m, d] = key.split("-").map(Number); return `${m}月${d}日`; };
   const seriesPrevious = [
@@ -582,6 +590,7 @@ function main() {
       latestEpisode,
       seriesPrevious,
       areaStats: homeAreaStats(),
+      localPr,
     }),
   );
 
@@ -766,6 +775,7 @@ function main() {
   }
 
   console.log(`連載「宝塚の実力」（第2回以降）: 公開${seriesEpisodes.length}件 / 非公開${seriesSelection.excluded.length}件${seriesSelection.excluded.map((x) => `（${x.slug}: ${x.reason}）`).join("")}`);
+  console.log(`PR枠: ${localPr ? `${localPr.article.slug}（${localPr.end}まで）` : "掲載なし"}`);
   console.log(`公開記事: ${publishedArticles.length}件（S/A=${featuredArticles.length}件・B=${publishedArticles.length - featuredArticles.length}件） / 非公開(C): ${skippedCount}件`);
   console.log(`写真: ${allPhotos.length}枚をpublic/photos/にコピー（記事・パネルのサムネイル用）`);
   console.log(`カテゴリーページ: ${categorySections.length}件`);

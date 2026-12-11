@@ -408,6 +408,10 @@ export function validateArticle(article, context = {}) {
       errors.push("keyPointsTitle は keyPoints と一緒に設定してください");
     }
   }
+  // 店舗・団体の依頼で掲載した記事（PR）の説明。設定すると、記事の冒頭と一覧に PR と表示し、外部リンクに rel="sponsored" を付ける
+  if (article.prNotice !== undefined && (!isNonEmptyString(article.prNotice) || article.prNotice.length > 150)) {
+    errors.push("prNotice は1〜150字の文字列である必要があります");
+  }
   if (article.ogImage !== undefined && (typeof article.ogImage !== "string" || !PHOTO_SRC_PATTERN.test(article.ogImage))) {
     errors.push(`ogImage は /photos/xxx.webp 形式である必要があります: ${article.ogImage}`);
   }
