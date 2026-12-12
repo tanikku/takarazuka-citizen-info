@@ -633,7 +633,7 @@ function seriesHeadlineRow(item, reasonTag) {
   const reason = reasonTag ? `<span class="reason-tag">${escapeHtml(reasonTag)}</span>` : "";
   return `<a class="headline-row" href="${escapeHtml(item.href)}">
 <div>
-  <p class="headline-title">${reason}<span class="topic-tag">宝塚の実力 第${item.episode}弾</span>${escapeHtml(item.title)}</p>
+  <p class="headline-title">${reason}<span class="topic-tag">宝塚の実力 第${item.episode}回</span>${escapeHtml(item.title)}</p>
   <p class="headline-meta">${escapeHtml(item.publishedAt)}・${escapeHtml(item.sourceName)}</p>
 </div>
 </a>`;
@@ -998,8 +998,8 @@ const JITSURYOKU_BASE_UPDATED = "2026-10-30";
 export function jitsuryokuMeta(latest = null) {
   if (!latest) return { title: JITSURYOKU_TITLE, description: JITSURYOKU_DESCRIPTION };
   return {
-    title: JITSURYOKU_TITLE.replace("第1弾公開", `第${latest.episode}弾公開`),
-    description: JITSURYOKU_DESCRIPTION.replace("第1弾を公開しています。", `第${latest.episode}弾まで公開しています。`),
+    title: JITSURYOKU_TITLE.replace("第1弾公開", `第${latest.episode}回公開`),
+    description: JITSURYOKU_DESCRIPTION.replace("第1弾を公開しています。", `第${latest.episode}回まで公開しています。`),
   };
 }
 
@@ -1017,7 +1017,7 @@ export function splitEpisodeTitle(title) {
 export function jitsuryokuPage(siteUrl, seriesListHtml = "", latest = null) {
   const first = `<a href="/jitsuryoku/zeishu-shigoto">宝塚の税収と仕事、ほかの街とどう違う？</a>`;
   const notice = latest
-    ? `<div class="rule-card"><strong>第${latest.episode}弾を公開しました。</strong><a href="/jitsuryoku/${escapeHtml(latest.slug)}">${escapeHtml(latest.title)}</a>（${latest.dateLabel}公開）。第1弾の${first}も、続けて読めます。今後も、ほかのテーマの調査を続けます。<br><a href="#series-list">これまでの連載を見る ↓</a></div>`
+    ? `<div class="rule-card"><strong>第${latest.episode}回を公開しました。</strong><a href="/jitsuryoku/${escapeHtml(latest.slug)}">${escapeHtml(latest.title)}</a>（${latest.dateLabel}公開）。第1弾の${first}も、続けて読めます。今後も、ほかのテーマの調査を続けます。<br><a href="#series-list">これまでの連載を見る ↓</a></div>`
     : `<div class="rule-card"><strong>第1弾を公開しました。</strong>${first}（市税・昼間の人口・市内の仕事・小売業）。今後も、ほかのテーマの調査を続けます。</div>`;
   const { title, description } = jitsuryokuMeta(latest);
   const contentHtml = `

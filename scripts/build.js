@@ -297,7 +297,11 @@ function buildSitemap(publishedArticles, categoryPageKeys, giinWithArticles, gui
     // 企画紹介ページの更新日はビルド日にせず、新しい回の公開でだけ進める
     { loc: `${SITE_URL}/${JITSURYOKU_SLUG}`, lastmod: jitsuryokuUpdatedDate(latestEpisodeNotice(seriesEpisodes)) },
     ...(jitsuryokuFeature?.status === "published" ? [{ loc: `${SITE_URL}/${JITSURYOKU_SLUG}/${jitsuryokuFeature.slug}`, lastmod: jitsuryokuFeature.lastUpdated }] : []),
-    ...seriesEpisodes.map((ep) => ({ loc: `${SITE_URL}/${JITSURYOKU_SLUG}/${ep.slug}`, lastmod: episodeDate(ep) })),
+    // 各回は本文の更新日（content.updatedAt）。改訂した回（第3回など）は改訂日になる。公開日より前の値は使わない
+    ...seriesEpisodes.map((ep) => {
+      const updated = ep.content?.updatedAt;
+      return { loc: `${SITE_URL}/${JITSURYOKU_SLUG}/${ep.slug}`, lastmod: updated && updated > episodeDate(ep) ? updated : episodeDate(ep) };
+    }),
     { loc: `${SITE_URL}/${FIELD_PHOTO_SLUG}`, lastmod: today },
     { loc: `${SITE_URL}/ad-policy`, lastmod: today },
     { loc: `${SITE_URL}/contact`, lastmod: today },

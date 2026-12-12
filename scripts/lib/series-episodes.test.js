@@ -310,7 +310,7 @@ test("図解つきの回：記事上部に第1弾と連載一覧へのリンク�
   assert.ok(html.slice(html.indexOf('class="jf-back"')).includes('href="/jitsuryoku/zeishu-shigoto"'));
 });
 
-test("連載一覧：第N弾の表記で新しい順に並べ、第1弾を末尾に出す。連載が無ければ第1弾があっても空のまま", () => {
+test("連載一覧：第N回の表記で新しい順に並べ、第1弾を末尾に出す。連載が無ければ第1弾があっても空のまま", () => {
   const first = { slug: "zeishu-shigoto", title: "第1弾の題", date: "2026-10-30" };
   const list = episodeListHtml([approve(draft())], first);
   assert.ok(list.includes('id="series-list"'));
@@ -321,7 +321,7 @@ test("連載一覧：第N弾の表記で新しい順に並べ、第1弾を末尾
   const cards = [...list.matchAll(/<a class="jitsuryoku-sub__item" href="([^"]+)">(.*?)<\/a>/g)];
   assert.deepEqual(cards.map((m) => m[1]), ["/jitsuryoku/ep2-sample", "/jitsuryoku/zeishu-shigoto"]);
   for (const [, , inner] of cards) {
-    assert.match(inner, /<span class="jitsuryoku-sub__no">第\d+弾<\/span><span class="jitsuryoku-sub__ttl">[^<]+<\/span><span class="jitsuryoku-sub__date">[^<]+公開<\/span><span class="jitsuryoku-sub__cta" aria-hidden="true">記事を読む ›<\/span>/);
+    assert.match(inner, /<span class="jitsuryoku-sub__no">第\d+回<\/span><span class="jitsuryoku-sub__ttl">[^<]+<\/span><span class="jitsuryoku-sub__date">[^<]+公開<\/span><span class="jitsuryoku-sub__cta" aria-hidden="true">記事を読む ›<\/span>/);
     assert.ok(!inner.includes("<a "), "入れ子のリンクなし");
   }
   assert.equal(episodeListHtml([], first), "");

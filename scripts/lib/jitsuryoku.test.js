@@ -185,7 +185,7 @@ test("連載カード：回のタイトルはエスケープする", () => {
 test("企画紹介ページ：最新回の告知・第1弾へのリンク・連載一覧への案内があり、更新日とtitle・descriptionがそろう", () => {
   const p = jitsuryokuPage(SITE, '<h2 id="series-list">これまでの連載</h2>', LATEST);
   const t = textOf(p);
-  assert.ok(p.indexOf("第2弾を公開しました") < p.indexOf("企画の目的"), "冒頭に出す");
+  assert.ok(p.indexOf("第2回を公開しました") < p.indexOf("企画の目的"), "冒頭に出す");
   assert.ok(p.includes(`<a href="/jitsuryoku/${LATEST.slug}">${LATEST.title}</a>`));
   assert.ok(p.includes('href="/jitsuryoku/zeishu-shigoto"'));
   assert.ok(p.indexOf('href="#series-list"') < p.indexOf("企画の目的"), "上部から連載一覧へ案内する");
@@ -193,8 +193,8 @@ test("企画紹介ページ：最新回の告知・第1弾へのリンク・連�
   assert.ok(t.includes("最終更新日：2026年11月7日"));
   assert.doesNotMatch(t, /公開日は決まっていません|第1弾を公開しました/);
   const meta = jitsuryokuMeta(LATEST);
-  assert.equal(meta.title, "「宝塚の実力」企画紹介・第2弾公開");
-  assert.ok(meta.description.endsWith("第2弾まで公開しています。"));
+  assert.equal(meta.title, "「宝塚の実力」企画紹介・第2回公開");
+  assert.ok(meta.description.endsWith("第2回まで公開しています。"));
   assert.ok(meta.description.length >= 70 && meta.description.length <= 160);
   assert.ok(p.includes(`<title>${meta.title}｜Takarazuka Today</title>`) && p.includes(meta.description));
 });

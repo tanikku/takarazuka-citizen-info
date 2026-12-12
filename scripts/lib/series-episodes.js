@@ -365,7 +365,7 @@ export function latestEpisodeNotice(episodes) {
 // カード全体が1つのリンクで、回数・題名・公開日・「記事を読む」を出す
 export function episodeListHtml(episodes, firstEpisode = null) {
   if (episodes.length === 0) return "";
-  const card = (no, slug, title, date) => `<li><a class="jitsuryoku-sub__item" href="/jitsuryoku/${escapeHtml(slug)}"><span class="jitsuryoku-sub__no">第${no}弾</span><span class="jitsuryoku-sub__ttl">${escapeHtml(title)}</span><span class="jitsuryoku-sub__date">${jpDate(date)}公開</span><span class="jitsuryoku-sub__cta" aria-hidden="true">記事を読む ›</span></a></li>`;
+  const card = (no, slug, title, date) => `<li><a class="jitsuryoku-sub__item" href="/jitsuryoku/${escapeHtml(slug)}"><span class="jitsuryoku-sub__no">第${no}回</span><span class="jitsuryoku-sub__ttl">${escapeHtml(title)}</span><span class="jitsuryoku-sub__date">${jpDate(date)}公開</span><span class="jitsuryoku-sub__cta" aria-hidden="true">記事を読む ›</span></a></li>`;
   const items = [...episodes].sort((a, b) => b.episode - a.episode).map((ep) => card(ep.episode, ep.slug, ep.title, episodeDate(ep)));
   if (firstEpisode) items.push(card(1, firstEpisode.slug, firstEpisode.title, firstEpisode.date));
   return `<section class="jitsuryoku-sub jitsuryoku-sub--page" id="series-list" aria-labelledby="series-list-title">
