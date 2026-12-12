@@ -113,3 +113,16 @@ test("掲載ポリシー：無料でもPRと表示すること、有料広告の
   assert.match(html, /対価の有無にかかわらず「PR」と表示します/);
   assert.doesNotMatch(html, /無料で掲載|無償で掲載|掲載料は/, "無償掲載を一般の条件として約束しない");
 });
+
+test("PR記事のページは、見出し・titleタグ・OG・構造化データの先頭に【PR】が付く（記事データのtitleは変えない）", () => {
+  const html = articlePage(pr, SITE);
+  assert.match(html, /<h1>【PR】記事pr1<\/h1>/);
+  assert.match(html, /<title>【PR】記事pr1｜Takarazuka Today<\/title>/);
+  assert.match(html, /property="og:title" content="【PR】記事pr1｜Takarazuka Today"/);
+  assert.match(html, /"headline":"【PR】記事pr1"/);
+  assert.doesNotMatch(html, /【PR】【PR】/);
+  assert.equal(pr.title, "記事pr1");
+  const plain = articlePage(article("news"), SITE);
+  assert.match(plain, /<h1>記事news<\/h1>/);
+  assert.doesNotMatch(plain, /【PR】/);
+});

@@ -333,10 +333,13 @@ export function articlePage(article, siteUrl, giinList = [], articlesBySlug = ne
   // description は検索結果・OGP用の短い概要。未設定の記事は従来どおり summary を使う
   const metaDescription = article.description ?? article.summary;
   const canonicalUrl = `${siteUrl}/articles/${article.slug}`;
+  // 依頼を受けて掲載したPR記事は、検索結果・SNS共有でも分かるよう、ページの見出し類だけ先頭に【PR】を付ける。
+  // 記事データのtitle（店舗の了承を得た文言）は変えない。一覧はPRバッジ、サイト内検索は build.js で【PR】を付けている
+  const pageTitle = article.prNotice ? `【PR】${article.title}` : article.title;
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: article.title,
+    headline: pageTitle,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt ?? article.publishedAt,
     description: metaDescription,
@@ -358,7 +361,7 @@ export function articlePage(article, siteUrl, giinList = [], articlesBySlug = ne
       ...(categoryMeta
         ? [{ "@type": "ListItem", position: 2, name: categoryMeta.label, item: `${siteUrl}${categoryPath(categoryMeta.key)}` }]
         : []),
-      { "@type": "ListItem", position: categoryMeta ? 3 : 2, name: article.title, item: canonicalUrl },
+      { "@type": "ListItem", position: categoryMeta ? 3 : 2, name: pageTitle, item: canonicalUrl },
     ],
   };
 
@@ -476,7 +479,7 @@ ${article.relatedGuides.map((href) => recommendationCard(findRecommendation(href
   const bodyHtml = `<nav class="breadcrumb breadcrumb-article"><a href="/">トップ</a> &gt; ${categoryMeta ? `<a href="${categoryPath(categoryMeta.key)}">${escapeHtml(categoryMeta.label)}</a>` : escapeHtml(article.category)}</nav>
 <article class="article-detail">
 <p class="category-tag">${sourceBadge(article.sourceName)}${categoryMeta ? icon(categoryMeta.icon) : icon("newspaper")}${escapeHtml(article.category)}</p>
-<h1>${escapeHtml(article.title)}</h1>
+<h1>${escapeHtml(pageTitle)}</h1>
 <p class="article-meta">${escapeHtml(article.publishedAt)}${updatedAtHtml}</p>${prNoticeBox(article)}${articleStatusBox(article)}${figureBeforePoints}
 ${aiEditorialBadge}
 ${quickLinksHtml(article.quickLinks)}${keyPointsBox}
@@ -494,7 +497,7 @@ ${adSlot("beforeRelated", adsAllowed)}
 ${recommendedPagesPanel(categoryMeta?.key ?? "", `/articles/${article.slug}`)}`;
 
   return layout({
-    title: `${article.title}｜Takarazuka Today`,
+    title: `${pageTitle}｜Takarazuka Today`,
     description: metaDescription,
     bodyHtml: article.prNotice ? markSponsoredLinks(bodyHtml) : bodyHtml,
     canonicalUrl,
