@@ -3,6 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { validateArticle, validateArticles, publishableSlugsOf, PUBLISHABLE_SCORES } from "./article-schema.js";
+import { articlePage } from "../templates.js";
 
 // 既存117記事と同じ形（新fieldを一切持たない）の記事
 function legacyArticle(overrides = {}) {
@@ -92,6 +93,20 @@ test("questions（一般質問一覧）だけのsectionはPASSする", () => {
     })
   );
   assert.deepEqual(errors, []);
+});
+
+test("questionsのreading（ふりがな）は任意。カタカナ・ひらがな以外はFAILする", () => {
+  const withReading = (reading) =>
+    errorsOf(extendedArticle({ sections: [{ heading: "質問者", questions: [{ time: "9時30分", member: "宝塚 太郎", reading, titles: ["件名"], summary: "要約" }] }] }));
+  assert.deepEqual(withReading("タカラヅカ タロウ"), []);
+  assert.deepEqual(withReading("たからづか たろう"), []);
+  for (const bad of ["Takarazuka", "宝塚", " ", 1]) assert.ok(withReading(bad).some((e) => e.includes("reading")), String(bad));
+});
+
+test("questionsのreadingは議員名の後に表示し、ない場合は従来どおり", () => {
+  const page = (q) => articlePage(extendedArticle({ sections: [{ heading: "質問者", questions: [{ time: "9時30分", member: "宝塚 太郎", titles: ["件名"], summary: "要約", ...q }] }] }), "https://takarazuka-today.jp");
+  assert.match(page({ reading: "タカラヅカ タロウ" }), /宝塚 太郎議員<\/span><span class="question-reading">（タカラヅカ タロウ）<\/span>/);
+  assert.doesNotMatch(page({}), /question-reading/);
 });
 
 test("questionsの件名が空・議員名が空だとFAILする", () => {

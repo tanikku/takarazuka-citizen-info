@@ -1097,7 +1097,7 @@ function questionListHtml(questions) {
         ? q.titles.map((t, i) => `<span class="question-title">${CIRCLED_NUMBERS[i] ?? ""} ${escapeHtml(t)}</span>`).join("")
         : escapeHtml(q.titles[0]);
     return `<div class="question-entry">
-<p class="question-head"><span class="question-time">${escapeHtml(questionTimeLabel(q.time))}</span><span class="question-member">${escapeHtml(q.member)}議員</span></p>
+<p class="question-head"><span class="question-time">${escapeHtml(questionTimeLabel(q.time))}</span><span class="question-member">${escapeHtml(q.member)}議員</span>${q.reading ? `<span class="question-reading">（${escapeHtml(q.reading)}）</span>` : ""}</p>
 <p class="question-titles"><span class="question-label">件名：</span>${titles}</p>
 <p class="question-summary"><span class="question-label">主な質問：</span>${escapeHtml(q.summary)}</p>
 </div>`;

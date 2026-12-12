@@ -3145,6 +3145,13 @@ html[data-theme="dark"] .gian-cta-card {
   white-space: nowrap;
 }
 
+.question-reading {
+  margin-left: 4px;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  white-space: nowrap;
+}
+
 .question-entry .question-titles {
   margin-top: 6px;
   font-size: 0.95rem;

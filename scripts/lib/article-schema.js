@@ -60,6 +60,10 @@ function validateQuestions(questions, label, errors) {
     for (const key of ["time", "member", "summary"]) {
       if (!isNonEmptyString(q[key])) errors.push(`${at}.${key} が空です`);
     }
+    // reading は公式名簿のふりがな（任意）。カタカナ・ひらがなと空白だけを受け付ける
+    if (q.reading !== undefined && (typeof q.reading !== "string" || !/^[ァ-ヶーぁ-ゖ\s　]{1,30}$/.test(q.reading) || !q.reading.trim())) {
+      errors.push(`${at}.reading はカタカナ・ひらがなの読み（30字以内）にしてください`);
+    }
     if (!Array.isArray(q.titles) || q.titles.length === 0) {
       errors.push(`${at}.titles は1件以上の配列である必要があります`);
     } else {
