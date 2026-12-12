@@ -6,6 +6,7 @@ import { isArticleIndexable } from "./lib/indexing.js";
 import { contentVersion } from "./lib/asset-version.js";
 import { reasonLabel, monthDayLabel } from "./lib/home-news.js";
 import { HERO_SLIDES, SERIES_CARD_PHOTO } from "./lib/home-features.js";
+import { renderBlocks } from "./lib/series-blocks.js";
 
 // フェーズ17：回遊率向上のための「おすすめページ」「人気コンテンツ」データ（JSON管理）
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -374,6 +375,8 @@ export function articlePage(article, siteUrl, giinList = [], articlesBySlug = ne
 <ul>${article.keyPoints.map((p) => `<li>${escapeHtml(p)}</li>`).join("\n")}</ul>
 </div>`
       : "";
+  // 案内役（まどか・たからワン）の吹き出し。「宝塚の実力」と同じ部品（.jf-say）をそのまま使う。未設定の記事は空文字で従来と同一
+  const guideTalkHtml = Array.isArray(article.guideTalk) && article.guideTalk.length > 0 ? `\n<div class="article-guide-talk">${renderBlocks(article.guideTalk)}</div>` : "";
   const aiEditorialBadge = isShigikai ? `<p class="badge-line"><span class="badge-ai-editorial">AI要約・編集確認済</span></p>` : "";
   const shigikaiDisclosure = isShigikai ? SHIGIKAI_DISCLOSURE : "";
   const giinLinkBox =
@@ -482,7 +485,7 @@ ${article.relatedGuides.map((href) => recommendationCard(findRecommendation(href
 <h1>${escapeHtml(pageTitle)}</h1>
 <p class="article-meta">${escapeHtml(article.publishedAt)}${updatedAtHtml}</p>${prNoticeBox(article)}${articleStatusBox(article)}${figureBeforePoints}
 ${aiEditorialBadge}
-${quickLinksHtml(article.quickLinks)}${keyPointsBox}
+${quickLinksHtml(article.quickLinks)}${keyPointsBox}${guideTalkHtml}
 <p class="article-summary">${escapeHtml(article.summary)}</p>${figureAfterSummary}${sectionsHtml}
 ${comparisonTablesHtml}
 ${giinLinkBox}

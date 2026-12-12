@@ -109,6 +109,18 @@ test("questionsのreadingは議員名の後に表示し、ない場合は従来�
   assert.doesNotMatch(page({}), /question-reading/);
 });
 
+test("guideTalk（案内役の吹き出し）は say ブロック1〜4件だけ受け付け、記事の要点の直後に出す", () => {
+  const say = (o = {}) => ({ t: "say", who: "madoka", pose: "madoka-guide", text: "説明", ...o });
+  assert.deepEqual(errorsOf(extendedArticle({ guideTalk: [say(), say({ who: "wan", pose: "wan-board" })] })), []);
+  for (const bad of [[], [say(), say(), say(), say(), say()], [{ t: "p", text: "x" }], [say({ who: "x" })], [say({ pose: "x" })], [say({ text: "" })]]) {
+    assert.ok(errorsOf(extendedArticle({ guideTalk: bad })).some((e) => e.includes("guideTalk")), JSON.stringify(bad).slice(0, 40));
+  }
+  const html = articlePage(extendedArticle({ guideTalk: [say({ text: "<b>x</b>" })] }), "https://takarazuka-today.jp");
+  assert.match(html, /<div class="article-guide-talk"><div class="jf-say jf-say--madoka"><img class="jf-say__img" src="\/characters\/poses\/takara-madoka-guide.webp"/);
+  assert.match(html, /&lt;b&gt;x&lt;\/b&gt;/);
+  assert.doesNotMatch(articlePage(extendedArticle({}), "https://takarazuka-today.jp"), /article-guide-talk/);
+});
+
 test("questionsの件名が空・議員名が空だとFAILする", () => {
   const errors = errorsOf(
     extendedArticle({ sections: [{ heading: "質問者", questions: [{ time: "9時30分", member: " ", titles: [], summary: "要約" }] }] })

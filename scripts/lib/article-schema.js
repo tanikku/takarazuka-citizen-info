@@ -12,6 +12,7 @@ import { HOME_DATE_KINDS } from "./home-news.js";
 import { INDEXING_VALUES, isIndexingValue } from "./indexing.js";
 import { isNonEmptyString, isHttpsUrl, validateTableCell, validateGuideTable } from "./table.js";
 import { validateExplainerImage } from "./explainer-image.js";
+import { validateBlocks } from "./series-blocks.js";
 
 const REQUIRED_STRING_FIELDS = ["slug", "title", "summary", "sourceUrl", "sourceName", "publishedAt", "category", "valueScore"];
 const VALUE_SCORES = new Set(["S", "A", "B", "C"]);
@@ -403,6 +404,14 @@ export function validateArticle(article, context = {}) {
   if (article.keyPoints !== undefined) {
     if (!Array.isArray(article.keyPoints) || article.keyPoints.length < 1 || article.keyPoints.length > 5 || article.keyPoints.some((p) => typeof p !== "string" || p.trim() === "")) {
       errors.push("keyPoints は空でない文字列の配列（1〜5件）である必要があります");
+    }
+  }
+  // 案内役の吹き出し（任意）。「宝塚の実力」の say ブロックだけを1〜4件まで使える
+  if (article.guideTalk !== undefined) {
+    if (!Array.isArray(article.guideTalk) || article.guideTalk.length < 1 || article.guideTalk.length > 4 || article.guideTalk.some((b) => b?.t !== "say")) {
+      errors.push("guideTalk は say ブロック（t: \"say\"）の配列（1〜4件）である必要があります");
+    } else {
+      errors.push(...validateBlocks(article.guideTalk, "guideTalk"));
     }
   }
   if (article.keyPointsTitle !== undefined) {
