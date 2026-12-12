@@ -1384,7 +1384,7 @@ export function livecamPage(siteUrl) {
     },
     {
       q: "武田尾地点の危険水位はどのくらいですか？",
-      a: "宝塚市が公表している水位基準（武田尾地点）は、氾濫注意水位4.90m・避難判断水位5.90m・氾濫危険水位8.70mです。市の表では、氾濫注意水位は「警戒・情報収集」の段階です。市はこれらの水位を避難情報を出すめやすとしていますが、水位だけでなく、気象情報や洪水警報の危険度分布、現場確認、今後の見通しなどから総合的に判断します。",
+      a: "宝塚市が公表している水位基準（武田尾地点）は、氾濫注意水位4.90m・避難判断水位5.90m・氾濫危険水位8.70mです。兵庫県の河川監視カメラの画面では氾濫注意水位が2.71mと表示されていますが、理由は確認できていません。市の表では、氾濫注意水位は「警戒・情報収集」の段階です。市はこれらの水位を避難情報を出すめやすとしていますが、水位だけでなく、気象情報や洪水警報の危険度分布、現場確認、今後の見通しなどから総合的に判断します。",
     },
     {
       q: "どのタイミングで避難を判断すればよいですか？",
@@ -1435,6 +1435,7 @@ export function livecamPage(siteUrl) {
 <div class="page-content">
 <h1>武庫川ライブカメラ・水位情報まとめ（宝塚市）</h1>
 <p class="lead">宝塚市を流れる武庫川（武田尾・生瀬など）と大堀川・波豆川の河川監視カメラ（兵庫県）へのリンクと、宝塚市公表の水位基準（氾濫注意水位・避難判断水位・氾濫危険水位）をまとめています。</p>
+<div class="disclosure-box" role="note"><strong>避難の判断は、宝塚市の避難情報で</strong><br>避難するかどうかは、カメラの画像や水位の数値だけで判断せず、宝塚市が出す避難情報（警戒レベル）を確認してください。市の<a href="https://www.city.takarazuka.hyogo.jp/1013056/index.html" target="_blank" rel="noopener">防災情報ページ</a>や防災行政無線（すみれ防災スピーカー）で知らせます。避難情報が出ていなくても、危険を感じたら早めに行動してください。</div>
 
 <div class="panel">
 <p class="panel-title">${icon("videoCamera")}武庫川ライブカメラ一覧</p>
@@ -1458,7 +1459,7 @@ ${cameraItems}
 <tr><td style="padding:0.5rem;">生瀬地点（西宮市塩瀬町生瀬）</td><td style="padding:0.5rem;text-align:right;">3.20&nbsp;m</td><td style="padding:0.5rem;text-align:right;">3.20&nbsp;m</td><td style="padding:0.5rem;text-align:right;">4.60&nbsp;m</td></tr>
 </tbody>
 </table>
-<p class="panel-note"><strong>武田尾地点の水位基準について</strong><br>この表の武田尾地点の値（氾濫注意水位4.90m・避難判断水位5.90m・氾濫危険水位8.70m）は、<a href="https://www.city.takarazuka.hyogo.jp/1013056/1011509/1013062/1020504.html" target="_blank" rel="noopener">宝塚市「避難行動のめやすとなる河川水位」</a>と<a href="https://web.pref.hyogo.lg.jp/ks12/documents/r08honpen.pdf" target="_blank" rel="noopener">兵庫県「令和8年度 兵庫県水防計画」本編（81ページ）</a>に記載された値です。兵庫県の河川監視カメラの画面では、武田尾局の氾濫注意水位が2.71mと表示されています（2026年11月6日確認）。表示が異なる理由は確認できていません。</p>
+<p class="panel-note"><strong>武田尾地点の水位基準について</strong><br>この表の武田尾地点の値（氾濫注意水位4.90m・避難判断水位5.90m・氾濫危険水位8.70m）は、<a href="https://www.city.takarazuka.hyogo.jp/1013056/1011509/1013062/1020504.html" target="_blank" rel="noopener">宝塚市「避難行動のめやすとなる河川水位」</a>と<a href="https://web.pref.hyogo.lg.jp/ks12/documents/r08honpen.pdf" target="_blank" rel="noopener">兵庫県「令和8年度 兵庫県水防計画」本編（81ページ）</a>に記載された値です。兵庫県の河川監視カメラの武田尾局の画面では、氾濫注意水位が2.71mと表示されています（避難判断水位5.90m・氾濫危険水位8.70mは同じ値。2026年12月12日確認）。氾濫注意水位の表示が異なる理由は確認できていません。カメラ画面の水位や基準の線だけで危険かどうかを判断せず、宝塚市が出す避難情報を確認してください。</p>
 <p class="panel-note">市の表でのとるべき行動は、氾濫注意水位が「警戒・情報収集」、避難判断水位が「警戒レベル3 高齢者等避難」、氾濫危険水位が「警戒レベル4 避難指示」です。市は水位だけでなく、気象情報や現場確認、今後の見通しなどから総合的に判断します。</p>
 <p class="panel-note">出典：<a href="https://www.city.takarazuka.hyogo.jp/1013056/1011509/1013062/1020504.html" target="_blank" rel="noopener">宝塚市公式サイト「河川水位」</a></p>
 </div>
@@ -1466,11 +1467,11 @@ ${cameraItems}
 <div class="panel">
 <p class="panel-title">${icon("link")}公式の水位・雨量情報</p>
 <ul class="related-links">
+<li><a href="https://www.city.takarazuka.hyogo.jp/1013056/index.html" target="_blank" rel="noopener">宝塚市 防災情報トップ（避難情報）</a></li>
 <li><a href="https://www.city.takarazuka.hyogo.jp/1013056/1011509/1013062/1020504.html" target="_blank" rel="noopener">宝塚市 河川水位情報</a></li>
 <li><a href="https://www.river.go.jp/kawabou/" target="_blank" rel="noopener">国土交通省 川の防災情報（武庫川流域カメラ・水位）</a></li>
 <li><a href="https://www.jma.go.jp/bosai/floodindex/#area_type=class20s&area_code=2821400" target="_blank" rel="noopener">気象庁 流域雨量指数（武庫川）</a></li>
 <li><a href="https://hyogo.kasenkanshi.info/" target="_blank" rel="noopener">兵庫県 河川監視カメラシステム</a></li>
-<li><a href="https://www.city.takarazuka.hyogo.jp/1013056/index.html" target="_blank" rel="noopener">宝塚市 防災情報トップ</a></li>
 </ul>
 </div>
 

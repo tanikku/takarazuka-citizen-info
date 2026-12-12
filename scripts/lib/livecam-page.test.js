@@ -81,6 +81,15 @@ test("武田尾の水位基準の注記は市と県の水防計画を出典に�
   assert.ok(note.includes("2.71m") && note.includes("理由は確認できていません"));
 });
 
+test("避難の判断は市の避難情報で、という注意をカメラ一覧より前に置き、武田尾の2.71mは数値を比べて判断しないよう促す", () => {
+  const box = html.indexOf("避難の判断は、宝塚市の避難情報で");
+  assert.ok(box > 0 && box < html.indexOf("武庫川ライブカメラ一覧"));
+  const note = html.slice(html.indexOf("武田尾地点の水位基準について"), html.indexOf("市の表でのとるべき行動は"));
+  assert.ok(note.includes("2026年12月12日確認") && note.includes("宝塚市が出す避難情報を確認してください"));
+  const faq = faqLd().mainEntity.find((q) => q.name === "武田尾地点の危険水位はどのくらいですか？").acceptedAnswer.text;
+  assert.ok(faq.includes("4.90m") && faq.includes("2.71m") && faq.includes("理由は確認できていません"));
+});
+
 test("水位表はサイト共通の色（--bg・--border）を使い、ダークモードで見出しが明るい背景に重ならない", () => {
   const table = html.slice(html.indexOf("武庫川 水位基準"), html.indexOf("</table>", html.indexOf("武庫川 水位基準")));
   assert.ok(!table.includes("--color-") && !table.includes("#f5f5f5"));
