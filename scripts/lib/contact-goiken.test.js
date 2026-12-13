@@ -133,3 +133,13 @@ test("ご意見箱のページには広告用のスクリプトを入れない�
   assert.doesNotMatch(goikenPage("https://takarazuka-today.jp", "k"), /adsbygoogle/);
   assert.match(contactPage("https://takarazuka-today.jp", "k"), /adsbygoogle/);
 });
+
+test("お問い合わせ：件名の改行・制御文字は空白にして、メールの見出しに渡さない（通常の件名は変わらない）", async () => {
+  const res = await post({ ...CONTACT, subject: "TEST件名\r\nBcc: x@example.com\u0000" });
+  assert.equal(res.status, 200);
+  const mail = JSON.parse(res.mail.init.body);
+  assert.doesNotMatch(mail.subject, /[\u0000-\u001f\u007f]/);
+  assert.equal(mail.subject, "[宝塚Today お問い合わせ] 情報提供：TEST件名 Bcc: x@example.com");
+  assert.equal(mail.reply_to, "a@example.com");
+  assert.equal(JSON.parse((await post(CONTACT)).mail.init.body).subject, "[宝塚Today お問い合わせ] 情報提供：件名");
+});

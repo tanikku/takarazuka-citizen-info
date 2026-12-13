@@ -15,7 +15,7 @@ function isValidEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
-// メールの件名・名前欄に改行などの制御文字が入らないよう、空白に置き換える（ご意見箱）
+// メールの件名・名前欄に改行などの制御文字が入らないよう、空白に置き換える
 const oneLine = (v) => String(v).replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
 
 const isText = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
@@ -89,8 +89,9 @@ export async function onRequestPost({ request, env }) {
   };
   if (isGoiken) {
     safe.name = oneLine(safe.name);
-    safe.subject = oneLine(safe.subject);
   }
+  // 件名はメールの見出しに入るため、お問い合わせ・ご意見箱とも改行などの制御文字を空白にする
+  safe.subject = oneLine(safe.subject);
 
   const emailText = isGoiken
     ? [
