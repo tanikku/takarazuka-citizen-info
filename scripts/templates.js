@@ -237,7 +237,7 @@ const QUICK_ACCESS_ITEMS = [
   { href: "/#kurashi-guide", icon: "book", label: "くらしガイド" },
   { href: "/category/shigikai", icon: "building", label: "市議会" },
   { href: "/category/bohan", icon: "shield", label: "防犯" },
-  { href: "/events/", icon: "calendar", label: "イベント" },
+  { href: "/goiken", icon: "bell", label: "ご意見箱" },
   { href: "/photo", icon: "camera", label: "フォト" },
   { href: "/livecam", icon: "videoCamera", label: "武庫川・水位情報" },
 ];
@@ -847,15 +847,6 @@ ${cards}
 </nav>`;
 }
 
-// トップの「ご意見箱」への小さな入口。くらしガイド（まちカルテへの導線）の直後に置き、ニュースより目立たせない
-function goikenPanel() {
-  return `<div class="panel goiken-panel">
-<p class="panel-title">${icon("bell")}${escapeHtml(GOIKEN_TITLE)}</p>
-<p>${escapeHtml(GOIKEN_LEAD)}</p>
-<p class="panel-note"><a href="${GOIKEN_PATH}">ご意見箱へ →</a>（お名前・メールアドレスは任意です）</p>
-</div>`;
-}
-
 // トップの新着記事の件数（2026-11-16に10件から5件へ。続きはカテゴリー別の一覧から）
 const RECENT_FEED_MAX = 5;
 
@@ -962,7 +953,6 @@ ${featureCards(fieldReportPhoto, latestEpisode)}
     ${shigikaiCornerPanel({ hasGianPage, gikaiArticles, gikaiNotices })}
     ${explainerPanel}
     ${guideNavPanel()}
-    ${goikenPanel()}
     ${recentCombinedFeed(recentArticles, categoryPageKeys)}
   </div>
   <div class="col-side">

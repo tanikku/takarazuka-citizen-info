@@ -99,11 +99,14 @@ test("お問い合わせページの入力欄は変わらない（必須のま�
   assert.doesNotMatch(html, /name="formType"|name="website"/);
 });
 
-test("トップにご意見箱の入口があり、くらしガイドの直後・新着記事の前に出る", () => {
+test("トップのクイックアクセスは6件のままで、4番目が「ご意見箱」（/goiken）。旧位置の案内枠はない", () => {
   const html = indexPage({ featuredNews: [], todayKey: "2026-12-13", categoryPageKeys: new Set(), publishedArticles: [], ranking: null, weather: null, todayCounts: {}, fieldReportPhoto: null, dateLabel: "", siteUrl: "https://takarazuka-today.jp" });
-  const at = html.indexOf('class="panel goiken-panel"');
-  assert.ok(at > html.indexOf('id="kurashi-guide"'));
-  assert.match(html, new RegExp(`href="${GOIKEN_PATH}">ご意見箱へ`));
+  const qa = html.slice(html.indexOf('<div class="quick-access">'), html.indexOf("</div>", html.indexOf('<div class="quick-access">')));
+  const tiles = [...qa.matchAll(/<a class="qa-tile" href="([^"]+)"><span class="qa-lbl">([^<]+)<\/span><\/a>/g)].map((m) => [m[2], m[1]]);
+  assert.deepEqual(tiles, [["くらしガイド", "/#kurashi-guide"], ["市議会", "/category/shigikai"], ["防犯", "/category/bohan"], ["ご意見箱", GOIKEN_PATH], ["フォト", "/photo"], ["武庫川・水位情報", "/livecam"]]);
+  assert.doesNotMatch(html, /goiken-panel/);
+  assert.match(html, /<a href="\/events\/">/, "メニューのイベントカレンダーは残る");
+  assert.match(html, /<a href="\/category\/event">/, "メニューのイベントカテゴリーは残る");
 });
 
 test("プライバシーポリシーにご意見箱の節（PMの最終文案）がある", () => {
