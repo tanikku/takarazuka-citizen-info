@@ -29,6 +29,10 @@ import {
   FIELD_PHOTO_SLUG,
   adPolicyPage,
   contactPage,
+  goikenPage,
+  GOIKEN_PATH,
+  GOIKEN_TITLE,
+  GOIKEN_LEAD,
   notFoundPage,
   searchPage,
   CATEGORIES,
@@ -305,6 +309,7 @@ function buildSitemap(publishedArticles, categoryPageKeys, giinWithArticles, gui
     { loc: `${SITE_URL}/${FIELD_PHOTO_SLUG}`, lastmod: today },
     { loc: `${SITE_URL}/ad-policy`, lastmod: today },
     { loc: `${SITE_URL}/contact`, lastmod: today },
+    { loc: `${SITE_URL}${GOIKEN_PATH}`, lastmod: today },
     ...guides.map((g) => ({ loc: `${SITE_URL}/category/${g.categoryKey}/${g.slug}`, lastmod: g.updatedAt })),
     ...(gianSessions.length > 0 ? [{ loc: `${SITE_URL}/category/shigikai/gian`, lastmod: today }] : []),
     ...(zaiseiPeriods.length > 0 ? [{ loc: `${SITE_URL}/category/shigikai/zaisei-watch`, lastmod: zaiseiPageLastmod(zaiseiPeriods, zaiseiKessan) }] : []),
@@ -476,6 +481,13 @@ function buildSearchIndex({ publishedArticles, categorySections, guides, gianSes
       keywords: "",
       url: "/contact",
     },
+    {
+      title: GOIKEN_TITLE,
+      description: GOIKEN_LEAD,
+      category: "",
+      keywords: "意見 要望 まちカルテ",
+      url: GOIKEN_PATH,
+    },
   );
 
   return entries;
@@ -634,6 +646,7 @@ function main() {
   writeFile(`${FIELD_PHOTO_SLUG}.html`, photoGalleryPage(buildFieldReportGallery(guides), SITE_URL));
   writeFile("ad-policy.html", adPolicyPage(SITE_URL));
   writeFile("contact.html", contactPage(SITE_URL, process.env.TURNSTILE_SITE_KEY));
+  writeFile(`${GOIKEN_PATH.slice(1)}.html`, goikenPage(SITE_URL, process.env.TURNSTILE_SITE_KEY));
   // 未マッチURL用。Cloudflare Pagesがルート直下の404.htmlをHTTP 404で自動配信する（sitemap・検索インデックスには載せない）
   writeFile("404.html", notFoundPage(SITE_URL));
 

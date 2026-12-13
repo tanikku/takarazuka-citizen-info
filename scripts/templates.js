@@ -847,6 +847,15 @@ ${cards}
 </nav>`;
 }
 
+// トップの「ご意見箱」への小さな入口。くらしガイド（まちカルテへの導線）の直後に置き、ニュースより目立たせない
+function goikenPanel() {
+  return `<div class="panel goiken-panel">
+<p class="panel-title">${icon("bell")}${escapeHtml(GOIKEN_TITLE)}</p>
+<p>${escapeHtml(GOIKEN_LEAD)}</p>
+<p class="panel-note"><a href="${GOIKEN_PATH}">ご意見箱へ →</a>（お名前・メールアドレスは任意です）</p>
+</div>`;
+}
+
 // トップの新着記事の件数（2026-11-16に10件から5件へ。続きはカテゴリー別の一覧から）
 const RECENT_FEED_MAX = 5;
 
@@ -953,6 +962,7 @@ ${featureCards(fieldReportPhoto, latestEpisode)}
     ${shigikaiCornerPanel({ hasGianPage, gikaiArticles, gikaiNotices })}
     ${explainerPanel}
     ${guideNavPanel()}
+    ${goikenPanel()}
     ${recentCombinedFeed(recentArticles, categoryPageKeys)}
   </div>
   <div class="col-side">
@@ -2992,7 +3002,8 @@ ${recommendedPagesPanel(guide.categoryKey, canonicalUrl.replace(siteUrl, ""))}
 
 
 // フェーズ7：収益化の土台整備として追加した運営系の固定ページ共通レイアウト
-function staticInfoPage({ slug, breadcrumbLabel, title, description, panelTitle, panelIcon, contentHtml, siteUrl, ogImage = null }) {
+// adsAllowed は既定 true（従来どおり）。ご意見箱だけ false にして広告用のスクリプトを読み込まない
+function staticInfoPage({ slug, breadcrumbLabel, title, description, panelTitle, panelIcon, contentHtml, siteUrl, ogImage = null, adsAllowed = true }) {
   const canonicalUrl = `${siteUrl}/${slug}`;
 
   const bodyHtml = `<nav class="breadcrumb"><a href="/">トップ</a> &gt; ${escapeHtml(breadcrumbLabel)}</nav>
@@ -3019,6 +3030,7 @@ ${contentHtml}
     canonicalUrl,
     structuredData: breadcrumbLd,
     ogImage,
+    adsAllowed,
   });
 }
 
@@ -3046,6 +3058,14 @@ ${staticSectionHeading("お問い合わせフォームについて")}
 <p><a href="/contact">お問い合わせフォーム</a>では、お名前または団体名、メールアドレス、お問い合わせ種別、件名、内容を入力していただきます。入力された内容は、お問い合わせへの回答と必要な確認のためにのみ利用します。</p>
 <p>送信された内容は本サイトのサーバーには保存せず、メール配信サービス「Resend」を通じて運営者宛てのメールとして届きます（<a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">Resendのプライバシーポリシー</a>）。また、迷惑な自動送信を防ぐため、Cloudflareの「Turnstile」を利用しており、送信時の確認のために送信者のIPアドレスなどがCloudflareに送られます（<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflareのプライバシーポリシー</a>）。</p>
 <p>取得した情報を、本人の同意なく第三者へ提供することはありません。ただし、法令に基づく場合と、上記のメール配信・送信確認のためにサービス提供元へ送られる場合を除きます。</p>
+
+${staticSectionHeading("ご意見箱について")}
+<p>宝塚Todayでは、まちカルテへの追加要望、取り上げてほしい地域情報、記事へのご意見などを受け付けています。</p>
+<p>投稿の種類とご意見内容は必須です。件名、お名前・ニックネーム、メールアドレスは任意で、記入しなくても送信できます。メールアドレスをご記入いただいた場合は、内容の確認や返信に利用することがあります。</p>
+<p>お寄せいただいたご意見は、サイトの改善、記事やまちカルテの企画、掲載情報の確認に利用します。投稿内容を自動的に公開したり、原文のまま掲載したりすることはありません。また、個別の返信や、ご要望の採用・記事化を保証するものではありません。</p>
+<p>送信内容は、本サイト独自の投稿データベースには保存しません。メール配信サービス「Resend」を経由して運営者に届き、運営者のメールボックスやResend側の送信記録などに保管されることがあります。</p>
+<p>迷惑な自動送信を防止するため、Cloudflare Turnstileを利用しています。</p>
+<p>ご意見を送る際は、ご自身や第三者の住所、電話番号など、不要な個人情報を記載しないようお願いいたします。</p>
 
 ${staticSectionHeading("外部サイトへのリンクについて")}
 <p>本サイトの記事には、宝塚市、兵庫県、兵庫県警察などの出典元サイトへの外部リンクが含まれます。リンク先サイトにおける個人情報の取り扱いについては、本サイトは関与せず、各リンク先サイトのプライバシーポリシーが適用されます。</p>
@@ -3305,6 +3325,13 @@ export function notFoundPage(siteUrl) {
 }
 
 const CONTACT_CATEGORIES = ["記事内容の訂正・削除依頼", "情報提供", "PR・広告掲載の相談", "その他"];
+// ご意見箱の投稿の種類（functions/api/contact.js の GOIKEN_CATEGORIES と同じ並び・文言にする）
+export const GOIKEN_CATEGORIES = ["まちカルテへの追加要望", "取り上げてほしい地域情報", "記事への意見・誤りの指摘", "その他"];
+export const GOIKEN_PATH = "/goiken";
+export const GOIKEN_TITLE = "宝塚Today ご意見箱";
+export const GOIKEN_LEAD = "まちカルテに追加してほしい情報、取り上げてほしい地域の話題、記事へのご意見をお寄せください。";
+
+const reqMark = (required) => (required ? `<span class="req">必須</span>` : `<span class="opt">任意</span>`);
 
 export function contactPage(siteUrl, turnstileSiteKey) {
   const contentHtml = turnstileSiteKey
@@ -3355,5 +3382,67 @@ export function contactPage(siteUrl, turnstileSiteKey) {
     panelIcon: "bell",
     contentHtml,
     siteUrl,
+  });
+}
+
+// ご意見箱：お問い合わせと同じ送信処理（/api/contact・Turnstile・Resend）を使い、formType で区別する。
+// お名前・メールアドレス・件名は任意。投稿はメールで運営者に届くだけで、サイトには表示しない。
+export function goikenPage(siteUrl, turnstileSiteKey) {
+  const contentHtml = turnstileSiteKey
+    ? `
+<p>${escapeHtml(GOIKEN_LEAD)}</p>
+<ul>
+<li>いただいた内容は運営者だけが読み、サイトにそのまま掲載することはありません。記事や「まちカルテ」に反映するときは、公的な資料などで確かめてから載せます。</li>
+<li>お名前とメールアドレスは任意です。返事が必要な場合だけ、メールアドレスをご記入ください（すべてのご意見に返事ができるとは限りません）。</li>
+<li>ご自身や他の方の住所・電話番号など、個人が特定される情報は書かないでください。</li>
+<li>取材の依頼、PR・広告掲載のご相談、削除の依頼は<a href="/contact">お問い合わせフォーム</a>からお送りください。</li>
+</ul>
+<noscript><style>#contact-form{display:none}</style><p class="contact-form-status">ご意見箱の送信にはJavaScriptが必要です。ブラウザの設定でJavaScriptを有効にしてから、再度このページを開いてください。</p></noscript>
+<form id="contact-form" class="contact-form" data-success="ご意見を受け付けました。ありがとうございます。">
+  <input type="hidden" name="formType" value="goiken">
+  <label>投稿の種類 ${reqMark(true)}
+    <select name="category" required>
+      <option value="">選択してください</option>
+      ${GOIKEN_CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("\n")}
+    </select>
+  </label>
+  <label>内容 ${reqMark(true)}
+    <textarea name="message" required maxlength="2000" rows="8"></textarea>
+  </label>
+  <label>件名 ${reqMark(false)}
+    <input type="text" name="subject" maxlength="200">
+  </label>
+  <label>お名前・ニックネーム ${reqMark(false)}
+    <input type="text" name="name" maxlength="100" autocomplete="nickname">
+  </label>
+  <label>メールアドレス（返事が必要な場合） ${reqMark(false)}
+    <input type="email" name="email" maxlength="200" autocomplete="email">
+  </label>
+  <div class="goiken-hp" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><label>この欄には何も入力しないでください<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <div class="cf-turnstile" data-sitekey="${escapeHtml(turnstileSiteKey)}" data-size="compact"></div>
+  <label class="consent-label">
+    <input type="checkbox" name="consent" required>
+    <a href="/privacy" target="_blank" rel="noopener">プライバシーポリシー</a>に同意します
+  </label>
+  <button type="submit">送信する</button>
+  <p id="contact-form-status" class="contact-form-status" role="status"></p>
+</form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script src="/js/contact-form.js" defer></script>
+`
+    : `
+<p>ご意見箱は現在準備中です。</p>
+`;
+
+  return staticInfoPage({
+    slug: GOIKEN_PATH.slice(1),
+    breadcrumbLabel: "ご意見箱",
+    title: GOIKEN_TITLE,
+    description: `${GOIKEN_TITLE}。${GOIKEN_LEAD}`,
+    panelTitle: GOIKEN_TITLE,
+    panelIcon: "bell",
+    contentHtml,
+    siteUrl,
+    adsAllowed: false,
   });
 }

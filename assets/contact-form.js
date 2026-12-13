@@ -18,6 +18,12 @@ document.getElementById("contact-form")?.addEventListener("submit", async (e) =>
     message: form.message.value,
     turnstileToken,
   };
+  // ご意見箱（/goiken）は同じ送信処理を使い、種類と見えない入力欄の値だけを足す
+  if (form.formType) {
+    payload.formType = form.formType.value;
+    payload.website = form.website?.value ?? "";
+    payload.consent = form.consent?.checked === true;
+  }
 
   submitBtn.disabled = true;
   statusEl.textContent = "送信中...";
@@ -32,7 +38,7 @@ document.getElementById("contact-form")?.addEventListener("submit", async (e) =>
 
     if (res.ok && json.ok) {
       form.hidden = true;
-      statusEl.textContent = "お問い合わせを受け付けました。";
+      statusEl.textContent = form.dataset.success || "お問い合わせを受け付けました。";
     } else {
       statusEl.textContent = json.error || "送信に失敗しました。しばらくしてから再度お試しください。";
       submitBtn.disabled = false;
