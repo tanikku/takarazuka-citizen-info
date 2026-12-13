@@ -92,7 +92,7 @@ export const jpMonthEnd = (ymd) => {
 const displayLabel = (label) => label.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0)).replace(/\(コンテナ収集箇所\)$/, "");
 const ext = (url, text) => `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(text)}</a>`;
 
-function table(headers, rows, rawCols = []) {
+export function table(headers, rows, rawCols = []) {
   const cell = (tag, v, i) => `<${tag} style="padding:0.5rem;text-align:left;border-bottom:1px solid var(--border);">${rawCols.includes(i) ? v : escapeHtml(v)}</${tag}>`;
   return `<div class="table-scroll">
 <table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
@@ -111,7 +111,8 @@ function populationCell(u) {
 }
 
 // 町名ページの本文（パンくず・見出しは呼び出し側）。icon/section は build-area.js のものを受け取る
-export function townSectionsHtml(master, town, { section, detailCards = "", mapLinksHtml = "" }) {
+// populationHistoryHtml：世帯数・人口の推移（試作。対象の町だけ。ほかの町は空文字で従来と同一）
+export function townSectionsHtml(master, town, { section, detailCards = "", mapLinksHtml = "", populationHistoryHtml = "" }) {
   const f = townFacts(master, town);
   const src = master.sources;
   const parts = [];
@@ -125,6 +126,7 @@ export function townSectionsHtml(master, town, { section, detailCards = "", mapL
 <p class="source-note">出典：${ext(src.population.pageUrl, src.population.name)}（${escapeHtml(jpMonthEnd(src.population.asOf))}時点の住民基本台帳。数値が極めて少ない地区は市が非公表にしています）</p>`,
     ),
   );
+  if (populationHistoryHtml) parts.push(populationHistoryHtml);
   if (mapLinksHtml) parts.push(section("map", "building", "地図で見る（外部サイト）", mapLinksHtml));
 
   if (f.garbage.length > 0) {

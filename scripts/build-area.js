@@ -10,7 +10,11 @@ import { loadMapPoints, townMapLinksHtml, rankingMapCell, rankingMapNote } from 
 
 // 周辺地図リンク（地理院地図・外部サイト）。点は全件照合済みの町丁目だけ（data/area-master/map-points.json）
 const MAP_POINTS = loadMapPoints();
-import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, indexIntro, jpDate, jpMonthEnd } from "./lib/area-master.js";
+import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, indexIntro, jpDate, jpMonthEnd, table as areaTable } from "./lib/area-master.js";
+import { loadHistory, validateHistory, populationHistoryHtml } from "./lib/area-history.js";
+
+// 世帯数・人口の推移（試作。data/area-history/population.json の町だけ）
+const HISTORY = loadHistory();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
@@ -390,7 +394,7 @@ function townPage(master, town, detailAreas, noindex = false) {
 <p class="lead">${escapeHtml(description)}</p>
 <p class="updated-at">データ確認日：${escapeHtml(jpDate(master.generatedAt))}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
-${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
+${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, populationHistoryHtml: populationHistoryHtml(HISTORY, town, { section, table: areaTable, currentAsOf: master.sources.population.asOf }), mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
 <div class="related-links">
@@ -491,6 +495,8 @@ function main() {
   }
   const districts = [...districtMap.values()];
   const master = loadMaster();
+  const historyErrors = validateHistory(HISTORY, master);
+  if (historyErrors.length > 0) throw new Error(`世帯数・人口の推移のデータにエラーがあります:\n${historyErrors.join("\n")}`);
   // 段階公開：publish.json の町名だけを出す。AREA_PREVIEW_ALL=1 のときは残りも確認用に生成する（noindex、サイトマップ・検索・一覧のリンクには載せない）
   const { published, preview } = master ? publishedTowns(master) : { published: [], preview: [] };
   const previewAll = process.env.AREA_PREVIEW_ALL === "1";

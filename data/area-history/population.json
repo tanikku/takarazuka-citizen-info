@@ -1,0 +1,155 @@
+{
+  "_comment": "まちカルテの世帯数・人口の推移（試作、湯本町のみ）。宝塚市の住民基本台帳人口（町丁・字別）の各年10月末の表から、原資料のファイル・シートを開いて転記したもの。毎年10月末時点の記録で、毎月更新される現在の人口（data/area-master/takarazuka.json、自動生成）とは別に持つ。基準年月が同じときだけ数値の一致をテストで確かめる",
+  "pages": {
+    "archive": {
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/1021133.html",
+      "name": "宝塚市「住民基本台帳による人口（町丁・字別、年齢別）」"
+    },
+    "current": {
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/1060729/1009913/index.html",
+      "name": "宝塚市「町丁・字別人口」（統計調査のページ）"
+    }
+  },
+  "areaNote": {
+    "checkedAt": "2026-12-13",
+    "url": "https://www.city.takarazuka.hyogo.jp/1060685/1060715/1061612/1003191/1051712.html",
+    "name": "宝塚市「住居表示 過去のお知らせ」"
+  },
+  "checkedAt": "2026-12-13",
+  "towns": {
+    "yumotocho": [
+      {
+        "asOf": "2016-10-31",
+        "households": 736,
+        "population": 1489,
+        "male": 626,
+        "female": 863,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyouh27h28.2.xlsx",
+        "fileName": "cyouh27h28.2.xlsx",
+        "sheet": "2810",
+        "page": "archive"
+      },
+      {
+        "asOf": "2017-10-31",
+        "households": 898,
+        "population": 1874,
+        "male": 812,
+        "female": 1062,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyouh2930.xls",
+        "fileName": "cyouh2930.xls",
+        "sheet": "2910",
+        "page": "archive"
+      },
+      {
+        "asOf": "2018-10-31",
+        "households": 946,
+        "population": 2017,
+        "male": 874,
+        "female": 1143,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyouh2930.xls",
+        "fileName": "cyouh2930.xls",
+        "sheet": "3010",
+        "page": "archive"
+      },
+      {
+        "asOf": "2019-10-31",
+        "households": 1020,
+        "population": 2190,
+        "male": 947,
+        "female": 1243,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyou1901-2012.xls",
+        "fileName": "cyou1901-2012.xls",
+        "sheet": "1910",
+        "page": "archive"
+      },
+      {
+        "asOf": "2020-10-31",
+        "households": 1030,
+        "population": 2201,
+        "male": 955,
+        "female": 1246,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyou1901-2012.xls",
+        "fileName": "cyou1901-2012.xls",
+        "sheet": "2010",
+        "page": "archive"
+      },
+      {
+        "asOf": "2021-10-31",
+        "households": 1014,
+        "population": 2160,
+        "male": 938,
+        "female": 1222,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyou2101-2212.xls",
+        "fileName": "cyou2101-2212.xls",
+        "sheet": "2110",
+        "page": "archive"
+      },
+      {
+        "asOf": "2022-10-31",
+        "households": 1018,
+        "population": 2157,
+        "male": 947,
+        "female": 1210,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyou2101-2212.xls",
+        "fileName": "cyou2101-2212.xls",
+        "sheet": "2210",
+        "page": "archive"
+      },
+      {
+        "asOf": "2023-10-31",
+        "households": 1025,
+        "population": 2143,
+        "male": 928,
+        "female": 1215,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyou2301-2412.xlsx",
+        "fileName": "cyou2301-2412.xlsx",
+        "sheet": "2310",
+        "page": "archive"
+      },
+      {
+        "asOf": "2024-10-31",
+        "households": 1032,
+        "population": 2148,
+        "male": 934,
+        "female": 1214,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/021/133/cyou2301-2412.xlsx",
+        "fileName": "cyou2301-2412.xlsx",
+        "sheet": "2410",
+        "page": "archive"
+      },
+      {
+        "asOf": "2025-10-31",
+        "households": 1028,
+        "population": 2127,
+        "male": 924,
+        "female": 1203,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/913/_cyou/cyou2612.xls",
+        "fileName": "cyou2612.xls",
+        "sheet": "2510",
+        "page": "current"
+      },
+      {
+        "asOf": "2026-10-31",
+        "households": 1018,
+        "population": 2085,
+        "male": 899,
+        "female": 1186,
+        "areaHa": 11,
+        "file": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/009/913/_cyou/cyou2612.xls",
+        "fileName": "cyou2612.xls",
+        "sheet": "2610",
+        "page": "current"
+      }
+    ]
+  }
+}
