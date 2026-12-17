@@ -1,19 +1,15 @@
 {
-  "reportDatetime": "2026-12-16T17:00:00+09:00",
+  "reportDatetime": "2026-12-17T05:00:00+09:00",
   "areaLabel": "神戸（阪神地域代表地点）",
-  "weatherLabel": "くもり",
-  "weatherEmoji": "☁️",
+  "weatherLabel": "雨",
+  "weatherEmoji": "🌧️",
   "forecastDate": "2026-12-17",
-  "tempMin": "11",
+  "tempMin": "17",
   "tempMax": "17",
   "popBlocks": [
     {
-      "label": "0〜6時",
-      "pop": "70"
-    },
-    {
       "label": "6〜12時",
-      "pop": "70"
+      "pop": "80"
     },
     {
       "label": "12〜18時",
