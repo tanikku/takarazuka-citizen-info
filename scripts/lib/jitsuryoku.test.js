@@ -66,9 +66,10 @@ const cardOf = (html) => {
   const wraps = html.slice(html.indexOf('<section class="ah-features"'), html.indexOf("</section>", html.indexOf('<section class="ah-features"')));
   return wraps.slice(wraps.lastIndexOf('<div class="ah-feature-wrap">'));
 };
+// 連載カードの本体（2026-12-19 からカード自体はリンクではなく、中に2つのリンクを持つ div）
 const cardLinkOf = (html) => {
   const c = cardOf(html);
-  return c.slice(c.indexOf('<a class="ah-feature'), c.indexOf("</a>") + 4); // 連載カードは class="ah-feature ah-series"
+  return c.slice(c.indexOf('<div class="ah-feature ah-series"'));
 };
 
 test("トップページ：連載カードは1つだけで、注目・新着ニュースより上。ニュース欄は「注目・新着ニュース」1枠で二重に出ない", () => {
@@ -156,7 +157,7 @@ test("連載カード（2026-11-21）：見出しは「？ 」の後で主と副
   assert.ok(link.includes('<span class="ah-series__no">第4回公開</span>'));
   assert.ok(link.includes('<span class="ah-series__line">宝塚の財政は、ほかの5都市とどう違う？</span> <span class="ah-series__line ah-series__line--sub">6都市の決算・基金・市債を比較</span>'));
   assert.ok(link.includes('href="/jitsuryoku/finance-six-cities"'));
-  assert.ok(link.includes('<span class="ah-series__cta">第4回を読む<span aria-hidden="true"> →</span></span>'), "最新回への導線");
+  assert.ok(link.includes('<a class="ah-series__cta" href="/jitsuryoku/finance-six-cities">第4回を読む<span aria-hidden="true"> →</span></a>'), "最新回への導線");
   const ep5 = { episode: 5, slug: "next-sample", title: "次の回の題：副題", date: "2026-11-28", dateLabel: "2026年11月28日" };
   const l5 = cardLinkOf(homeLatest(ep5));
   assert.ok(l5.includes("第5回公開") && l5.includes('href="/jitsuryoku/next-sample"') && !l5.includes("finance-six-cities"));
@@ -167,11 +168,13 @@ const PREV = [{ episode: 2, slug: "population-takarazuka-nagareyama", title: "�
 const homeWithPrev = (latestEpisode, seriesPrevious) => indexPage({ featuredNews: [], todayKey: "2026-11-14", categoryPageKeys: new Set(), publishedArticles: [], ranking: null, weather: null, todayCounts: {}, fieldReportPhoto: null, dateLabel: "2026年11月14日", siteUrl: SITE, latestEpisode, seriesPrevious });
 const LATEST3 = { episode: 3, slug: "council-overview-takarazuka", title: "宝塚市議会の全体像：25人は何を決め、どう話し合っているのか", date: "2026-11-14", dateLabel: "2026年11月14日" };
 
-test("連載カード：これまでの回・連載の一覧へのリンクはカードの外に置き、入れ子にしない。回の見出しは「：」の前だけ", () => {
+test("連載カード：最新回と連載の全記事一覧の2つのリンクをカードの中に並べ、入れ子にしない（カード自体はリンクにしない）。回の見出しは「：」の前だけ", () => {
   const h = homeWithPrev(LATEST3, PREV);
   const c = cardOf(h);
   assert.deepEqual([...c.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]), [`/jitsuryoku/${LATEST3.slug}`, "/jitsuryoku#series-list"]);
-  assert.ok(c.includes('<a class="ah-feature-more ah-feature-more--series" href="/jitsuryoku#series-list">バックナンバー・全記事一覧<span aria-hidden="true"> →</span></a>'));
+  assert.ok(c.includes('<span class="ah-series__actions"><a class="ah-series__cta" href="/jitsuryoku/council-overview-takarazuka">第3回を読む<span aria-hidden="true"> →</span></a><a class="ah-series__list" href="/jitsuryoku#series-list">連載の全記事一覧<span aria-hidden="true"> →</span></a></span>'));
+  assert.ok(c.startsWith('<div class="ah-feature-wrap">\n<div class="ah-feature ah-series">'), "カード自体はリンクにしない");
+  assert.ok(!c.includes("ah-feature-more"), "全記事一覧はカードの外に出さない");
   assert.ok(!/<a [^>]*>(?:(?!<\/a>)[\s\S])*<a /.test(c), "リンクを入れ子にしない");
   const t = textOf(cardLinkOf(h)).replace(/\s/g, "");
   assert.ok(t.includes("第3回公開宝塚市議会の全体像25人は何を決め、どう話し合っているのか"));

@@ -686,7 +686,8 @@ ${headlineRowWith(localPr.article, "")}
 
 // 正式A案の写真付きカード2枚（現地取材・独自連載）。
 // 左：日替わりの現地取材写真（lib/home-features.js の pickFieldReportPhoto）。右：公開判定を通った「宝塚の実力」の最新回（無ければ第1弾）。
-// カード全体を1つのリンクにし、補助のリンク（フォト一覧・連載の一覧）はカードの外に置く（リンクを入れ子にしない）
+// 左の写真カードはカード全体を1つのリンクにし、フォト一覧へのリンクはカードの外に置く。右の連載カード（2026-12-19）はカード自体をリンクにせず、
+// カードの中に「第N回を読む」と「連載の全記事一覧」の2つの独立したリンクを並べる（リンクを入れ子にせず、クリック範囲も重ねない）
 function featureCards(fieldReportPhoto, latest = null) {
   const p = fieldReportPhoto;
   const left = p
@@ -703,8 +704,7 @@ function featureCards(fieldReportPhoto, latest = null) {
   const parts = latest ? seriesCardTitleParts(latest.title) : null;
   const titleHtml = parts ? `<span class="ah-series__title"><span class="ah-series__line">${escapeHtml(parts.main)}</span>${parts.sub ? ` <span class="ah-series__line ah-series__line--sub">${escapeHtml(parts.sub)}</span>` : ""}</span>` : "";
   const right = `<div class="ah-feature-wrap">
-<a class="ah-feature ah-series" href="/${JITSURYOKU_SLUG}/${escapeHtml(slug)}"><span class="ah-series__panel"><span class="ah-series__top"><span class="ah-series__badge">独自連載</span><span class="ah-series__name">宝塚の実力</span><span class="ah-series__lead">公的な統計・資料を使い、さまざまな都市との比較から宝塚の特徴を読み解く連載です。比較する都市はテーマに応じて選びます。</span></span><span class="ah-series__latest"><span class="ah-series__no">第${number}回公開</span>${titleHtml}<span class="ah-series__cta">第${number}回を読む<span aria-hidden="true"> →</span></span></span></span></a>
-<a class="ah-feature-more ah-feature-more--series" href="/${JITSURYOKU_SLUG}#series-list">バックナンバー・全記事一覧<span aria-hidden="true"> →</span></a>
+<div class="ah-feature ah-series"><div class="ah-series__panel"><span class="ah-series__top"><span class="ah-series__badge">独自連載</span><span class="ah-series__name">宝塚の実力</span><span class="ah-series__lead">公的な統計・資料を使い、さまざまな都市との比較から宝塚の特徴を読み解く連載です。比較する都市はテーマに応じて選びます。</span></span><span class="ah-series__latest"><span class="ah-series__no">第${number}回公開</span>${titleHtml}<span class="ah-series__actions"><a class="ah-series__cta" href="/${JITSURYOKU_SLUG}/${escapeHtml(slug)}">第${number}回を読む<span aria-hidden="true"> →</span></a><a class="ah-series__list" href="/${JITSURYOKU_SLUG}#series-list">連載の全記事一覧<span aria-hidden="true"> →</span></a></span></span></div></div>
 </div>`;
   return `<section class="ah-features" aria-label="現地取材と独自連載">
 ${left}
