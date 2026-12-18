@@ -35,9 +35,9 @@ test("企画紹介ページ：title・description・canonical・パンくず", (
   assert.equal((page.match(/<h1[ >]/g) ?? []).length, 1);
 });
 
-test("企画紹介ページ：目的・5都市・4テーマ・調査ルール・調査中を載せ、薄いページではない", () => {
+test("企画紹介ページ：目的・比較する都市・4テーマ・調査ルール・調査中を載せ、薄いページではない", () => {
   const t = textOf(page);
-  for (const s of ["企画の目的", "比較する5都市", "調べる4つのテーマ", "調査のルール", "第1弾を公開しました", "調査を続けます"]) assert.ok(t.includes(s), s);
+  for (const s of ["企画の目的", "比較する都市", "調べる4つのテーマ", "調査のルール", "第1弾を公開しました", "調査を続けます"]) assert.ok(t.includes(s), s);
   for (const c of ["伊丹市", "厚木市", "茅ヶ崎市", "流山市", "松本市"]) assert.ok(t.includes(c), c);
   for (const th of ["人口", "産業", "税収", "暮らし"]) assert.ok(t.includes(th), th);
   assert.match(t, /出典・調査年・基準日・単位・集計の範囲/);
@@ -51,10 +51,10 @@ test("企画紹介ページ：比較結果・数字・順位・公開予定日�
   const iFooter = page.indexOf("<footer");
   assert.ok(iFooter > 0, "フッターを除いた本文だけを検査する");
   const body = textOf(page.slice(page.indexOf("jitsuryoku-lead"), iFooter));
-  // 数字は「5都市」「4つ」「20万人」(伊丹市の説明)・日付(最終更新日・年)以外に出さない
+  // 数字は「5都市」「4つ」「20万人」(伊丹市の説明)・日付(最終更新日・年)と、比べる都市を変えた回の説明（「第8回」「6市」）以外に出さない
   const stripped = body
     .replace(/最終更新日：2026年10月30日/g, "").replace(/第1弾/g, "")
-    .replace(/5都市|5市|4つ|20万人/g, "");
+    .replace(/5都市|5市|4つ|20万人|第8回|6市/g, "");
   assert.doesNotMatch(stripped, /\d/, `数字が残っている: ${stripped.match(/.{10}\d.{10}/)?.[0]}`);
   assert.doesNotMatch(body, /第\d位|\d位/);
   assert.doesNotMatch(body, /近日公開|公開予定|(\d+月|年)に公開|来週|来月/);
@@ -112,8 +112,8 @@ test("連載カード：最新回が無いときは第1弾へリンクし、AI�
   assert.equal((link.match(/href="\/jitsuryoku\/zeishu-shigoto"/g) ?? []).length, 1);
   assert.ok(!home.includes("jitsuryoku-visual"), "AI生成イメージはトップに出さない");
   assert.ok(!link.includes("<img"), "連載カードは写真を使わない紺色のパネル（2026-11-21）");
-  assert.ok(t.includes("公的な統計・資料をもとに、宝塚を同じくらいの規模の5つの都市と比べる連載です。"), "連載の特徴の説明");
-  for (const c of ["宝塚", "伊丹", "厚木", "茅ヶ崎", "流山", "松本"]) assert.ok(link.includes(`<span class="ah-series__city">${c}</span>`), c);
+  assert.ok(t.includes("公的な統計・資料を使い、さまざまな都市との比較から宝塚の特徴を読み解く連載です。比較する都市はテーマに応じて選びます。"), "連載の特徴の説明");
+  assert.ok(!link.includes("ah-series__city") && !/5つの都市|6都市/.test(t), "比べる都市名・都市の数をカードに固定で出さない（回ごとに変わるため）");
   assert.doesNotMatch(t, /近日公開|公開予定|強み|課題/);
 });
 
@@ -171,7 +171,7 @@ test("連載カード：これまでの回・連載の一覧へのリンクは�
   const h = homeWithPrev(LATEST3, PREV);
   const c = cardOf(h);
   assert.deepEqual([...c.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]), [`/jitsuryoku/${LATEST3.slug}`, "/jitsuryoku#series-list"]);
-  assert.ok(c.includes('<a class="ah-feature-more" href="/jitsuryoku#series-list">これまでの回・連載の一覧</a>'));
+  assert.ok(c.includes('<a class="ah-feature-more ah-feature-more--series" href="/jitsuryoku#series-list">バックナンバー・全記事一覧<span aria-hidden="true"> →</span></a>'));
   assert.ok(!/<a [^>]*>(?:(?!<\/a>)[\s\S])*<a /.test(c), "リンクを入れ子にしない");
   const t = textOf(cardLinkOf(h)).replace(/\s/g, "");
   assert.ok(t.includes("第3回公開宝塚市議会の全体像25人は何を決め、どう話し合っているのか"));
@@ -197,4 +197,12 @@ test("企画紹介ページ：最新回の告知・第1弾へのリンク・連�
   assert.ok(meta.description.endsWith("第2回まで公開しています。"));
   assert.ok(meta.description.length >= 70 && meta.description.length <= 160);
   assert.ok(p.includes(`<title>${meta.title}｜Takarazuka Today</title>`) && p.includes(meta.description));
+});
+
+test("企画紹介ページ：基本の5都市の説明を残し、第8回だけ兵庫県内6市で比べた理由を書く（過去の回が変わったと読めない）", () => {
+  const t = textOf(page);
+  assert.match(t, /基本の都市は、次の5市です/);
+  assert.match(t, /第8回（観光）\s*：兵庫県の観光客動態調査は県内の市町だけを同じ基準で数えているため、同じ調査に入っている、宝塚市を含む兵庫県内の6市（宝塚・西宮・三田・伊丹・尼崎・川西）で比べました/);
+  assert.match(t, /比べる都市を変えるのは、その回だけです。これまでに公開した回の比較の内容は変わりません/);
+  assert.ok(!t.includes("比較する5都市"));
 });

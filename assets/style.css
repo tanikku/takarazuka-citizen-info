@@ -1104,6 +1104,27 @@ body.ah-home .qa-tile .icon {
 /* 2列のとき、左右の「もっと見る」「これまでの回」を列の下端でそろえる（1列のときは影響なし） */
 .ah-feature-wrap > .ah-feature-more { margin-top: auto; }
 
+/* 「宝塚の実力」のバックナンバーへのリンク（2026-12-19）：カードのすぐ下に、ボタンの形で見つけやすく出す。カードとは別のリンク */
+.ah-feature-wrap > .ah-feature-more--series {
+  margin-top: 8px;
+  align-self: flex-end;
+  padding: 4px 14px;
+  min-height: 36px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #14285a;
+  text-decoration: none;
+  border: 1px solid #14285a;
+  border-radius: 999px;
+  background: #fff;
+}
+
+.ah-feature-wrap > .ah-feature-more--series:hover,
+.ah-feature-wrap > .ah-feature-more--series:focus-visible {
+  background: #14285a;
+  color: #fff;
+}
+
 .ah-series__top,
 .ah-series__latest {
   display: flex;

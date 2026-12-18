@@ -696,15 +696,15 @@ function featureCards(fieldReportPhoto, latest = null) {
 </div>`
     : "";
   // 右：「宝塚の実力」（2026-11-21）。外寸は従来のカードと同じ（16:9 ＋ 下の文字欄の高さ）のまま、中身を紺色の独自連載パネルにする。
-  // 写真は使わず、連載名・連載の説明・比べる6都市・最新回（公開データから自動）を文字で大きく出す
+  // 写真は使わず、連載名・連載の説明・最新回（公開データから自動）を文字で大きく出す。
+  // 比べる都市は回ごとに変わるため、カードには都市名を固定で出さない（2026-12-19。第8回は兵庫県内6市。比較の条件は各回のタイトルと本文で示す）
   const number = latest?.episode ?? 1;
   const slug = latest ? latest.slug : "zeishu-shigoto";
   const parts = latest ? seriesCardTitleParts(latest.title) : null;
   const titleHtml = parts ? `<span class="ah-series__title"><span class="ah-series__line">${escapeHtml(parts.main)}</span>${parts.sub ? ` <span class="ah-series__line ah-series__line--sub">${escapeHtml(parts.sub)}</span>` : ""}</span>` : "";
-  const cities = ["宝塚", "伊丹", "厚木", "茅ヶ崎", "流山", "松本"].map((x) => `<span class="ah-series__city">${x}</span>`).join("");
   const right = `<div class="ah-feature-wrap">
-<a class="ah-feature ah-series" href="/${JITSURYOKU_SLUG}/${escapeHtml(slug)}"><span class="ah-series__panel"><span class="ah-series__top"><span class="ah-series__badge">独自連載</span><span class="ah-series__name">宝塚の実力</span><span class="ah-series__lead">公的な統計・資料をもとに、宝塚を同じくらいの規模の5つの都市と比べる連載です。</span><span class="ah-series__cities" aria-label="比べる6都市">${cities}</span></span><span class="ah-series__latest"><span class="ah-series__no">第${number}回公開</span>${titleHtml}<span class="ah-series__cta">第${number}回を読む<span aria-hidden="true"> →</span></span></span></span></a>
-<a class="ah-feature-more" href="/${JITSURYOKU_SLUG}#series-list">これまでの回・連載の一覧</a>
+<a class="ah-feature ah-series" href="/${JITSURYOKU_SLUG}/${escapeHtml(slug)}"><span class="ah-series__panel"><span class="ah-series__top"><span class="ah-series__badge">独自連載</span><span class="ah-series__name">宝塚の実力</span><span class="ah-series__lead">公的な統計・資料を使い、さまざまな都市との比較から宝塚の特徴を読み解く連載です。比較する都市はテーマに応じて選びます。</span></span><span class="ah-series__latest"><span class="ah-series__no">第${number}回公開</span>${titleHtml}<span class="ah-series__cta">第${number}回を読む<span aria-hidden="true"> →</span></span></span></span></a>
+<a class="ah-feature-more ah-feature-more--series" href="/${JITSURYOKU_SLUG}#series-list">バックナンバー・全記事一覧<span aria-hidden="true"> →</span></a>
 </div>`;
   return `<section class="ah-features" aria-label="現地取材と独自連載">
 ${left}
@@ -998,7 +998,7 @@ ${featureCards(fieldReportPhoto, latestEpisode)}
 export const JITSURYOKU_SLUG = "jitsuryoku";
 export const JITSURYOKU_TITLE = "「宝塚の実力」企画紹介・第1弾公開";
 export const JITSURYOKU_DESCRIPTION =
-  "宝塚Todayの新企画「宝塚の実力」の紹介ページです。人口・産業・税収・暮らしを、伊丹・厚木・茅ヶ崎・流山・松本の5市と公的な統計で比べる調査の目的と、出典と調査年を重視する調査のルールを説明します。第1弾を公開しています。";
+  "宝塚Todayの新企画「宝塚の実力」の紹介ページです。人口・産業・税収・暮らしなどを、主に伊丹・厚木・茅ヶ崎・流山・松本の5市と公的な統計で比べる調査の目的と、出典と調査年を重視する調査のルールを説明します。第1弾を公開しています。";
 const JITSURYOKU_BASE_UPDATED = "2026-10-30";
 
 export function jitsuryokuMeta(latest = null) {
@@ -1039,8 +1039,8 @@ ${staticSectionHeading("企画の目的")}
 <li>数字の出どころ・調査年・定義を明記し、読む人が自分で確かめられるようにします。</li>
 </ul>
 
-${staticSectionHeading("比較する5都市")}
-<p>宝塚市と並べて調べる都市は、次の5市です。都市の性格が偏らないように選びました。順位を付けるための選び方ではありません。</p>
+${staticSectionHeading("比較する都市")}
+<p>宝塚市と並べて調べる基本の都市は、次の5市です。都市の性格が偏らないように選びました。順位を付けるための選び方ではありません。</p>
 <ul class="jitsuryoku-cities">
 <li><strong>伊丹市（兵庫県）</strong>宝塚市と隣り合う阪神間の都市です。人口は20万人をわずかに下回りますが、隣接する都市として加えました。</li>
 <li><strong>厚木市（神奈川県）</strong>人口と面積が宝塚市に近く、工業や商業の集積がある都市です。</li>
@@ -1048,6 +1048,11 @@ ${staticSectionHeading("比較する5都市")}
 <li><strong>流山市（千葉県）</strong>東京近郊で、近年人口が増えている住宅都市です。</li>
 <li><strong>松本市（長野県）</strong>地方の中核都市です。面積が宝塚市よりずっと大きく、条件が大きく違うことを前提に比べます。</li>
 </ul>
+<p>テーマによっては、比べる都市を変えます。使う統計が上の5市を同じ基準で扱っていない場合は、比較の条件をそろえることを優先するためです。比べる都市と、その理由は各回の記事に書いています。</p>
+<ul>
+<li><strong>第8回（観光）</strong>：兵庫県の観光客動態調査は県内の市町だけを同じ基準で数えているため、同じ調査に入っている、宝塚市を含む兵庫県内の6市（宝塚・西宮・三田・伊丹・尼崎・川西）で比べました。</li>
+</ul>
+<p>比べる都市を変えるのは、その回だけです。これまでに公開した回の比較の内容は変わりません。</p>
 
 ${staticSectionHeading("調べる4つのテーマ")}
 <ul>
