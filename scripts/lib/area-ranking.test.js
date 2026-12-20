@@ -12,8 +12,8 @@ const byKey = (r, k) => r.rankings.find((x) => x.key === k);
 
 test("基準日：人口と年齢別人口の基準日・シートが違うときは作らない", () => {
   assert.equal(age.source.asOf, master.sources.population.asOf);
-  assert.throws(() => computeRankings(master, { ...age, source: { ...age.source, asOf: "2026-11-30", sheet: "2611" } }), /基準日が違う/);
-  assert.throws(() => computeRankings(master, { ...age, source: { ...age.source, sheet: "2611" } }), /基準日が違う/);
+  assert.throws(() => computeRankings(master, { ...age, source: { ...age.source, asOf: "1999-01-31", sheet: "9901" } }), /基準日が違う/);
+  assert.throws(() => computeRankings(master, { ...age, source: { ...age.source, sheet: "9901" } }), /基準日が違う/);
   assert.throws(() => computeRankings(master, null), /ありません/);
 });
 
@@ -40,14 +40,14 @@ test("対象：秘匿・人口の表にない地区は推計で補わず対象�
 test("値と計算式：梅野町の人口密度・割合の上位・同順位", () => {
   const r = computeRankings(master);
   const d = byKey(r, "density").list[0];
-  assert.deepEqual([d.rank, d.name, d.value, d.population, d.areaHa], [1, "梅野町", 437.2, 2186, 5]);
+  assert.deepEqual([d.rank, d.name, d.value, d.population, d.areaHa], [1, "梅野町", 439.6, 2198, 5]);
   assert.ok(!byKey(r, "density").list.some((x) => x.name === "中筋山手6丁目"), "面積0.3haは対象外");
   const k = byKey(r, "age0to14Ratio").list[0];
-  assert.deepEqual([k.name, k.value], ["売布自由ガ丘", 40.7]);
+  assert.deepEqual([k.name, k.value], ["売布自由ガ丘", 40.6]);
   const e = topN(byKey(r, "age65Ratio").list).filter((x) => x.rank === 4);
-  assert.deepEqual(e.map((x) => [x.name, x.value]).sort(), [["大字大原野", 50], ["大字玉瀬", 50]]);
+  assert.deepEqual(e.map((x) => [x.name, x.value]).sort(), [["大字大原野", 50.2]]);
   const c = topN(byKey(r, "age0to14").list).filter((x) => x.rank === 5);
-  assert.deepEqual(c.map((x) => x.name).sort(), ["武庫山2丁目", "泉町"].sort());
+  assert.deepEqual(c.map((x) => x.name).sort(), ["泉町"]);
 });
 
 test("同順位：表示する桁で同じ値は同じ順位、次は人数分とばす", () => {
@@ -60,9 +60,9 @@ test("ページ：免責の明記、計算式・基準日・対象外の理由�
   const r = computeRankings(master);
   const html = rankingBody(r, pub);
   assert.match(html, /住みやすさ・子育てのしやすさ・安全性・地域の優劣を表すものではありません/);
-  assert.match(html, /※ 梅野町の437\.2人\/haは、市の統計の人口2,186人・面積5haから算出した値です。/);
+  assert.match(html, /※ 梅野町の439\.6人\/haは、市の統計の人口2,198人・面積5haから算出した値です。/);
   assert.match(html, /集計の対象は、人口が公表されている270町丁目です/);
-  assert.match(html, /2026年10月31日時点/);
+  assert.match(html, /2026年11月30日時点/);
   assert.match(html, /面積（㌶）/);
   assert.match(html, /人口 ÷ 面積（ha）/);
   for (const m of html.matchAll(/<a class="area-town-link" href="\/area\/([^/]+)\/">/g)) assert.ok(pub.has(m[1]), m[1]);
