@@ -182,7 +182,7 @@ ${f.shelters.some((s) => s.notes?.length) ? `<ul>${f.shelters.filter((s) => s.no
         "shelters",
         "alert",
         "避難所・避難地",
-        `<p>市の避難所・避難地等一覧には、${escapeHtml(town.town)}の中に所在地がある施設・場所は載っていません。近くの避難所は、${ext(src.shelters.url, "市の一覧")}で周辺の町を含めて確認してください。</p>
+        `<p>市の避難所・避難地等一覧には、${escapeHtml(town.town)}の中に所在地がある施設・場所は載っていません。周辺の町の避難所は、${ext(src.shelters.url, "市の一覧")}で探せます。</p>
 <div class="disclosure-box">災害の種類や状況によって開設される避難所は異なるため、避難するときは宝塚市の最新の避難所開設情報を確認してください。</div>
 <p class="source-note">出典：${ext(src.shelters.url, src.shelters.name)}（${src.shelters.updatedAt ? `${escapeHtml(jpDate(src.shelters.updatedAt))}更新、` : ""}${escapeHtml(jpDate(src.shelters.retrievedAt))}確認）</p>`,
       ),

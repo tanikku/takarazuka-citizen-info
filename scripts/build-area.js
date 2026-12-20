@@ -125,8 +125,10 @@ function breadcrumbNav(items) {
     .join(" &gt; ")}</nav>`;
 }
 
-const DATA_POLICY =
-  "まちカルテは、宝塚市などの公的な情報をもとに、町丁目ごとの生活情報を整理したページです。掲載しているのは運営者が出典を確認できた情報だけで、各項目に出典と確認日を記載しています。内容は変更される場合がありますので、最新の情報は各出典をご確認ください。";
+// 冒頭は何のページかだけを書き、最新情報の確認の呼びかけはページ末尾の1文（DATA_CLOSING）にまとめる
+const DATA_POLICY = "まちカルテは、宝塚市などの公的な情報をもとに、町丁目ごとの生活情報を整理したページです。各項目に出典と確認日を記載しています。";
+const DATA_CLOSING = "掲載内容は変わることがあります。最新の情報は、各項目の出典でご確認ください。";
+const closingNote = () => `<p class="source-note">${escapeHtml(DATA_CLOSING)}</p>`;
 
 function areaSummaryItems(area) {
   const items = [];
@@ -282,6 +284,7 @@ ${bosaiParts.join("\n")}`,
 <p class="updated-at">情報確認日：${escapeHtml(formatDate(area.verifiedAt))}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
 ${parts.join("\n")}
+${closingNote()}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
 <div class="related-links">
@@ -321,6 +324,7 @@ function districtPage(district, areas) {
 <h2>${icon("building")}掲載中の町丁目</h2>
 ${areas.map(areaCard).join("\n")}
 </section>
+${closingNote()}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
 <div class="related-links">
@@ -366,6 +370,7 @@ ${areas.map(areaCard).join("\n")}
 </section>`,
   )
   .join("\n")}
+${closingNote()}
 </div>`;
   return layout({
     title,
@@ -395,6 +400,7 @@ function townPage(master, town, detailAreas, noindex = false) {
 <p class="updated-at">データ確認日：${escapeHtml(jpDate(master.generatedAt))}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
 ${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, populationHistoryHtml: populationHistoryHtml(HISTORY, town, { section, table: areaTable, currentAsOf: master.sources.population.asOf }), mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
+${closingNote()}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
 <div class="related-links">
