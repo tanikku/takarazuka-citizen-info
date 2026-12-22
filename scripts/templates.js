@@ -1556,7 +1556,7 @@ export function eventsPage({ todayEvents, thisWeekend, thisMonth, siteUrl }) {
 <div id="event-list">
 ${rows}
 </div>
-<p class="empty-state" id="event-empty"${rows ? ' style="display:none"' : ""}>${escapeHtml(builtLabel)}の更新時点で、今月末までに開催予定のイベントは登録されていません</p>
+<p class="empty-state" id="event-empty"${rows ? ' style="display:none"' : ""}>${rows ? "" : `${escapeHtml(builtLabel)}の更新時点で、今月末までに開催予定のイベントは登録されていません`}</p>
 </div>
 </div>
 <script>

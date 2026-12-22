@@ -139,3 +139,16 @@ test("イベントカレンダーで受付終了の催しに状態タグを出�
   const html = eventsPage({ todayEvents: [], thisWeekend: [], thisMonth: [occurrence], siteUrl: SITE });
   assert.ok(html.includes('<span class="status-tag status-closed">受付終了</span>テスト記事のタイトル'));
 });
+
+test("イベントカレンダー：「登録されていません」は0件のときだけHTMLに書く（1件以上と矛盾させない）", () => {
+  const none = eventsPage({ todayEvents: [], thisWeekend: [], thisMonth: [], siteUrl: SITE });
+  assert.ok(none.includes("今月末までに開催予定のイベントは登録されていません"));
+  assert.ok(!/id="event-empty" style="display:none"/.test(none));
+  const one = eventsPage({ todayEvents: [], thisWeekend: [], thisMonth: [{ article: article({}), date: "2026-12-25" }], siteUrl: SITE });
+  assert.ok(!one.includes("今月末までに開催予定のイベントは登録されていません"));
+  assert.ok(one.includes('<p class="empty-state" id="event-empty" style="display:none"></p>'));
+  assert.equal((one.match(/data-date="2026-12-25"/g) ?? []).length, 1);
+  const many = eventsPage({ todayEvents: [], thisWeekend: [], thisMonth: [{ article: article({ slug: "a" }), date: "2026-12-25" }, { article: article({ slug: "b" }), date: "2026-12-27" }], siteUrl: SITE });
+  assert.ok(!many.includes("今月末までに開催予定のイベントは登録されていません"));
+  assert.equal((many.match(/class="headline-row"/g) ?? []).length, 2);
+});
