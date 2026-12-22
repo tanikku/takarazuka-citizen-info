@@ -474,3 +474,14 @@ test("トップの分析・記録の入口：宝塚の実力と市議会ウォ�
   assert.ok(!row.includes("逆瀬川"), "逆瀬川だけを入口に出さない");
   assert.equal((row.match(/<div class="pillar-card">/g) || []).length, 4, "4カード構成のまま");
 });
+
+test("現地取材フォト：外観だけを撮影したガイドは「外観の撮影」と表示し、現地取材と書かない", () => {
+  const gallery = buildFieldReportGallery(loadAllGuides());
+  const byPlace = Object.fromEntries(gallery.map((g) => [g.place, g]));
+  assert.equal(byPlace["手塚治虫記念館"].reportLabel, "外観の撮影");
+  assert.equal(byPlace["宝塚温泉"].reportLabel, "外観の撮影");
+  assert.equal(byPlace["清荒神清澄寺"].reportLabel, "現地取材");
+  const html = photoGalleryPage(gallery, "https://takarazuka-today.jp");
+  assert.ok(html.includes("外観の撮影：2026年11月3日・写真：宝塚Today撮影"));
+  assert.ok(html.includes("現地取材：2026年10月3日・写真：宝塚Today撮影"));
+});

@@ -168,8 +168,10 @@ export function buildFieldReportGallery(guides, gallery = FIELD_REPORT_GALLERY) 
     if (!report.some((line) => line.includes(OWN_PHOTO_STATEMENT))) {
       throw new Error(`現地取材フォト: ${entry.guide} に「${OWN_PHOTO_STATEMENT}」の明記がありません`);
     }
-    const dateLine = report.find((line) => line.startsWith("現地取材："));
+    // 館内などを取材せず外観だけを撮影したガイドは「外観の撮影：日付」と書く（取材の範囲どおりに表示する。2026-12-22）
+    const dateLine = report.find((line) => line.startsWith("現地取材：") || line.startsWith("外観の撮影："));
     if (!dateLine) throw new Error(`現地取材フォト: ${entry.guide} に取材日がありません`);
+    const reportLabel = dateLine.startsWith("外観の撮影：") ? "外観の撮影" : "現地取材";
     const all = guidePhotos(guide);
     const photos = entry.photos.map((src) => {
       const photo = all.find((p) => p.src === src);
@@ -179,7 +181,8 @@ export function buildFieldReportGallery(guides, gallery = FIELD_REPORT_GALLERY) 
     });
     return {
       place: entry.place,
-      reportedOn: dateLine.slice("現地取材：".length),
+      reportedOn: dateLine.slice(reportLabel.length + 1),
+      reportLabel,
       href: `/category/${guide.categoryKey}/${guide.slug}`,
       guideTitle: guide.title,
       photos,
