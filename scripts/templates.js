@@ -390,27 +390,29 @@ ${icon("user")}
   const comparisonTablesHtml =
     Array.isArray(article.comparisonTables) && article.comparisonTables.length > 0
       ? article.comparisonTables
-          .map(
-            (t) => `<div class="panel" style="margin:1rem 0;">
+          .map((t) => {
+            // 文章中心の表は align:"left" で全列左寄せ。未指定の表（数値中心の既存表）は従来どおり2列目以降を右寄せ
+            const cellAlign = (i) => (i === 0 || t.align === "left" ? "left" : "right");
+            return `<div class="panel" style="margin:1rem 0;">
 <p class="panel-title">${escapeHtml(t.title)}</p>
 <div class="table-scroll">
 <table class="data-table" style="width:100%;border-collapse:collapse;font-size:0.9rem;">
 <thead><tr style="background:var(--bg);">
-${t.headers.map((h, i) => `<th style="padding:0.5rem;text-align:${i === 0 ? "left" : "right"};border-bottom:1px solid var(--border);">${escapeHtml(h)}</th>`).join("\n")}
+${t.headers.map((h, i) => `<th style="padding:0.5rem;text-align:${cellAlign(i)};border-bottom:1px solid var(--border);">${escapeHtml(h)}</th>`).join("\n")}
 </tr></thead>
 <tbody>
 ${t.rows
   .map(
     (row) =>
-      `<tr>${row.map((cell, i) => `<td style="padding:0.5rem;text-align:${i === 0 ? "left" : "right"};border-bottom:1px solid var(--border);">${tableCellHtml(cell)}</td>`).join("")}</tr>`
+      `<tr>${row.map((cell, i) => `<td style="padding:0.5rem;text-align:${cellAlign(i)};border-bottom:1px solid var(--border);">${tableCellHtml(cell)}</td>`).join("")}</tr>`
   )
   .join("\n")}
 </tbody>
 </table>
 </div>
 ${t.sourceUrl ? `<p class="panel-note">出典：<a href="${escapeHtml(t.sourceUrl)}" target="_blank" rel="noopener">${escapeHtml(t.sourceLabel ?? "宝塚市公式サイト")}</a></p>` : ""}
-</div>`
-          )
+</div>`;
+          })
           .join("\n")
       : "";
 

@@ -48,3 +48,13 @@ test("セルはエスケープされ、表のない記事と既存の比較表�
   assert.ok(plain.includes('class="data-table"') && plain.includes("text-align:right"), "comparisonTables は従来どおり");
   assert.ok(!plain.includes("guide-table"));
 });
+
+test('comparisonTables の align:"left" は全列左寄せ、未指定は従来どおり、"left" 以外はエラー', () => {
+  const t = { title: "比較", headers: ["項目", "これまで", "これから"], rows: [["方式", "指定管理", "賃貸借"]] };
+  const left = articlePage({ ...ARTICLE, comparisonTables: [{ ...t, align: "left" }] }, SITE);
+  assert.ok(!left.includes("text-align:right"), "align:left の表に右寄せが残らない");
+  const plain = articlePage({ ...ARTICLE, comparisonTables: [t] }, SITE);
+  assert.ok(plain.includes("text-align:right"), "未指定の表は従来どおり");
+  assert.deepEqual(validateArticle({ ...ARTICLE, comparisonTables: [{ ...t, align: "left" }] }).errors, []);
+  assert.ok(validateArticle({ ...ARTICLE, comparisonTables: [{ ...t, align: "center" }] }).errors.length > 0);
+});

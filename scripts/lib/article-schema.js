@@ -307,6 +307,9 @@ function validateComparisonTables(tables, errors) {
     if (t.sourceUrl !== undefined && !isHttpsUrl(t.sourceUrl)) {
       errors.push(`${at}.sourceUrl が https:// の有効なURLではありません: ${t.sourceUrl}`);
     }
+    if (t.align !== undefined && t.align !== "left") {
+      errors.push(`${at}.align は "left" のみ指定できます: ${t.align}`);
+    }
   });
 }
 
