@@ -4,7 +4,7 @@
   "sessionTerm": "2026-11-18〜2026-12-23",
   "sourceUrl": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/katsudo/1000795/1041633/1041636.html",
   "sourceLabel": "宝塚市議会「市長提出議案」「議員提出議案等」（令和8年第4回定例会）",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-12-23",
   "bills": [
     {
       "billNumber": "議案第91号",
@@ -68,6 +68,527 @@
       "decidedAt": "2026-11-18",
       "committee": "決算特別委員会",
       "citizenImpact": "9月定例会で継続審査となっていた令和7年度の特別会計（宝塚市営霊園事業費）の決算が、12月定例会の初日に全会一致で認定されました。"
+    },
+    {
+      "billNumber": "議案第98号",
+      "title": "令和8年度宝塚市一般会計補正予算（第3号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "一般会計を9億3,580万5千円増やし、総額を1,047億189万7千円とする補正予算です。市立健康センターの整備工事（2027〜2029年度）や新ごみ処理施設の整備・運営事業などについて、将来の支出を約束する債務負担行為も追加しました。"
+    },
+    {
+      "billNumber": "議案第99号",
+      "title": "令和8年度宝塚市特別会計国民健康保険事業費補正予算（第1号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "国民健康保険の特別会計を4億5,320万2千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第100号",
+      "title": "令和8年度宝塚市特別会計国民健康保険診療施設費補正予算（第1号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "国民健康保険診療施設の特別会計を82万8千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第101号",
+      "title": "令和8年度宝塚市特別会計介護保険事業費補正予算（第2号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "介護保険の特別会計を11億2,468万6千円増やす補正予算で、主に介護サービスの給付費を増やします。"
+    },
+    {
+      "billNumber": "議案第102号",
+      "title": "令和8年度宝塚市特別会計後期高齢者医療事業費補正予算（第1号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "後期高齢者医療の特別会計を2億5,595万8千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第103号",
+      "title": "令和8年度宝塚市特別会計財産区補正予算（第1号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "財産区の特別会計を2,341万8千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第104号",
+      "title": "令和8年度宝塚市特別会計宝塚市営霊園事業費補正予算（第1号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "市営霊園の特別会計を15万円増やす補正予算です。長尾山霊園の墓参バスの運行委託の債務負担行為も設定しました。"
+    },
+    {
+      "billNumber": "議案第105号",
+      "title": "令和8年度宝塚市水道事業会計補正予算（第3号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "水道事業会計の収入の予定額を5億3,147万6千円増やすなどの補正予算です。"
+    },
+    {
+      "billNumber": "議案第106号",
+      "title": "令和8年度宝塚市下水道事業会計補正予算（第2号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "下水道事業会計の補正予算です。向月町の浸水軽減対策事業の債務負担行為を変更しました。"
+    },
+    {
+      "billNumber": "議案第107号",
+      "title": "令和8年度宝塚市病院事業会計補正予算（第2号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "市立病院の会計に物価高騰対策の補助金5,100万円を受け入れる補正予算です。新病院の開院支援などの業務委託に向けて、3億4,996万円の債務負担行為も追加しました。"
+    },
+    {
+      "billNumber": "議案第108号",
+      "title": "財政状況の公表に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "地方自治法の改正に合わせ、市の財政状況の公表を年2回から年1回にし、公表方法を市のホームページへの掲載に改めます。2027年4月1日に施行されます。"
+    },
+    {
+      "billNumber": "議案第109号",
+      "title": "宝塚市教育に関する事務の職務権限の特例に関する条例の制定について",
+      "result": "継続審査",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "スポーツ・文化・文化財などの事務を市長が担当するための条例案です。組織改正に関わる議案で、今回は結論が出ず継続審査になりました。"
+    },
+    {
+      "billNumber": "議案第110号",
+      "title": "宝塚市事務分掌条例の一部を改正する条例の制定について",
+      "result": "継続審査",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "子ども未来部を廃止して生涯学習部を新設するなど、市の組織を改める条例案です。今回は結論が出ず継続審査になりました。"
+    },
+    {
+      "billNumber": "議案第111号",
+      "title": "組織改正に伴う関係条例の整備に関する条例の制定について",
+      "result": "継続審査",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "子ども未来部を教育委員会へ移すため、関係する条例を整える条例案です。今回は結論が出ず継続審査になりました。"
+    },
+    {
+      "billNumber": "議案第112号",
+      "title": "宝塚市特別職の職員の給与に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "国の特別職の給与法の改正に準じて、市長などの特別職の期末手当の支給割合を改めます。"
+    },
+    {
+      "billNumber": "議案第113号",
+      "title": "宝塚市子ども審議会条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "子ども審議会の委員の構成と選び方の区分を改めます。"
+    },
+    {
+      "billNumber": "議案第114号",
+      "title": "宝塚市特定教育・保育施設及び特定地域型保育事業の運営に関する基準を定める条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "児童福祉法の改正で新しくできた「満3歳以上限定小規模保育事業」について、利用定員や利用者の選考などの基準を定めます。"
+    },
+    {
+      "billNumber": "議案第115号",
+      "title": "宝塚市家庭的保育事業等の設備及び運営に関する基準を定める条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "満3歳以上限定小規模保育事業の設備・運営の基準を定め、事業者に子どもへの性暴力などを防ぐ措置を義務づけます。"
+    },
+    {
+      "billNumber": "議案第116号",
+      "title": "宝塚市乳児等通園支援事業の設備及び運営に関する基準を定める条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "乳児等通園支援事業の事業者に、従事者の犯罪事実の確認など、子どもへの性暴力などを防ぐ措置を義務づけます。"
+    },
+    {
+      "billNumber": "議案第117号",
+      "title": "宝塚市病院事業の設置等に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "市立病院の産婦人科を婦人科に改め、病床数を減らすなどの改正です。"
+    },
+    {
+      "billNumber": "議案第118号",
+      "title": "宝塚市立病院条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "市立病院が分娩の取り扱いを終えることに伴い、分娩介助料と新生児介補料を廃止します。"
+    },
+    {
+      "billNumber": "議案第119号",
+      "title": "執行機関の附属機関設置に関する条例及び宝塚市立教育総合センター条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "青少年の健全育成の取り組みを教育委員会の中でまとめて進めるため、関係する条例を改めます。"
+    },
+    {
+      "billNumber": "議案第120号",
+      "title": "宝塚市道路占用料徴収条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "国道の占用料の改定を踏まえ、市が管理する道路の占用料の額を改めます。"
+    },
+    {
+      "billNumber": "議案第121号",
+      "title": "宝塚市火災予防条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "飲食店の排気ダクトが原因の火災を防ぐため、調理器具の周りの排気ダクトなどに油がたまらないよう管理することを定めます。"
+    },
+    {
+      "billNumber": "議案第122号",
+      "title": "宝塚市水道事業及び下水道事業の設置等に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "上下水道事業の業務状況を市長に報告する回数を年2回から年1回にするなどの改正です。"
+    },
+    {
+      "billNumber": "議案第123号",
+      "title": "宝塚市下水道条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "下水道法の改正に合わせて条例を整えます。"
+    },
+    {
+      "billNumber": "議案第124号",
+      "title": "工事請負契約（市立小中学校外校舎空調更新等整備事業（A事業） 整備工事）の締結について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "市立小学校・特別支援学校の校舎の空調の更新、幼稚園を含む施設のLED化、小学校の給食室・配膳室の空調整備を行う契約です。請負金額は13億460万円です。"
+    },
+    {
+      "billNumber": "議案第125号",
+      "title": "工事請負契約（市立小中学校外校舎空調更新等整備事業（B事業） 整備工事）の締結について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "市立小中学校の校舎の空調の更新とLED化、給食室・配膳室の空調整備を行う契約です。請負金額は8億6,020万円です。"
+    },
+    {
+      "billNumber": "議案第126号",
+      "title": "工事請負契約（宝塚市新ごみ処理施設等整備・運営事業 整備工事）の変更について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "新ごみ処理施設の整備工事について、賃金と物価の上昇を理由に契約金額を33億6,770万5,770円増やし、539億815万8,659円に変更します。"
+    },
+    {
+      "billNumber": "議案第127号",
+      "title": "損害賠償の額の決定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "市立病院での手術の事故について、損害賠償の額を1,413万758円に決めるものです。"
+    },
+    {
+      "billNumber": "議案第128号",
+      "title": "令和8年度宝塚市一般会計補正予算（第4号）",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "一般会計を5億9,166万2千円増やし、総額を1,052億9,355万9千円とする補正予算です。人件費のほか、物価高騰対策の国の交付金を使う事業（中小企業の融資の信用保証料の補助、給食など）が含まれます。"
+    },
+    {
+      "billNumber": "議案第129号",
+      "title": "令和8年度宝塚市特別会計国民健康保険事業費補正予算（第2号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "国民健康保険の特別会計で、人件費などを399万7千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第130号",
+      "title": "令和8年度宝塚市特別会計国民健康保険診療施設費補正予算（第2号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "国民健康保険診療施設の特別会計で、人件費などを202万6千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第131号",
+      "title": "令和8年度宝塚市特別会計介護保険事業費補正予算（第3号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "介護保険の特別会計で、人件費などを544万9千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第132号",
+      "title": "令和8年度宝塚市特別会計後期高齢者医療事業費補正予算（第2号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "後期高齢者医療の特別会計で、人件費などを193万7千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第133号",
+      "title": "令和8年度宝塚市特別会計宝塚市営霊園事業費補正予算（第2号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "市営霊園の特別会計で、人件費などを143万2千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第134号",
+      "title": "令和8年度宝塚市水道事業会計補正予算（第4号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "水道事業会計の費用の予定額を2,260万5千円増やすなどの補正予算です。"
+    },
+    {
+      "billNumber": "議案第135号",
+      "title": "令和8年度宝塚市下水道事業会計補正予算（第3号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "下水道事業会計の費用の予定額を526万3千円増やすなどの補正予算です。"
+    },
+    {
+      "billNumber": "議案第136号",
+      "title": "令和8年度宝塚市病院事業会計補正予算（第3号）",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "市立病院の会計の費用の予定額を2億2,149万1千円増やす補正予算です。"
+    },
+    {
+      "billNumber": "議案第137号",
+      "title": "宝塚市一般職の任期付職員の採用等に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "2026年8月の人事院勧告に準じて、任期付職員の給料を引き上げます。"
+    },
+    {
+      "billNumber": "議案第138号",
+      "title": "宝塚市特別職の職員の給与に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "12月2日に職員2人を懲戒免職処分としたことを受け、市長と副市長の2027年1月分の給料月額をさらに10%減らします。"
+    },
+    {
+      "billNumber": "議案第139号",
+      "title": "宝塚市一般職の職員の給与に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "2026年8月の人事院勧告に準じて、職員と会計年度任用職員の給料・報酬・期末勤勉手当などを引き上げます。"
+    },
+    {
+      "billNumber": "議案第140号",
+      "title": "工事請負契約（市立西山小学校屋内運動場新築外工事）の締結について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "文教生活常任委員会",
+      "citizenImpact": "西山小学校で、旧西山幼稚園の園舎を撤去して体育館（屋内運動場）を新しく建てる工事の契約です。請負金額は11億6,600万円です。"
+    },
+    {
+      "billNumber": "議案第141号",
+      "title": "財産の減額貸付けについて",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "産業建設常任委員会",
+      "citizenImpact": "休館中の市立温泉利用施設（ナチュールスパ宝塚）の土地と建物を、運営事業者の極楽湯に年額792万円で貸す議案です。期間は2027年3月1日から2038年3月31日までです。"
+    },
+    {
+      "billNumber": "諮問第3号",
+      "title": "人権擁護委員の候補者推薦につき意見を求めることについて",
+      "result": "適任",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－"
+    },
+    {
+      "billNumber": "諮問第4号",
+      "title": "人権擁護委員の候補者推薦につき意見を求めることについて",
+      "result": "適任",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－"
+    },
+    {
+      "billNumber": "議員提出議案第17号",
+      "title": "宝塚市議会における個人情報の保護に関する条例の一部を改正する条例の制定について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "citizenImpact": "議会が持つ個人情報を不正に提供した場合などの罰則を重くする改正です（刑の上限を1年から2年に、罰金の上限を50万円から100万円に）。2027年1月17日に施行されます。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/202612giin17.pdf",
+      "detailLabel": "議員提出議案第17号（PDF）"
+    },
+    {
+      "billNumber": "請願第24号",
+      "title": "宝塚市として国と新関西国際空港株式会社に対し、大阪国際空港（伊丹空港）を『特定利用空港』として指定しないことを求める請願",
+      "result": "継続審査",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "伊丹空港を『特定利用空港』に指定しないよう、市として国などに求めることを願う請願です。今回は結論が出ず継続審査になりました。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/202612seigan25.pdf",
+      "detailLabel": "請願第24号（PDF）"
+    },
+    {
+      "billNumber": "請願第25号",
+      "title": "大阪国際空港の存続協定についての請願",
+      "result": "採択",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "総務常任委員会",
+      "citizenImpact": "大阪国際空港（伊丹空港）の存続協定に関する請願です。採択は議会が請願の趣旨を認めたもので、請願の内容の実施が決まったわけではありません。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/202612seigan24.pdf",
+      "detailLabel": "請願第25号（PDF）"
+    },
+    {
+      "billNumber": "意見書案第39号",
+      "title": "特別児童扶養手当の所得制限の撤廃を求める意見書の提出について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "citizenImpact": "議会として国に意見書を提出します。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/ikensho39.pdf",
+      "detailLabel": "意見書案第39号（PDF）"
+    },
+    {
+      "billNumber": "意見書案第40号",
+      "title": "女性差別撤廃条約選択議定書の締結について真剣な検討を進めるよう求める意見書の提出について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "citizenImpact": "議会として国に意見書を提出します。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/ikensho40.pdf",
+      "detailLabel": "意見書案第40号（PDF）"
+    },
+    {
+      "billNumber": "意見書案第41号",
+      "title": "地方公共団体の情報システム標準化に伴うセキュリティ対策の強化を求める意見書の提出について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "citizenImpact": "議会として国に意見書を提出します。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/ikensho41.pdf",
+      "detailLabel": "意見書案第41号（PDF）"
+    },
+    {
+      "billNumber": "意見書案第42号",
+      "title": "火葬場の整備等に対する国の財政支援を求める意見書の提出について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "citizenImpact": "議会として国に意見書を提出します。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/ikensho42.pdf",
+      "detailLabel": "意見書案第42号（PDF）"
+    },
+    {
+      "billNumber": "意見書案第43号",
+      "title": "医療的ケア児ならびに重症心身障害児者を社会全体で温かく守るための支援の充実を求める意見書の提出について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "citizenImpact": "議会として国に意見書を提出します。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/ikensho43.pdf",
+      "detailLabel": "意見書案第43号（PDF）"
+    },
+    {
+      "billNumber": "意見書案第44号",
+      "title": "会計年度任用職員の抜本的な処遇改善を求める意見書の提出について",
+      "result": "可決",
+      "resultDetail": "全会一致",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "citizenImpact": "議会として国に意見書を提出します。",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/ikensho44.pdf",
+      "detailLabel": "意見書案第44号（PDF）"
+    },
+    {
+      "billNumber": "決議案第7号",
+      "title": "持田ちえ議員に対する問責決議について",
+      "result": "可決",
+      "resultDetail": "賛成多数",
+      "decidedAt": "2026-12-22",
+      "committee": "－",
+      "detailUrl": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/637/ketsugi7.pdf",
+      "detailLabel": "決議案第7号（PDF）"
     }
   ]
 }
