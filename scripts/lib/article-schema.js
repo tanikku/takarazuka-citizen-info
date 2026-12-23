@@ -110,8 +110,9 @@ function validatePlainObject(o, keys, label, errors) {
   for (const k of keys) if (!isNonEmptyString(o[k])) errors.push(`${label}.${k} が空です`);
 }
 
-// items は文字列（箇条書き）、{ photo }、{ table }、{ steps } の混在を認める。{ table } はその節の位置に置く2〜3列の表（ガイドの表と同じ検証・描画）。生HTMLは受け付けない
-function validateSectionItems(items, label, errors) {
+// items は文字列（箇条書き）、{ photo }、{ table }、{ steps }、{ articleLink } の混在を認める。{ table } はその節の位置に置く2〜3列の表（ガイドの表と同じ検証・描画）。生HTMLは受け付けない
+// { articleLink: slug } は本文中から詳しい解説記事へ案内する1行。参照先は relatedArticles と同じく公開対象の記事に限る
+function validateSectionItems(items, label, errors, publishedSlugs) {
   if (!Array.isArray(items)) {
     errors.push(`${label} は配列である必要があります`);
     return;
@@ -129,8 +130,11 @@ function validateSectionItems(items, label, errors) {
       validateGuideTable(item.table, `${label}[${i}].table`, errors);
     } else if (item && typeof item === "object" && !Array.isArray(item) && Object.keys(item).length === 1 && "steps" in item) {
       validateSteps(item.steps, `${label}[${i}].steps`, errors);
+    } else if (item && typeof item === "object" && !Array.isArray(item) && Object.keys(item).length === 1 && "articleLink" in item) {
+      if (!isNonEmptyString(item.articleLink)) errors.push(`${label}[${i}].articleLink が空、または文字列ではありません`);
+      else if (publishedSlugs && !publishedSlugs.has(item.articleLink)) errors.push(`${label}[${i}].articleLink の参照先が存在しない、または公開対象ではありません: ${item.articleLink}`);
     } else {
-      errors.push(`${label}[${i}] は文字列か { photo }・{ table }・{ steps } である必要があります`);
+      errors.push(`${label}[${i}] は文字列か { photo }・{ table }・{ steps }・{ articleLink } である必要があります`);
     }
   });
 }
@@ -173,7 +177,7 @@ function validateArticleQuickLinks(q, sections, errors) {
   });
 }
 
-function validateSections(sections, errors) {
+function validateSections(sections, errors, publishedSlugs) {
   if (!Array.isArray(sections)) {
     errors.push("sections は配列である必要があります");
     return;
@@ -212,7 +216,7 @@ function validateSections(sections, errors) {
       else s.faq.forEach((f, j) => validatePlainObject(f, ["q", "a"], `${at}.faq[${j}]`, errors));
     }
     if (hasParagraphs) validateStringArray(s.paragraphs, `${at}.paragraphs`, errors);
-    if (hasItems) validateSectionItems(s.items, `${at}.items`, errors);
+    if (hasItems) validateSectionItems(s.items, `${at}.items`, errors, publishedSlugs);
     if (hasQuestions) validateQuestions(s.questions, `${at}.questions`, errors);
   });
 }
@@ -397,7 +401,7 @@ export function validateArticle(article, context = {}) {
     errors.push(`indexing は未設定（通常どおりindex）または ${INDEXING_VALUES.join(" / ")} です: ${article.indexing}`);
   }
 
-  if (article.sections !== undefined) validateSections(article.sections, errors);
+  if (article.sections !== undefined) validateSections(article.sections, errors, publishedSlugs);
   if (article.quickLinks !== undefined) validateArticleQuickLinks(article.quickLinks, article.sections, errors);
   if (article.relatedArticles !== undefined) validateRelatedArticles(article.relatedArticles, article, publishedSlugs, errors);
   if (article.sources !== undefined) validateSources(article.sources, article, errors);

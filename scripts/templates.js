@@ -425,7 +425,7 @@ ${t.sourceUrl ? `<p class="panel-note">出典：<a href="${escapeHtml(t.sourceUr
           .map(
             (s) => {
               const body = `${(s.paragraphs ?? []).map((p) => `<p>${escapeHtml(p)}</p>`).join("\n")}
-${articleItemsHtml(s.items ?? [])}${Array.isArray(s.questions) ? questionListHtml(s.questions) : ""}${Array.isArray(s.faq) ? articleFaqHtml(s.faq) : ""}`;
+${articleItemsHtml(s.items ?? [], articlesBySlug)}${Array.isArray(s.questions) ? questionListHtml(s.questions) : ""}${Array.isArray(s.faq) ? articleFaqHtml(s.faq) : ""}`;
               // collapsed を持つ節は、見出しだけを見せて本文を折りたたむ（古い時点の資料など、必要な人だけが開く情報）
               const content = s.collapsed ? `<details class="article-collapse"><summary>${escapeHtml(s.collapsed)}</summary>
 ${body}
@@ -533,7 +533,7 @@ ${faq.map((f) => `<div class="faq-item">
 </div>`;
 }
 
-function articleItemsHtml(items) {
+function articleItemsHtml(items, articlesBySlug = new Map()) {
   const parts = [];
   let list = [];
   const flush = () => {
@@ -548,6 +548,7 @@ function articleItemsHtml(items) {
       // { table } は節の位置に出す表。スマホでは行をカード状に積む（.article-section 配下だけ。既存記事の比較表は変えない）
       if (item.table) parts.push(guideTableHtml(item.table, { stacked: true }));
       else if (item.steps) parts.push(articleStepsHtml(item.steps));
+      else if (item.articleLink) parts.push(`<p class="article-inline-link">詳しい解説：<a href="/articles/${escapeHtml(item.articleLink)}">${escapeHtml(articlesBySlug.get(item.articleLink)?.title ?? item.articleLink)}</a></p>`);
       else parts.push(photoFigureHtml(item.photo));
     }
   }
