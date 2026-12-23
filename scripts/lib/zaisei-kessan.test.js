@@ -163,7 +163,7 @@ test("既存ページの注記：基金の基準日・市債の基準日・基�
 test("FAQ：決算の節に合わせて更新し、構造化データ（FAQPage）と表示が一致する", () => {
   const html = zaiseiWatchPage(periods, SITE, kessan);
   const t = textOf(html);
-  assert.match(t, /Q\. 「決算」と、年2回公表される「財政状況」は何が違いますか/);
+  assert.match(t, /Q\. 「決算」と「財政状況」は何が違いますか/);
   assert.match(t, /Q\. 基金の金額が、資料によって違うのはなぜですか/);
   assert.match(t, /実質収支は16億7,129万円のプラスです（本会議で認定済み）/);
   assert.match(t, /令和8年11月18日の本会議で認定されました/);
@@ -207,4 +207,12 @@ test("loadZaiseiKessan：ディレクトリが無ければ空、不正なデー�
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true });
   }
+});
+
+test("財政ウォッチ：公表の頻度は、現行（年2回）と2027年4月以降（年1回）を分けて書き、将来の制度を現在のこととして書かない", () => {
+  const src = fs.readFileSync(new URL("../templates.js", import.meta.url), "utf-8");
+  assert.ok(!/毎年6月・12月に「財政状況」を公表/.test(src.replace(/現在は毎年6月・12月の年2回/g, "")), "現行の頻度は「現在は」と明示する");
+  assert.match(src, /2027年4月1日からは年1回/);
+  assert.ok(!/年に2回公表する「財政状況」/.test(src));
+  assert.ok(!/半期ごとに公表される/.test(src), "公表頻度は FAQ「いつ公表される」と冒頭の説明だけに書く（将来の修正漏れを防ぐ）");
 });

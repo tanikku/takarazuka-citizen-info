@@ -140,7 +140,7 @@ function loadGianSessions() {
     .sort((a, b) => (a.sessionTerm < b.sessionTerm ? 1 : -1));
 }
 
-// 財政ウォッチ：宝塚市が年2回（6月・12月）公表する「財政状況」をもとに作成。period（例: r8-06）の降順（新しい順）に並べる
+// 財政ウォッチ：宝塚市が公表する「財政状況」（現行は年2回・6月と12月。2027年4月1日から年1回・12月）をもとに作成。period（例: r8-06）の降順（新しい順）に並べる
 function loadZaiseiPeriods() {
   if (!fs.existsSync(ZAISEI_DIR)) return [];
   return fs
@@ -380,7 +380,7 @@ function buildSearchIndex({ publishedArticles, categorySections, guides, gianSes
   if (zaiseiPeriods.length > 0) {
     entries.push({
       title: "宝塚市財政ウォッチ",
-      description: "宝塚市が毎年6月・12月に公表する「財政状況」をもとに、主要な財政指標を市民向けに整理して紹介するページです。",
+      description: "宝塚市が公表する「財政状況」をもとに、主要な財政指標を市民向けに整理して紹介するページです。",
       category: "市議会",
       keywords: zaiseiKessan ? "予算 市税収入 市債残高 基金残高 決算 実質収支 財政調整基金" : "予算 市税収入 市債残高 基金残高",
       url: "/category/shigikai/zaisei-watch",
