@@ -12,6 +12,7 @@ import { loadMapPoints, townMapLinksHtml, rankingMapCell, rankingMapNote } from 
 const MAP_POINTS = loadMapPoints();
 import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, indexIntro, jpDate, jpMonthEnd, table as areaTable } from "./lib/area-master.js";
 import { loadHistory, validateHistory, populationHistoryHtml } from "./lib/area-history.js";
+import { loadSchoolDistrict, townSchoolsHtml, gakkuIndexBody, GAKKU_PATH, s2Publication, s2Dates, townSchoolsLastmod } from "./lib/school-district.js";
 
 // 世帯数・人口の推移（試作。data/area-history/population.json の町だけ）
 const HISTORY = loadHistory();
@@ -106,7 +107,7 @@ function breadcrumbItems(items) {
   };
 }
 
-function webPageLd({ name, description, pagePath, dateModified }) {
+function webPageLd({ name, description, pagePath, dateModified, datePublished }) {
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -114,6 +115,7 @@ function webPageLd({ name, description, pagePath, dateModified }) {
     description,
     url: `${SITE_URL}${pagePath}`,
     inLanguage: "ja",
+    ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
     isPartOf: { "@type": "WebSite", name: "Takarazuka Today", url: `${SITE_URL}/` },
   };
@@ -384,7 +386,7 @@ ${closingNote()}
 }
 
 // 町丁目マスタから作る町名ページ（S1）。詳しいまちカルテ（data/areas）がある町では、そのカードも載せる
-function townPage(master, town, detailAreas, noindex = false) {
+function townPage(master, town, detailAreas, noindex = false, sd = null) {
   const pagePath = townPath(town);
   const title = `宝塚市${town.town}の生活情報｜世帯数・人口・ごみ収集日・公園・避難所｜まちカルテ｜宝塚Today`;
   const description = townDescription(master, town);
@@ -399,7 +401,7 @@ function townPage(master, town, detailAreas, noindex = false) {
 <p class="lead">${escapeHtml(description)}</p>
 <p class="updated-at">データ確認日：${escapeHtml(jpDate(master.generatedAt))}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
-${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, populationHistoryHtml: populationHistoryHtml(HISTORY, town, { section, table: areaTable, currentAsOf: master.sources.population.asOf }), mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
+${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, schoolsHtml: sd ? townSchoolsHtml(sd, town) : "", populationHistoryHtml: populationHistoryHtml(HISTORY, town, { section, table: areaTable, currentAsOf: master.sources.population.asOf }), mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
 ${closingNote()}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>
@@ -421,14 +423,48 @@ ${closingNote()}
   });
 }
 
-function masterIndexHtml(master, published) {
+// S2：宝塚市の通学区域の一覧（校区表の地区別の表のとおり）
+function gakkuPage(sd, preview = false) {
+  const dt = s2Dates(sd);
+  const title = "宝塚市の小学校・中学校の通学区域（学校区）一覧｜まちカルテ｜宝塚Today";
+  const description = `宝塚市立の小学校${sd.schools.elementary.length}校・中学校${sd.schools.junior.length}校の通学区域を、市の校区表（地区別）のとおりに町名から探せる一覧です。番地・号で分かれる地区の条件と特例も載せています。`;
+  const crumbs = [
+    { name: "宝塚Today", path: "/" },
+    { name: "まちカルテ", path: AREA_ROOT_PATH },
+    { name: "通学区域（学校区）", path: GAKKU_PATH },
+  ];
+  const bodyHtml = `${breadcrumbNav(crumbs)}
+<div class="page-content">
+<h1>宝塚市の小学校・中学校の通学区域（学校区）一覧</h1>
+${gakkuIndexBody(sd, { preview })}
+<section class="guide-section">
+<h2>${icon("newspaper")}関連リンク</h2>
+<div class="related-links">
+<a href="${AREA_ROOT_PATH}">まちカルテ（宝塚市の町名一覧）→</a>
+<a href="/category/kyoiku/guide">宝塚市の学校情報ガイド →</a>
+</div>
+</section>
+</div>`;
+  return layout({
+    title,
+    description,
+    bodyHtml,
+    canonicalUrl: `${SITE_URL}${GAKKU_PATH}`,
+    structuredData: [webPageLd({ name: "宝塚市の小学校・中学校の通学区域（学校区）一覧", description, pagePath: GAKKU_PATH, datePublished: dt.published ?? undefined, dateModified: dt.published ? dt.modified : undefined }), breadcrumbItems(crumbs)],
+    adsAllowed: adsAllowedFor({ category: "", pathname: GAKKU_PATH }),
+    extraScripts: ["/js/area-search.js"],
+    noindex: preview,
+  });
+}
+
+function masterIndexHtml(master, published, showGakku = false) {
   const units = master.towns.flatMap((t) => t.units);
   const s = master.sources;
   return `<section class="guide-section" id="all-areas">
 <h2>${icon("building")}宝塚市の町名一覧（${master.towns.length}町名・${units.length}町丁目）</h2>
 <p>宝塚市の住民基本台帳による町丁・字別人口の表に載っている町丁目と字（${escapeHtml(jpMonthEnd(s.population.asOf))}時点）を、すべて載せています。町名のリンク先で、町丁目ごとの世帯数・人口、ごみの収集日、町内の公園・避難所を確認できます。町名ごとのページは、内容を確かめたものから順に公開しています。リンクのない町名は、まだページを公開していないか、ごみの収集日などを市の資料で町名から確認できなかった町名です。</p>
 <p class="area-link-guide">${published.length}町名は、町名をクリックすると詳しい生活情報（ごみの収集日・町内の公園・避難所など）を確認できます。太字で下線と「›」が付いた町名がリンクです。</p>
-<div id="area-filter-box" hidden>
+${showGakku ? `<p><a href="${GAKKU_PATH}">小学校・中学校の通学区域（学校区）の一覧 →</a></p>\n` : ""}<div id="area-filter-box" hidden>
 <label for="area-filter" style="display:block;font-weight:bold;margin:0.75rem 0 0.25rem;">町名で絞り込む</label>
 <input type="search" id="area-filter" placeholder="例：逆瀬川、中山桜台、仁川" autocomplete="off" style="width:100%;max-width:24rem;padding:0.5rem;font-size:1rem;">
 <p id="area-filter-status" role="status" aria-live="polite" style="min-height:1.2em;"></p>
@@ -506,13 +542,18 @@ function main() {
   // 段階公開：publish.json の町名だけを出す。AREA_PREVIEW_ALL=1 のときは残りも確認用に生成する（noindex、サイトマップ・検索・一覧のリンクには載せない）
   const { published, preview } = master ? publishedTowns(master) : { published: [], preview: [] };
   const previewAll = process.env.AREA_PREVIEW_ALL === "1";
+  // 学校区（S2）：公開状態・公開日・公開承認がそろうまで本番には出さない（S2_PREVIEW=1 のローカル確認だけ noindex で出す）
+  const sdAll = loadSchoolDistrict();
+  const s2 = s2Publication(sdAll, { master });
+  const sd = s2.mode === "off" ? null : sdAll;
+  const s2PublishedAt = s2.mode === "publish" ? s2Dates(sdAll).published : null;
   const publishedSlugs = new Set(published.map((t) => t.slug));
 
   fs.mkdirSync(path.join(PUBLIC_DIR, "img"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "assets", BANNER_FILE), path.join(PUBLIC_DIR, "img", BANNER_FILE));
   if (master) fs.copyFileSync(path.join(ROOT, "assets", "area-search.js"), path.join(PUBLIC_DIR, "js", "area-search.js"));
   const age = master ? loadAge() : null;
-  writePublic(AREA_ROOT_PATH, areaIndexPage(districts, master ? masterIndexHtml(master, published) : "", master ? indexIntro(master, published, areas, age, RANKING_PATH) : null));
+  writePublic(AREA_ROOT_PATH, areaIndexPage(districts, master ? masterIndexHtml(master, published, s2.mode === "publish") : "", master ? indexIntro(master, published, areas, age, RANKING_PATH) : null));
   const sitemapEntries = [];
   const searchEntries = [
     {
@@ -523,7 +564,7 @@ function main() {
       url: AREA_ROOT_PATH,
     },
   ];
-  const latest = [...areas.map((a) => a.verifiedAt), ...(master ? [master.generatedAt] : [])].sort().at(-1);
+  const latest = [...areas.map((a) => a.verifiedAt), ...(master ? [master.generatedAt] : []), ...(s2PublishedAt ? [s2PublishedAt] : [])].sort().at(-1);
   sitemapEntries.push({ path: AREA_ROOT_PATH, lastmod: latest });
   if (age) {
     writePublic(RANKING_PATH, rankingPage(master, publishedSlugs));
@@ -531,12 +572,18 @@ function main() {
     searchEntries.push({ title: "数字で見る宝塚市の町丁目", description: "宝塚市の町丁目ごとの人口・人口密度・1世帯あたりの人数・0〜14歳と65歳以上の人口を、市の統計から多い順・高い順に並べたページです。", category: "まちカルテ", keywords: "ランキング 人口 人口密度 世帯 子ども 高齢者 0〜14歳 65歳以上 町丁目", url: RANKING_PATH });
   }
   if (previewAll) {
-    for (const town of preview) writePublic(townPath(town), townPage(master, town, areas.filter((a) => a.district.slug === town.slug), true));
+    for (const town of preview) writePublic(townPath(town), townPage(master, town, areas.filter((a) => a.district.slug === town.slug), true, sd));
+  }
+  if (sd) writePublic(GAKKU_PATH, gakkuPage(sd, s2.mode === "preview"));
+  if (s2.mode === "publish") {
+    sitemapEntries.push({ path: GAKKU_PATH, lastmod: s2Dates(sd).modified });
+    searchEntries.push({ title: "宝塚市の小学校・中学校の通学区域（学校区）一覧", description: "宝塚市立の小学校・中学校の通学区域を町名から探せる一覧です。番地・号で分かれる地区の条件と特例も載せています。", category: "まちカルテ", keywords: ["学校区 校区 通学区域 小学校 中学校", ...sd.schools.elementary, ...sd.schools.junior].join(" "), url: GAKKU_PATH });
   }
   for (const town of published) {
     const detailAreas = areas.filter((a) => a.district.slug === town.slug);
-    writePublic(townPath(town), townPage(master, town, detailAreas));
-    sitemapEntries.push({ path: townPath(town), lastmod: master.generatedAt });
+    writePublic(townPath(town), townPage(master, town, detailAreas, false, sd));
+    // 町名ページの「データ確認日」は変えない。学校区の公開で通学区域の欄が変わるので、サイトマップの日付だけ進める（公開日、その後はその町名の行を直した日だけ）
+    sitemapEntries.push({ path: townPath(town), lastmod: s2.mode === "publish" ? townSchoolsLastmod(sdAll, town, master.generatedAt) : master.generatedAt });
     searchEntries.push({
       title: `宝塚市${town.town}｜まちカルテ`,
       description: townDescription(master, town),

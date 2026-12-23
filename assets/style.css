@@ -4954,6 +4954,34 @@ a.jf-city__src:hover { text-decoration-thickness: 2px; }
   .jf-rate__val { flex-direction: row; justify-content: flex-start; align-items: baseline; gap: 0.5em; min-width: 0; }
 }
 
+/* S2 学校区の表（/area/gakku/・町名ページの通学区域）：スマホでは学校名が1文字ずつ折り返されて読めないため、
+   学校名を折り返さず、表全体を横スクロール（.table-scroll）にする。PC幅（601px以上）は変えない（2026-12-19） */
+.gakku-table .gakku-flag {
+  white-space: nowrap;
+}
+
+.gakku-flag-note {
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .gakku-table {
+    min-width: 38rem;
+  }
+
+  .gakku-table .gakku-school {
+    white-space: nowrap;
+  }
+
+  .gakku-table .gakku-label {
+    min-width: 6rem;
+  }
+
+  .gakku-table .gakku-memo {
+    min-width: 15rem;
+  }
+}
+
 /* ===== 「宝塚の実力」第3回以降の読みやすさ（2026-11-14）=====
    第1・2弾の表示は変えない：次のルールは、第3回以降のページの枠（.jf--phrase）と、データで指定した部品（labels:top・phrase・compact）だけに効く。
    文字を小さくして詰め込まず、改行の位置（文節）と、項目名・表の置き方で読みやすくする。 */

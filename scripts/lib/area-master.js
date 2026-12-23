@@ -112,7 +112,7 @@ function populationCell(u) {
 
 // 町名ページの本文（パンくず・見出しは呼び出し側）。icon/section は build-area.js のものを受け取る
 // populationHistoryHtml：世帯数・人口の推移（試作。対象の町だけ。ほかの町は空文字で従来と同一）
-export function townSectionsHtml(master, town, { section, detailCards = "", mapLinksHtml = "", populationHistoryHtml = "" }) {
+export function townSectionsHtml(master, town, { section, detailCards = "", mapLinksHtml = "", populationHistoryHtml = "", schoolsHtml = "" }) {
   const f = townFacts(master, town);
   const src = master.sources;
   const parts = [];
@@ -194,7 +194,7 @@ ${f.shelters.some((s) => s.notes?.length) ? `<ul>${f.shelters.filter((s) => s.no
       "schools",
       "book",
       "通学区域（学校区）",
-      `<p>宝塚市の通学区域は、町丁目ではなく番地で分かれている場合があり、指定校の変更などの運用もあります。このページでは、町丁目から学校を決めて表示することはしていません。お住まいの番地で、${ext(src.schools.url, "宝塚市立小学校及び中学校の指定に関する規則")}と${ext(src.schools.pageUrl, "市の通学区域の案内")}をご確認ください。</p>`,
+      schoolsHtml || `<p>宝塚市の通学区域は、町丁目ではなく番地で分かれている場合があり、指定校の変更などの運用もあります。このページでは、町丁目から学校を決めて表示することはしていません。お住まいの番地で、${ext(src.schools.url, "宝塚市立小学校及び中学校の指定に関する規則")}と${ext(src.schools.pageUrl, "市の通学区域の案内")}をご確認ください。</p>`,
     ),
   );
 

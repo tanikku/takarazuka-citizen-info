@@ -1,0 +1,3440 @@
+{
+ "generatedAt": "2026-12-08",
+ "contentUpdatedAt": "2026-12-23",
+ "sourcesCheckedAt": "2026-12-23",
+ "publication": {
+  "status": "published",
+  "publishedAt": "2026-12-23",
+  "approval": {
+   "approvedBy": "宝塚Today運営者",
+   "approvedAt": "2026-12-23T21:45:00+09:00",
+   "evidence": "2026-12-23 PM指示「S2第2版：運営者正式公開承認・PM実行指示」で運営者の承認文を受領：「運営者として、S2第2版（内容ハッシュ：064b2d2204f65559d820b994f737a0147a73baa5d0d692f0b1522fc0f7292834）の本番公開を承認します。要確認9件を維持し、指定校は変更しないでください。」承認文に時刻の記載がないため、approvedAtは指示を受領した時点の目安（日本時間）",
+   "contentHash": "064b2d2204f65559d820b994f737a0147a73baa5d0d692f0b1522fc0f7292834"
+  }
+ },
+ "note": "校区表（地区別）の表を行・列のまま取り込んだもの。番（地）の条件は原文どおりで、住所から自動で判定しない",
+ "effectiveFrom": "2026-04-01",
+ "sources": {
+  "districtTable": {
+   "name": "宝塚市教育委員会「（地区別）小中学校校区表（令和8年4月1日～）」",
+   "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/047/512/r8tikubetu.pdf",
+   "pageUrl": "https://www.city.takarazuka.hyogo.jp/1060680/1060699/kyoikuiinkai/1045390/1047512.html",
+   "pageUpdatedAt": "2026-04-09"
+  },
+  "schoolTable": {
+   "name": "宝塚市教育委員会「（学校別）小中学校校区表（令和8年4月1日～）」",
+   "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/047/512/r8gakkoubetu2.pdf"
+  },
+  "rule": {
+   "name": "宝塚市立小学校及び中学校の指定に関する規則（別表第1・第2）",
+   "url": "https://www2.city.takarazuka.hyogo.jp/reiki_int/reiki_honbun/k316RG00000269.html",
+   "lastAmendment": "令和7年教育委員会規則第1号（令和7年4月1日施行）"
+  },
+  "change": {
+   "name": "宝塚市教育委員会「就学学校の変更・区域外就学について」",
+   "url": "https://www.city.takarazuka.hyogo.jp/1060680/1060699/kyoikuiinkai/1045390/1000581.html"
+  }
+ },
+ "specialRules": [
+  {
+   "id": "daiichi-selection",
+   "school": "宝塚第一小学校",
+   "text": "宝塚第一小学校区は選択地域で、末広小学校・逆瀬台小学校・西山小学校も選べる（通学区域の弾力的運用。過大規模校のため）。問い合わせは学事課（0797-77-2366）",
+   "source": "校区表の注記・校区表のページ"
+  },
+  {
+   "id": "komyo-transition",
+   "school": "高司中学校",
+   "text": "令和7年4月1日から光明小学校区全域が高司中学校区になった。経過措置として、当面の間、光明小学校区は宝塚第一中学校へ就学学校を変更できる。問い合わせは学事課（0797-77-2366）",
+   "source": "校区表の注記・校区表のページ"
+  },
+  {
+   "id": "nishitani-tokunin",
+   "school": "西谷小学校・西谷中学校",
+   "text": "西谷小・中学校は小規模校で、令和7年度から特認校制度により指定校区にかかわらず市内全域から就学できる。問い合わせは教育環境整備課",
+   "source": "校区表のページ"
+  }
+ ],
+ "schools": {
+  "elementary": [
+   "良元小学校",
+   "宝塚第一小学校",
+   "小浜小学校",
+   "宝塚小学校",
+   "長尾小学校",
+   "西谷小学校",
+   "仁川小学校",
+   "西山小学校",
+   "売布小学校",
+   "長尾南小学校",
+   "末成小学校",
+   "安倉小学校",
+   "長尾台小学校",
+   "逆瀬台小学校",
+   "美座小学校",
+   "光明小学校",
+   "末広小学校",
+   "丸橋小学校",
+   "高司小学校",
+   "安倉北小学校",
+   "すみれガ丘小学校",
+   "山手台小学校",
+   "中山台小学校"
+  ],
+  "junior": [
+   "宝塚第一中学校",
+   "宝塚中学校",
+   "長尾中学校",
+   "西谷中学校",
+   "宝梅中学校",
+   "高司中学校",
+   "南ひばりガ丘中学校",
+   "安倉中学校",
+   "中山五月台中学校",
+   "御殿山中学校",
+   "光ガ丘中学校",
+   "山手台中学校"
+  ]
+ },
+ "rows": [
+  {
+   "label": "青葉台１～２",
+   "condition": null,
+   "elementary": "逆瀬台小学校",
+   "elementaryNote": null,
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "青葉台1丁目",
+    "青葉台2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉北１",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉北1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉北２～５",
+   "condition": null,
+   "elementary": "安倉北小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉北2丁目",
+    "安倉北3丁目",
+    "安倉北4丁目",
+    "安倉北5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉中１～３",
+   "condition": null,
+   "elementary": "安倉北小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉中1丁目",
+    "安倉中2丁目",
+    "安倉中3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉中４",
+   "condition": null,
+   "elementary": "安倉小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉中4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉中５",
+   "condition": null,
+   "elementary": "安倉北小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉中5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉中６",
+   "condition": null,
+   "elementary": "安倉小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉中6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉西１",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉西1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉西２～４",
+   "condition": null,
+   "elementary": "安倉小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉西2丁目",
+    "安倉西3丁目",
+    "安倉西4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "安倉南１～４",
+   "condition": null,
+   "elementary": "安倉小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "安倉南1丁目",
+    "安倉南2丁目",
+    "安倉南3丁目",
+    "安倉南4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "旭町１",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "旭町1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "旭町２～３",
+   "condition": null,
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "旭町2丁目",
+    "旭町3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "泉ガ丘",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "泉ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "泉町",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "泉町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "伊孑志１～３",
+   "condition": null,
+   "elementary": "末広小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "伊孑志1丁目",
+    "伊孑志2丁目",
+    "伊孑志3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "伊孑志４",
+   "condition": "１",
+   "elementary": "末広小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "伊孑志4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "伊孑志４",
+   "condition": "２～７",
+   "elementary": "末成小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "伊孑志4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "伊孑志４",
+   "condition": "１０～１２",
+   "elementary": "末広小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "伊孑志4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字伊孑志",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "大字伊孑志"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "今里町",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "今里町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "梅野町",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "梅野町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大字大原野",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字大原野"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大吹町",
+   "condition": null,
+   "elementary": "高司小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "大吹町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "小林１～２",
+   "condition": null,
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "小林1丁目",
+    "小林2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小林３",
+   "condition": "１～７",
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "小林3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小林３",
+   "condition": "８，９",
+   "elementary": "光明小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": "komyo-transition",
+   "units": [
+    "小林3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小林３",
+   "condition": "１０～１３",
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "小林3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小林４",
+   "condition": "１～６",
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "小林4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小林４",
+   "condition": "７",
+   "elementary": "光明小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": "komyo-transition",
+   "units": [
+    "小林4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小林４",
+   "condition": "８～１２",
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "小林4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小林５",
+   "condition": null,
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "小林5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字小林",
+   "condition": null,
+   "elementary": "逆瀬台小学校",
+   "elementaryNote": null,
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "大字小林"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "鹿塩１～２",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "鹿塩1丁目",
+    "鹿塩2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字鹿塩",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [],
+   "unitMatch": "none",
+   "needsCheck": null
+  },
+  {
+   "label": "金井町",
+   "condition": null,
+   "elementary": "安倉小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "金井町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大字上佐曽利",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字上佐曽利"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "亀井町",
+   "condition": null,
+   "elementary": "末成小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "亀井町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "川面１～６",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "川面1丁目",
+    "川面2丁目",
+    "川面3丁目",
+    "川面4丁目",
+    "川面5丁目",
+    "川面6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字川面",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "大字川面"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "清荒神１",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "清荒神1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "清荒神２～５",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "清荒神2丁目",
+    "清荒神3丁目",
+    "清荒神4丁目",
+    "清荒神5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字切畑（除長尾山）",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字切畑"
+   ],
+   "unitMatch": "exact-except",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "１～３番地",
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "４番地",
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "５，６番地",
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "７，８番地",
+   "elementary": "山手台小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": "地区別の校区表では山手台小・山手台中だが、規則の別表の山手台小・中の区域に記載がない。なお、規則の西谷小学校区の除外規定にある「中山桜台小学校区」は現在の中山台小学校区を指す（市の回答）が、この回答は旧学校区の名称の解釈で、7・8番地の指定校を示すものではない。正式な指定校は市への確認が必要",
+   "addressNote": "7・8番地の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "１０番地",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "１１，１２番地",
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "１３番地",
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "１７番地",
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "切畑字長尾山",
+   "condition": "他",
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "切畑字長尾山"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西１，２",
+   "condition": null,
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西1丁目",
+    "口谷西2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "１～２８番地",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の１～３号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": "規則の別表に記載がない号で、地区別の校区表にだけ記載がある",
+   "addressNote": "29番地の1～3号の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の４号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の５～８号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": "規則の別表では29番地の6～8号が丸橋小学校で、5号は記載がない（地区別の校区表と号の分け方が一致しない）",
+   "addressNote": "29番地の5号の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の９～３０号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": "規則の別表では29番地の12～30号が長尾南小学校で、9～11号は記載がない（地区別の校区表と号の分け方が一致しない）",
+   "addressNote": "29番地の9～11号の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の３１～４４号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の４６，４７号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": "規則の別表に記載がない号で、地区別の校区表にだけ記載がある",
+   "addressNote": "29番地の46・47号の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の４８号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": "規則の別表に記載がない号で、地区別の校区表にだけ記載がある",
+   "addressNote": "29番地の48号の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の４９号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": "規則の別表に記載がない号で、地区別の校区表にだけ記載がある",
+   "addressNote": "29番地の49号の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の５０～５３号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の５４～６２号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の６３，６４号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の６５号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "２９番地の６６～７４号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "３０～１０３番地",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "１～７番",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "９～１１番",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷西３",
+   "condition": "１３，１４，１６,１８,１９，２０,２４,２６,２７番",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷東１，２",
+   "condition": null,
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷東1丁目",
+    "口谷東2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷東３",
+   "condition": "１～３番地",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷東3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷東３",
+   "condition": "１０～１２番地",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷東3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷東３",
+   "condition": "１５～２６番地",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷東3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷東３",
+   "condition": "２７～１０７番地",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷東3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷東３",
+   "condition": "１,２番",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷東3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "口谷東３",
+   "condition": "７，８，９，１１，１４，１６番",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "口谷東3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字蔵人",
+   "condition": null,
+   "elementary": "西山小学校",
+   "elementaryNote": null,
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "大字蔵人"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "向月町",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "向月町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大字香合新田",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字香合新田"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "光明町",
+   "condition": null,
+   "elementary": "光明小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": "komyo-transition",
+   "units": [
+    "光明町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "御所の前町",
+   "condition": null,
+   "elementary": "末成小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "御所の前町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "御殿山１～３",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "御殿山1丁目",
+    "御殿山2丁目",
+    "御殿山3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "御殿山４",
+   "condition": "（※１１番３号～１６号・１２番～３０番・３１番１号～９号を除く）",
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "御殿山4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "御殿山４",
+   "condition": "１１番３号～１６号・１２番～３０番・３１番１号～９号",
+   "elementary": "すみれガ丘小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "御殿山4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "寿町",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "寿町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "小浜１～３",
+   "condition": null,
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "小浜1丁目",
+    "小浜2丁目",
+    "小浜3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "小浜４～５",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "小浜4丁目",
+    "小浜5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "駒の町",
+   "condition": null,
+   "elementary": "高司小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "駒の町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大字境野",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字境野"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "栄町１～３",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "栄町1丁目",
+    "栄町2丁目",
+    "栄町3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "逆瀬川１",
+   "condition": null,
+   "elementary": "末広小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "逆瀬川1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "逆瀬川２",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "逆瀬川2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "逆瀬台１～６",
+   "condition": null,
+   "elementary": "逆瀬台小学校",
+   "elementaryNote": null,
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "逆瀬台1丁目",
+    "逆瀬台2丁目",
+    "逆瀬台3丁目",
+    "逆瀬台4丁目",
+    "逆瀬台5丁目",
+    "逆瀬台6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "桜ガ丘",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "桜ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大字芝辻新田",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字芝辻新田"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大字下佐曽利",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字下佐曽利"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "寿楽荘",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "寿楽荘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "新明和町",
+   "condition": "１",
+   "elementary": "高司小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "新明和町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "新明和町",
+   "condition": "２",
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "新明和町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "末成町",
+   "condition": null,
+   "elementary": "末成小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "末成町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "末広町",
+   "condition": null,
+   "elementary": "末広小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "末広町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "すみれガ丘１～４",
+   "condition": null,
+   "elementary": "すみれガ丘小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "すみれガ丘1丁目",
+    "すみれガ丘2丁目",
+    "すみれガ丘3丁目",
+    "すみれガ丘4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大成町",
+   "condition": "１～３",
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "大成町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大成町",
+   "condition": "４～５",
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "大成町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大成町",
+   "condition": "６～８",
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "大成町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大成町",
+   "condition": "９～１０",
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "大成町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "高司１",
+   "condition": "１～３",
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "高司1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "高司１",
+   "condition": "４～１３",
+   "elementary": "高司小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "高司1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "高司２～５",
+   "condition": null,
+   "elementary": "高司小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "高司2丁目",
+    "高司3丁目",
+    "高司4丁目",
+    "高司5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "高松町",
+   "condition": null,
+   "elementary": "末成小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "高松町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "谷口町",
+   "condition": null,
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "谷口町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "大字玉瀬",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字玉瀬"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "千種１～４",
+   "condition": null,
+   "elementary": "西山小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "千種1丁目",
+    "千種2丁目",
+    "千種3丁目",
+    "千種4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "長寿ガ丘",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "長寿ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "月見山１，２",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "月見山1丁目",
+    "月見山2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "鶴の荘",
+   "condition": null,
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "鶴の荘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "塔の町",
+   "condition": null,
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "塔の町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "東洋町",
+   "condition": "１",
+   "elementary": "末広小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "東洋町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "東洋町",
+   "condition": "２・３・５～１０",
+   "elementary": "末成小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "東洋町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "長尾台１～２",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "長尾台1丁目",
+    "長尾台2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "長尾町",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "長尾町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "中州１，２",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "中州1丁目",
+    "中州2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋１～４",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "中筋1丁目",
+    "中筋2丁目",
+    "中筋3丁目",
+    "中筋4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋５～８",
+   "condition": null,
+   "elementary": "安倉北小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "中筋5丁目",
+    "中筋6丁目",
+    "中筋7丁目",
+    "中筋8丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋９",
+   "condition": "１０～１１",
+   "elementary": "安倉北小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "中筋9丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋９",
+   "condition": "（１０～１１番以外）",
+   "elementary": "安倉北小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "中筋9丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋字長尾山",
+   "condition": "９番地",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [],
+   "unitMatch": "none",
+   "needsCheck": null
+  },
+  {
+   "label": "大字中筋",
+   "condition": "他",
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [],
+   "unitMatch": "none",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋山手１～６",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "中筋山手1丁目",
+    "中筋山手2丁目",
+    "中筋山手3丁目",
+    "中筋山手4丁目",
+    "中筋山手5丁目",
+    "中筋山手6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋山手７",
+   "condition": "１・４～２０番",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中筋山手7丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中筋山手７",
+   "condition": "（１・４～２０番以外）",
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "中筋山手7丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字長谷",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字長谷"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "中野町",
+   "condition": null,
+   "elementary": "良元小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "中野町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "中山桜台１～５",
+   "condition": null,
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山桜台1丁目",
+    "中山桜台2丁目",
+    "中山桜台3丁目",
+    "中山桜台4丁目",
+    "中山桜台5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山桜台６",
+   "condition": "１～１２",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山桜台6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山桜台６",
+   "condition": "１３，１４",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山桜台6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山桜台６",
+   "condition": "１５，１６",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山桜台6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山桜台６",
+   "condition": "１７",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山桜台6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山桜台６",
+   "condition": "１８",
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山桜台6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山桜台７",
+   "condition": null,
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山桜台7丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山五月台１～４",
+   "condition": null,
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山五月台1丁目",
+    "中山五月台2丁目",
+    "中山五月台3丁目",
+    "中山五月台4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山五月台５～７",
+   "condition": null,
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山五月台5丁目",
+    "中山五月台6丁目",
+    "中山五月台7丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山荘園",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "中山荘園"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "中山台１～２",
+   "condition": null,
+   "elementary": "中山台小学校",
+   "elementaryNote": null,
+   "junior": "中山五月台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山台1丁目",
+    "中山台2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山寺１",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "中山寺1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山寺２",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "中山寺2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "中山寺３",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "中山寺3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字中山寺",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [],
+   "unitMatch": "none",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川旭ガ丘",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川旭ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川うぐいす台",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川うぐいす台"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川北１～３",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川北1丁目",
+    "仁川北2丁目",
+    "仁川北3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川清風台",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川清風台"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川台",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川台"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川高台１～２",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川高台1丁目",
+    "仁川高台2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川高丸１～３",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川高丸1丁目",
+    "仁川高丸2丁目",
+    "仁川高丸3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川団地",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川団地"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川月見ガ丘",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川月見ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "仁川宮西町",
+   "condition": null,
+   "elementary": "仁川小学校",
+   "elementaryNote": null,
+   "junior": "宝塚第一中学校",
+   "juniorNote": null,
+   "units": [
+    "仁川宮西町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "野上１，２",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "野上1丁目",
+    "野上2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "野上３～６",
+   "condition": null,
+   "elementary": "西山小学校",
+   "elementaryNote": null,
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "野上3丁目",
+    "野上4丁目",
+    "野上5丁目",
+    "野上6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字波豆",
+   "condition": null,
+   "elementary": "西谷小学校",
+   "elementaryNote": null,
+   "junior": "西谷中学校",
+   "juniorNote": null,
+   "units": [
+    "大字波豆"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "花屋敷荘園１～４",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "花屋敷荘園1丁目",
+    "花屋敷荘園2丁目",
+    "花屋敷荘園3丁目",
+    "花屋敷荘園4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "花屋敷つつじガ丘",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "花屋敷つつじガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "花屋敷松ガ丘",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "花屋敷松ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "花屋敷緑が丘",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [],
+   "unitMatch": "none",
+   "needsCheck": null
+  },
+  {
+   "label": "光ガ丘１～２",
+   "condition": null,
+   "elementary": "逆瀬台小学校",
+   "elementaryNote": null,
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "光ガ丘1丁目",
+    "光ガ丘2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "雲雀丘１～４",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "雲雀丘1丁目",
+    "雲雀丘2丁目",
+    "雲雀丘3丁目",
+    "雲雀丘4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "雲雀丘山手１～２",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "雲雀丘山手1丁目",
+    "雲雀丘山手2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "平井１",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "平井1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "平井２～６",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "平井2丁目",
+    "平井3丁目",
+    "平井4丁目",
+    "平井5丁目",
+    "平井6丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "平井７",
+   "condition": null,
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "平井7丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字平井",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [],
+   "unitMatch": "none",
+   "needsCheck": null
+  },
+  {
+   "label": "平井山荘",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "平井山荘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "福井町",
+   "condition": null,
+   "elementary": "光明小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": "komyo-transition",
+   "units": [
+    "福井町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "ふじガ丘",
+   "condition": null,
+   "elementary": "長尾台小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "ふじガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "宝松苑",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "宝松苑"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "宝梅１",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "宝梅1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "宝梅２，３",
+   "condition": null,
+   "elementary": "西山小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "宝梅2丁目",
+    "宝梅3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "星の荘",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "星の荘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷１",
+   "condition": "１番１～１７",
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷１",
+   "condition": "１番１８～２６",
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷１",
+   "condition": "２",
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷１",
+   "condition": "３～１２",
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷１",
+   "condition": "１３，１４",
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷１",
+   "condition": "１６～１９",
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷１",
+   "condition": "２１～４０",
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷２",
+   "condition": "１",
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷２",
+   "condition": "２番１～２２",
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷２",
+   "condition": "２番２３～４１",
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "米谷２",
+   "condition": "３～１７",
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "米谷2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "大字米谷",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "大字米谷"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null,
+   "addressNote": "大字米谷の住居表示は現存せず、校区の指定対象となる住所はありません（土地の地番や区域がないという意味ではありません）。",
+   "noDesignatedAddress": true
+  },
+  {
+   "label": "米谷字蕨野",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [],
+   "unitMatch": "none",
+   "needsCheck": "地区別の校区表にだけ記載があり、規則の別表と学校別の校区表に記載がない",
+   "addressNote": "米谷字蕨野の住居表示は現存せず、校区の指定対象となる住所はありません（土地の地番や区域がないという意味ではありません）。",
+   "noDesignatedAddress": true
+  },
+  {
+   "label": "三笠町",
+   "condition": null,
+   "elementary": "小浜小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "三笠町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "美座１～２",
+   "condition": null,
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "美座1丁目",
+    "美座2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "南口１，２",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "南口1丁目",
+    "南口2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "南ひばりガ丘１",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "南ひばりガ丘1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "南ひばりガ丘２",
+   "condition": "１～５",
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "南ひばりガ丘2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "南ひばりガ丘２",
+   "condition": "６～９",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "南ひばりガ丘2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "南ひばりガ丘２",
+   "condition": "１０",
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "南ひばりガ丘2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "南ひばりガ丘２",
+   "condition": "１１～１４",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "南ひばりガ丘2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "南ひばりガ丘３",
+   "condition": null,
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "南ひばりガ丘3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "宮の町",
+   "condition": null,
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "宮の町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "美幸町",
+   "condition": null,
+   "elementary": "高司小学校",
+   "elementaryNote": null,
+   "junior": "高司中学校",
+   "juniorNote": null,
+   "units": [
+    "美幸町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "武庫川町",
+   "condition": "１～４",
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "武庫川町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "武庫川町",
+   "condition": "５，６",
+   "elementary": "美座小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "武庫川町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "武庫川町",
+   "condition": "７",
+   "elementary": "宝塚小学校",
+   "elementaryNote": null,
+   "junior": "御殿山中学校",
+   "juniorNote": null,
+   "units": [
+    "武庫川町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "武庫山１，２",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "武庫山1丁目",
+    "武庫山2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "売布１～４",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "売布1丁目",
+    "売布2丁目",
+    "売布3丁目",
+    "売布4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "売布ガ丘",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "売布ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "売布きよしガ丘",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "売布きよしガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "売布自由ガ丘",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "売布自由ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "売布東の町",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "売布東の町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "売布山手町",
+   "condition": null,
+   "elementary": "売布小学校",
+   "elementaryNote": null,
+   "junior": "宝塚中学校",
+   "juniorNote": null,
+   "units": [
+    "売布山手町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "紅葉ガ丘",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "紅葉ガ丘"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "社町",
+   "condition": "１～３",
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "社町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "社町",
+   "condition": "４番７・８・１０４号",
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "社町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "社町",
+   "condition": "４番（4・7・8・104以外）",
+   "elementary": "西山小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "社町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": "規則の別表は「4番（7・8・104号を除く。）」で4号も西山小学校の区域、地区別の校区表は4号も除いて記載している",
+   "addressNote": "4番4号の住居表示は、現在存在しません（土地の地番や区域がないという意味ではありません）。"
+  },
+  {
+   "label": "社町",
+   "condition": "５～２０番",
+   "elementary": "西山小学校",
+   "elementaryNote": null,
+   "junior": "宝梅中学校",
+   "juniorNote": null,
+   "units": [
+    "社町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "山手台西１～４",
+   "condition": null,
+   "elementary": "山手台小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "山手台西1丁目",
+    "山手台西2丁目",
+    "山手台西3丁目",
+    "山手台西4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山手台東１～５",
+   "condition": null,
+   "elementary": "山手台小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "山手台東1丁目",
+    "山手台東2丁目",
+    "山手台東3丁目",
+    "山手台東4丁目",
+    "山手台東5丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本台１～３",
+   "condition": null,
+   "elementary": "山手台小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "山本台1丁目",
+    "山本台2丁目",
+    "山本台3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本中１",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "山本中1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本中２，３",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本中2丁目",
+    "山本中3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本西１",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "山本西1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本西２，３",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本西2丁目",
+    "山本西3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本野里１～２",
+   "condition": null,
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本野里1丁目",
+    "山本野里2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本野里３",
+   "condition": null,
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "南ひばりガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "山本野里3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本東１",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "山手台中学校",
+   "juniorNote": null,
+   "units": [
+    "山本東1丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本東２，３",
+   "condition": null,
+   "elementary": "長尾小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本東2丁目",
+    "山本東3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋１～２",
+   "condition": null,
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋1丁目",
+    "山本丸橋2丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "１～１２番地",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "１３～２１番地",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "２２～３９番地",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "４０～８７番地",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "１番",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "２番１～２６号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "２番２７～５０号",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "２番６２～６８号",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "４番～６番",
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "８番",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "１０，１１番",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋３",
+   "condition": "１３，１６，１９，２０番",
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本丸橋４",
+   "condition": null,
+   "elementary": "丸橋小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本丸橋4丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "山本南１～３",
+   "condition": null,
+   "elementary": "長尾南小学校",
+   "elementaryNote": null,
+   "junior": "長尾中学校",
+   "juniorNote": null,
+   "units": [
+    "山本南1丁目",
+    "山本南2丁目",
+    "山本南3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "弥生町",
+   "condition": null,
+   "elementary": "安倉小学校",
+   "elementaryNote": null,
+   "junior": "安倉中学校",
+   "juniorNote": null,
+   "units": [
+    "弥生町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  },
+  {
+   "label": "ゆずり葉台１～３",
+   "condition": null,
+   "elementary": "逆瀬台小学校",
+   "elementaryNote": null,
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "ゆずり葉台1丁目",
+    "ゆずり葉台2丁目",
+    "ゆずり葉台3丁目"
+   ],
+   "unitMatch": "chome",
+   "needsCheck": null
+  },
+  {
+   "label": "湯本町",
+   "condition": null,
+   "elementary": "宝塚第一小学校",
+   "elementaryNote": "daiichi-selection",
+   "junior": "光ガ丘中学校",
+   "juniorNote": null,
+   "units": [
+    "湯本町"
+   ],
+   "unitMatch": "exact",
+   "needsCheck": null
+  }
+ ]
+}
