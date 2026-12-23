@@ -42,14 +42,14 @@ a {
    :where() で詳細度を a:not([class]) と同じに抑え、後に書かれた部品の専用デザイン（.rule-card a、.related-links a など）を優先させる。
    クラスの付いた部品のリンクとトップ（正式A案）は対象外。全体の a {} は変えない。
    2026-12-10 追加：宝塚の実力の出典（.jf-source）、/area/ の表、固定ページ（.page-content > .panel 直下）の本文 */
-:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc, .jf-source, #area-table td, body:not(.ah-home) .page-content > .panel > p, body:not(.ah-home) .page-content > .panel > ul:not([class]) > li, body:not(.ah-home) .page-content > .panel > ol:not([class]) > li) a:not([class]) {
+:where(.article-source, .article-inline-link, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc, .jf-source, #area-table td, body:not(.ah-home) .page-content > .panel > p, body:not(.ah-home) .page-content > .panel > ul:not([class]) > li, body:not(.ah-home) .page-content > .panel > ol:not([class]) > li) a:not([class]) {
   color: var(--link);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
 
-:where(.article-source, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc, .jf-source, #area-table td, body:not(.ah-home) .page-content > .panel > p, body:not(.ah-home) .page-content > .panel > ul:not([class]) > li, body:not(.ah-home) .page-content > .panel > ol:not([class]) > li) a:not([class]):hover {
+:where(.article-source, .article-inline-link, .source-note, body:not(.ah-home) .panel-note, .disclosure-box, .guide-section p, .jf-sources, .toc, .jf-source, #area-table td, body:not(.ah-home) .page-content > .panel > p, body:not(.ah-home) .page-content > .panel > ul:not([class]) > li, body:not(.ah-home) .page-content > .panel > ol:not([class]) > li) a:not([class]):hover {
   text-decoration-thickness: 2px;
 }
 
