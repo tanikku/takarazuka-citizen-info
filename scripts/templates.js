@@ -7,6 +7,7 @@ import { contentVersion } from "./lib/asset-version.js";
 import { reasonLabel, monthDayLabel } from "./lib/home-news.js";
 import { HERO_SLIDES, SERIES_CARD_PHOTO } from "./lib/home-features.js";
 import { renderBlocks } from "./lib/series-blocks.js";
+import { GA4_POLICY_SOURCE, GA4_CONSENT_DENIED_REGIONS } from "./lib/ga4-policy.js";
 
 // フェーズ17：回遊率向上のための「おすすめページ」「人気コンテンツ」データ（JSON管理）
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -254,7 +255,22 @@ function siteYear() {
   return new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" }).slice(0, 4);
 }
 
-export function layout({ title, description, bodyHtml, canonicalUrl, ogType = "website", structuredData = null, extraScripts = [], ogImage = null, adsAllowed = true, noindex = false, extraHeadHtml = "", bodyClass = "" }) {
+// Google Analytics 4（測定ID G-MBSLT3KKB7）。gtag.js を直接設置し、GTMは使わない（同じ計測を二重に送らないため）。
+// - 本番のドメインでだけ読み込む（pages.dev のプレビューや手元の表示確認では計測しない）
+// - 送るURL・参照元の加工と、アドレスバーのクエリの削除は scripts/lib/ga4-policy.js（テストと同じ関数）
+// - Googleシグナルと広告のパーソナライズは無効にする
+// gtag('config') へのパラメータ指定は非推奨（https://developers.google.com/analytics/devguides/collection/ga4/reference/config
+// 「The gtag('config') command is deprecated.」）。そのため設定値は config に渡さず、ページ上の全送信先に効く gtag('set') で渡す。
+// config は測定IDの読み込みと既定の page_view のために、引数なしで呼ぶ（既存の書き方は引き続き動くと公式資料に記載）
+// analyticsPage：通常は "default"。検索ページは "search"（検索語を残す）、404ページは "notfound"（固定のURLを送る）
+export const GA4_MEASUREMENT_ID = "G-MBSLT3KKB7";
+export const GA4_PRODUCTION_HOST = "takarazuka-today.jp";
+export function ga4HeadScript(analyticsPage = "default") {
+  return `<script>(function(){${GA4_POLICY_SOURCE}
+var mode="${analyticsPage}",h=location.hostname,href=location.href,loc,ref="";try{var bar=tdBarUrl(href,mode),hid=tdHashId(href,mode);if(bar&&window.history&&history.replaceState){history.replaceState(history.state,"",bar);if(hid)document.addEventListener("DOMContentLoaded",function(){try{var el=document.getElementById(hid);if(el){history.replaceState(history.state,"",location.origin+location.pathname+"#"+hid);el.scrollIntoView();}}catch(e){}});}}catch(e){}if(h!=="${GA4_PRODUCTION_HOST}")return;try{loc=tdGaLocation(href,mode);ref=tdGaReferrer(document.referrer,h);}catch(e){return;}var id="${GA4_MEASUREMENT_ID}";window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:${JSON.stringify(GA4_CONSENT_DENIED_REGIONS)}});gtag("set","allow_google_signals",false);gtag("set","allow_ad_personalization_signals",false);gtag("set","page_location",loc);if(ref)gtag("set","page_referrer",ref);gtag("js",new Date());gtag("config",id);var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);})();</script>`;
+}
+
+export function layout({ title, description, bodyHtml, canonicalUrl, ogType = "website", structuredData = null, extraScripts = [], ogImage = null, adsAllowed = true, noindex = false, extraHeadHtml = "", bodyClass = "", analyticsPage = "default" }) {
   const dataList = Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : [];
   const jsonLdScript = dataList
     .map((data) => `<script type="application/ld+json">${JSON.stringify(data)}</script>`)
@@ -281,7 +297,8 @@ export function layout({ title, description, bodyHtml, canonicalUrl, ogType = "w
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">${analyticsPage === "default" ? "" : '\n<meta name="referrer" content="no-referrer">'}
+${ga4HeadScript(analyticsPage)}
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">${robotsMeta}${extraHeadHtml}
 <meta name="google-site-verification" content="j8M7gv2ziexoZ_pW1ZVdNS8gzpJV4qRiq27tLKtyIpw">
@@ -319,7 +336,7 @@ ${popularContentStrip(new URL(canonicalUrl).pathname)}
 ${jsonLdScript}
 <script src="/js/theme.js" defer></script>
 ${extraScripts.map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join("\n")}
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f991631faa34f22bb67b9b90d954848"}'></script><!-- End Cloudflare Web Analytics -->
+${analyticsPage === "notfound" ? "" : `<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f991631faa34f22bb67b9b90d954848"}'></script><!-- End Cloudflare Web Analytics -->`}
 </body>
 </html>
 `;
@@ -1662,6 +1679,8 @@ ${icon("search")}
     extraScripts: ["/js/search.js"],
     adsAllowed: adsAllowedFor({ pathname: "/search" }),
     noindex: true,
+    // 検索語をURLに残す（search.js が読む）。移動先のページへ検索語入りの参照元を渡さない
+    analyticsPage: "search",
   });
 }
 
@@ -3034,23 +3053,37 @@ ${contentHtml}
 
 export function privacyPage(siteUrl) {
   const contentHtml = `
-<p class="updated-at">最終更新日：2026年11月15日</p>
+<p class="updated-at">最終更新日：2026年12月24日</p>
 <p>「Takarazuka Today（宝塚Today）」（以下「本サイト」）における、個人情報および利用者情報の取り扱いについて説明します。</p>
 
 ${staticSectionHeading("運営者とお問い合わせ先")}
 <p>本サイトは個人により運営しています。運営体制や編集方針は<a href="/about">運営者情報</a>のページをご覧ください。本ポリシーや個人情報の取り扱いに関するご質問は、<a href="/contact">お問い合わせ</a>のページからご連絡ください。</p>
 
 ${staticSectionHeading("アクセス解析について")}
-<p>本サイトでは、Cloudflare Web Analyticsを利用してアクセス状況を解析しています。提供元のCloudflareは、Cloudflare Web AnalyticsはCookieやlocalStorageなどの端末側の情報を使わずに利用状況を計測し、IPアドレスなどによる個人の識別（フィンガープリント）も行わないと説明しています（<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analyticsの説明</a>）。Google Analytics等、Cookieを用いるアクセス解析サービスは現時点で導入していません。</p>
+<p>本サイトでは、読まれているページや、どこから本サイトに来たかを把握し、記事の改善や企画に役立てるために、次の2つのアクセス解析サービスを利用しています。それぞれ送られる情報や取り扱いが異なります。</p>
+<p><strong>Cloudflare Web Analytics</strong>（Cloudflare, Inc.）：提供元のCloudflareは、CookieやlocalStorageなどの端末側の情報を使わずに利用状況を計測し、利用者の個人データを収集・利用しないと説明しています（<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analyticsの説明</a>）。</p>
+<p><strong>Google Analytics</strong>（Google LLC）：Cookieを使って、閲覧したページのURL・タイトル、参照元、閲覧日時、ブラウザ・端末の種類、おおよその地域、ページの読み進め具合や外部リンクのクリックなどの情報をGoogleに送ります。通信の際には、IPアドレスもGoogleに送られます。</p>
+<p>Google Analyticsに送るURLは、ページの場所（パス）だけです。サイト内検索の語句など、URLの「?」より後ろと「#」より後ろは送りません。例外として、本サイトのSNS投稿のリンクに付ける、あらかじめ決めた計測用の値（utm_で始まる項目のうち、本サイトが決めた値と完全に一致するもの）だけを送ります。見つからないページ（404）では、入力されたURLではなく、決まった値を送ります。お問い合わせフォームやご意見箱に入力した内容は送りません。Google Analyticsで集めた情報は、Googleシグナルや広告のパーソナライズには使わない設定にしています。欧州経済領域（EEA）・英国・スイスからの閲覧では、Google AnalyticsがCookieなどを保存しない設定（Googleの同意モード）にしています。</p>
+<p>Google Analyticsで送られた情報の取り扱いは、<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener">Google アナリティクス利用規約</a>、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">「Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用」</a>をご覧ください。</p>
+<p><strong>Google Analyticsの計測を止める方法</strong>：Googleが提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>を、対応するブラウザに追加してください。なお、ブラウザの設定でCookieを無効にしたり削除したりすると、同じ端末として識別されにくくなりますが、それだけでGoogle Analyticsへの通信が止まるとは限りません。どちらの場合も、本サイトの記事は通常どおりお読みいただけます。</p>
 
 ${staticSectionHeading("Cookie・localStorageについて")}
 <p>本サイトでは、ダークモード表示設定を保存するために、お使いの端末のlocalStorageを利用しています。この情報は、利用者を識別または追跡する目的では使用していません。</p>
+<p>Google Analyticsは、計測のためにCookieを利用します。Google AdSenseのスクリプトを読み込んだページでは、広告の表示の有無にかかわらず、GoogleがCookieを読み書きする場合があります（下記）。Cloudflare Web Analyticsは、Cookieを利用しないと説明されています。</p>
 
 ${staticSectionHeading("Google AdSense（第三者配信の広告）について")}
-<p>本サイトは、Googleの広告配信サービス「Google AdSense」を利用しています。本ページの最終更新時点では、防災・防犯の情報など一部のページを除いてGoogle AdSenseのスクリプトを読み込んでいますが、広告ユニットは設置しておらず、広告は表示されていません。広告の表示を開始する場合は、その時点で本ページを更新します。</p>
-<p>本サイトで広告が表示される場合、Googleなどの第三者配信事業者は、Cookieを使用して、利用者が本サイトや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。Googleが広告Cookieを使用することにより、利用者が本サイトや他のサイトにアクセスした際の情報に基づいて、Googleおよびそのパートナーが利用者に適切な広告を表示できるようになります。</p>
+<p><strong>現在の状況</strong>：本サイトは、Googleの広告配信サービス「Google AdSense」を利用しています。本ページの最終更新時点では、防災・防犯の情報、サイト内検索、見つからないページ（404）など一部のページを除いて、Google AdSenseのスクリプトを読み込んでいます。広告ユニットは設置しておらず、広告は表示されていません。スクリプトを読み込んだページでは、閲覧中のページのURLや、直前に見ていたページのURL、ブラウザの情報などがGoogle LLCに送られ、広告の表示の有無にかかわらず、GoogleがCookieを読み書きする場合があります。本サイトでは、サイト内検索以外のページを開いたときにURLの「?」より後ろ（と、ページ内の見出しへの移動以外に使われた「#」より後ろ）を消し、サイト内検索のページから移動するときは移動先に元のURLを渡さない設定にして、検索語などがURLとともに送られないようにしています。</p>
+<p><strong>広告を表示する場合</strong>：広告の表示を開始する場合は、その時点で本ページを更新します。広告が表示される場合、Googleなどの第三者配信事業者は、Cookieを使用して、利用者が本サイトや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。Googleが広告Cookieを使用することにより、利用者が本サイトや他のサイトにアクセスした際の情報に基づいて、Googleおよびそのパートナーが利用者に適切な広告を表示できるようになります。</p>
 <p>利用者は、Googleの<a href="https://adssettings.google.com/" target="_blank" rel="noopener">広告設定</a>でパーソナライズ広告を無効にできます。また、<a href="https://optout.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a>にアクセスすれば、第三者配信事業者のCookieによるパーソナライズ広告の配信を無効にできます。</p>
 <p>Googleによるデータの利用については、Googleの<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">「Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用」</a>をご覧ください。</p>
+
+${staticSectionHeading("外部に送信される情報の一覧")}
+<p>本サイトを閲覧すると、次のサービスに対して、お使いの端末から情報が送信されます。</p>
+<p><strong>Google Analytics</strong>（送信先：Google LLC）<br>送信される主な情報：ページのURL（パスのみ。SNS投稿のリンク用に本サイトが決めたutm_の値だけは送る）・タイトル、参照元、閲覧日時、ブラウザ・端末の種類、おおよその地域、IPアドレス、Cookieの識別子、スクロール・外部リンクのクリックなどの操作<br>目的：アクセス解析<br>対象のページ：すべてのページ<br>送信先の説明：<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a></p>
+<p><strong>Google AdSense</strong>（送信先：Google LLC）<br>送信される主な情報：ページのURL、直前のページのURL、ブラウザ・端末の情報、IPアドレス、Cookie（広告の表示の有無にかかわらず読み書きされる場合があります）<br>目的：広告の配信（現在は広告の表示なし）、広告の不正利用の防止<br>対象のページ：防災・防犯、サイト内検索、404などを除くページ<br>送信先の説明：<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによる情報の使用</a></p>
+<p><strong>Cloudflare Web Analytics</strong>（送信先：Cloudflare, Inc.）<br>送信される主な情報：ページの場所、参照元、ブラウザ・端末の種類、表示速度などの計測値<br>目的：アクセス解析・表示速度の把握<br>対象のページ：見つからないページ（404）を除くすべてのページ<br>送信先の説明：<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analytics</a></p>
+<p><strong>Cloudflare Turnstile</strong>（送信先：Cloudflare, Inc.）<br>送信される主な情報：IPアドレス、ブラウザの情報（User-Agentなど）、本サイトの識別情報<br>目的：迷惑な自動送信の防止<br>対象のページ：お問い合わせ・ご意見箱<br>送信先の説明：<a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener">Turnstileのプライバシー</a></p>
+<p><strong>OpenStreetMap</strong>（送信先：OpenStreetMap Foundation）<br>送信される主な情報：IPアドレス、ブラウザ・端末の種類、参照元のページ<br>目的：地図の表示<br>対象のページ：地図を埋め込んだページ（廃線ハイキングガイド）<br>送信先の説明：<a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">OSMFのプライバシーポリシー</a></p>
 
 ${staticSectionHeading("お問い合わせフォームについて")}
 <p><a href="/contact">お問い合わせフォーム</a>では、お名前または団体名、メールアドレス、お問い合わせ種別、件名、内容を入力していただきます。入力された内容は、お問い合わせへの回答と必要な確認のためにのみ利用します。</p>
@@ -3076,7 +3109,7 @@ ${staticSectionHeading("本ポリシーの変更について")}
     slug: "privacy",
     breadcrumbLabel: "プライバシーポリシー",
     title: "プライバシーポリシー",
-    description: "Takarazuka Todayにおける運営者・お問い合わせ先、アクセス解析、Cookie・localStorage、Google AdSense、お問い合わせフォーム、外部リンクの取り扱いについて説明します。",
+    description: "Takarazuka Todayにおける運営者・お問い合わせ先、アクセス解析（Cloudflare Web Analytics・Google Analytics）、Cookie・localStorage、外部に送信される情報、Google AdSense、お問い合わせフォーム、外部リンクの取り扱いについて説明します。",
     panelTitle: "プライバシーポリシー",
     panelIcon: "newspaper",
     contentHtml,
@@ -3319,6 +3352,8 @@ export function notFoundPage(siteUrl) {
     canonicalUrl: `${siteUrl}/404`,
     adsAllowed: adsAllowedFor({ pathname: "/404" }),
     noindex: true,
+    // 入力されたパスを送らない（GA4には固定の /404、移動先には参照元を渡さない）
+    analyticsPage: "notfound",
   });
 }
 
