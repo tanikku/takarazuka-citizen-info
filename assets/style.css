@@ -4982,7 +4982,7 @@ a.jf-city__src:hover { text-decoration-thickness: 2px; }
   }
 }
 
-/* 2027年市議選 特設ページ（.sk-）と、トップの入口（.sk-banner）。2026-12-25 */
+/* 2027年市議選 特設ページ（.sk-）。2026-12-25 */
 .sk { --sk-navy: #1f3a5f; --sk-navy-2: #2c5282; --sk-sky: #e8f1fb; --sk-gold: #f2b134; --sk-maroon: #7b1d2a; max-width: 960px; margin: 0 auto; }
 html[data-theme="dark"] .sk { --sk-sky: #1b2633; }
 .sk-hero { position: relative; overflow: hidden; background: linear-gradient(135deg, var(--sk-navy) 0%, var(--sk-navy-2) 100%); color: #fff; border-radius: 18px; padding: 1.5rem 1.25rem 1.25rem; margin: 0.75rem 0 1rem; }
@@ -5116,21 +5116,6 @@ html[data-theme="dark"] .sk-way b { color: #9cc3ff; }
   .sk-seatlist__lbl { grid-column: 1 / -1; }
   .sk-bars { height: 190px; gap: 0.35rem; }
   .sk-bar__val { font-size: 0.78rem; }
-}
-.sk-banner { position: relative; display: flex; align-items: flex-end; gap: 0.5rem; margin: 1rem 0; padding: 1rem 1rem 0; border-radius: 16px; background: linear-gradient(135deg, #1f3a5f 0%, #2c5282 100%); color: #fff; text-decoration: none; overflow: hidden; }
-.sk-banner:hover, .sk-banner:focus-visible { box-shadow: 0 0 0 3px #f2b134; }
-.sk-banner img { flex: none; width: auto; height: 120px; }
-.sk-banner__body { flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.3rem; padding-bottom: 1rem; }
-.sk-banner__tag { align-self: flex-start; padding: 0.1em 0.7em; border-radius: 999px; background: #f2b134; color: #1d1d1d; font-weight: 800; font-size: 0.8rem; }
-.sk-banner__title { font-size: 1.3rem; font-weight: 800; line-height: 1.35; }
-.sk-banner__sub { font-size: 0.88rem; line-height: 1.6; }
-.sk-banner__cta { align-self: flex-start; margin-top: 0.2rem; padding: 0.4em 1em; border-radius: 999px; background: #fff; color: #1f3a5f; font-weight: 800; font-size: 0.9rem; }
-@media (max-width: 760px) {
-  .sk-banner { padding: 0.9rem 0.75rem 0; }
-  .sk-banner__madoka { display: none; }
-  .sk-banner img { height: 96px; align-self: flex-end; }
-  .sk-banner__title { font-size: 1.1rem; }
-  .sk-banner__sub { font-size: 0.82rem; }
 }
 
 /* ===== 「宝塚の実力」第3回以降の読みやすさ（2026-11-14）=====

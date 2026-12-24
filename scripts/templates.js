@@ -853,10 +853,6 @@ function pillarItems(areaStats) {
 }
 
 // 2027年市議選の特設ページへの入口（トップ）。候補者・政党の名前は出さない
-export function senkyoBanner() {
-  return `<a class="sk-banner" href="/senkyo/2027-shigi"><img class="sk-banner__wan" src="/characters/poses/takara-wan-board.webp" alt="" width="292" height="380" loading="lazy" decoding="async"><span class="sk-banner__body"><span class="sk-banner__tag">特設ページ</span><span class="sk-banner__title">2027年 宝塚市議会議員選挙</span><span class="sk-banner__sub">選挙はいつ？ 定数は25人に。投票率・投票の方法を、まどかとたからワンが図解で案内します</span><span class="sk-banner__cta">特設ページを見る<span aria-hidden="true"> →</span></span></span><img class="sk-banner__madoka" src="/characters/poses/takara-madoka-guide.webp" alt="" width="200" height="380" loading="lazy" decoding="async"></a>`;
-}
-
 function pillarPanel(areaStats = null) {
   const cards = pillarItems(areaStats).map((p) => {
     const [main, sub] = p.links;
@@ -937,6 +933,13 @@ function shigikaiCornerPanel({ hasGianPage, gikaiArticles, gikaiNotices = [] }) 
 </a>`
     : "";
   const items = gikaiArticles.slice(0, 3).map(gikaiRow).join("\n");
+  // 2027年市議選の特設ページ。日程発表前は記事と同じ大きさの1行にとどめる（選挙が近いと誤解されないように。2026-12-25運営者指示）
+  const senkyoRow = `<a class="headline-row" href="/senkyo/2027-shigi">
+<div class="headline-thumb">${icon("calendar")}</div><div>
+  <p class="headline-title">2027年 宝塚市議会議員選挙 特設ページ</p>
+  <p class="headline-meta">選挙日程は未発表です。定数・過去の投票率・投票の方法を図解で整理しています</p>
+</div>
+</a>`;
   const notices = gikaiNotices.map((n) => `<p class="panel-note gikai-notice"><a href="${escapeHtml(n.href)}">${escapeHtml(n.text)}</a></p>`).join("\n");
 
   return `<div class="panel shigikai-corner">
@@ -944,6 +947,7 @@ function shigikaiCornerPanel({ hasGianPage, gikaiArticles, gikaiNotices = [] }) 
 ${announcement}
 ${cta}
 ${items}
+${senkyoRow}
 ${notices}
 <p class="panel-note"><a href="/category/shigikai">→ 市議会ウォッチ一覧へ</a></p>
 </div>`;
@@ -971,7 +975,6 @@ ${searchBoxPanel()}
 ${quickAccessPanel()}
 ${weatherStrip(weather)}
 ${pillarPanel(areaStats)}
-${senkyoBanner()}
 ${featureCards(fieldReportPhoto, latestEpisode)}
 <div class="grid-2">
   <div class="col-main">
