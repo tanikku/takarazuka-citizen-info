@@ -52,6 +52,7 @@ import { selectHomeNews, jstDateKey } from "./lib/home-news.js";
 import { selectLocalPr, validateLocalPr } from "./lib/local-pr.js";
 import { loadMaster, publishedTowns } from "./lib/area-master.js";
 import { loadFeature, jitsuryokuFeaturePage, FEATURE_POSE_FILES } from "./lib/jitsuryoku-feature.js";
+import { loadSenkyo, senkyoPage, SENKYO_PATH } from "./lib/senkyo-page.js";
 import { loadEpisodes, selectEpisodes, resolveNow, resolveApproverKey, episodePage, episodeListHtml, episodeDate, latestEpisodeNotice } from "./lib/series-episodes.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -60,6 +61,8 @@ const ARTICLES_DIR = path.join(ROOT, "data", "articles");
 const RANKING_FILE = path.join(ROOT, "data", "ranking.json");
 const PHOTOS_JSON = path.join(ROOT, "data", "photos.json");
 const PHOTOS_DIR = path.join(ROOT, "assets", "photos");
+// 2027年市議選の特設ページ（広告なし）。関連記事は特定の議員を大きく扱う記事が自動で出ないよう、固定のリストにしている
+const SENKYO = loadSenkyo(path.join(ROOT, "data", "senkyo", "2027-shigi.json"));
 const WEATHER_JSON = path.join(ROOT, "data", "weather.json");
 const GIIN_JSON = path.join(ROOT, "data", "giin.json");
 const GUIDES_DIR = path.join(ROOT, "data", "guides");
@@ -96,6 +99,7 @@ const SITE_NOTICES = [
   { text: "サイト内検索を追加しました。ページ上部の検索窓からキーワードで探せます", href: "/search", until: "2026-08-06" },
   { text: "おでかけガイドに6ページ追加（宝塚北SA・武田尾温泉・宝塚温泉・廃線ハイキング・あいあいパーク・ダリア園）", href: "/category/kanko", until: "2026-08-07" },
   { text: "市議会「議案採決一覧」に令和8年第3回定例会（9月）を追加しました。9月1日議決分を掲載中で、会期中に順次更新します", href: "/category/shigikai/gian", until: "2026-09-15" },  { text: "「まちカルテ」に宝塚市の全281町丁目の人口・世帯数の一覧を載せました。80町名は、町名ごとのページでごみの収集日・町内の公園・避難所まで確認できます", href: "/area/", until: "2026-12-16" },
+  { text: "「2027年 宝塚市議会議員選挙 特設ページ」を開設しました。投票日・定数・投票率・投票の方法を図解でまとめています", href: "/senkyo/2027-shigi", until: "2027-01-31" },
 ];
 
 // 市議会の日程などの案内。サイト自体のお知らせではなく市議会についての情報なので、「市議会情報」の枠に出す（until を過ぎると自動的に消える）。
@@ -295,6 +299,7 @@ function buildSitemap(publishedArticles, categoryPageKeys, giinWithArticles, gui
     { loc: `${SITE_URL}/events/`, lastmod: today },
     { loc: `${SITE_URL}/ranking/`, lastmod: today, noindex: RANKING_PAGE_NOINDEX },
     { loc: `${SITE_URL}/category/shigikai/guide`, lastmod: today },
+    ...(SENKYO ? [{ loc: `${SITE_URL}/${SENKYO_PATH}`, lastmod: SENKYO.lastUpdated }] : []),
     { loc: `${SITE_URL}/privacy`, lastmod: today },
     { loc: `${SITE_URL}/about`, lastmod: today },
     { loc: `${SITE_URL}/${GUIDE_CHARACTERS_SLUG}`, lastmod: "2026-10-16" },
@@ -452,6 +457,7 @@ function buildSearchIndex({ publishedArticles, categorySections, guides, gianSes
       keywords: "たから まどか たからワン 案内役 柴犬",
       url: `/${GUIDE_CHARACTERS_SLUG}`,
     },
+    ...(SENKYO ? [{ title: SENKYO.title, description: SENKYO.description, category: "市議会", keywords: "市議選 市議会議員選挙 選挙 2027 投票日 告示日 定数 25人 投票率 期日前投票 投票の方法", url: `/${SENKYO_PATH}` }] : []),
     {
       title: "現地取材フォト",
       description: "宝塚Todayが現地で撮影した宝塚市内の写真を、場所ごとに取材日とあわせてまとめています。",
@@ -644,6 +650,7 @@ function main() {
   for (const ep of seriesEpisodes) writeFile(`${JITSURYOKU_SLUG}/${ep.slug}.html`, episodePage(ep, SITE_URL));
   if (jitsuryokuFeature) writeFile(`${JITSURYOKU_SLUG}/${jitsuryokuFeature.slug}.html`, jitsuryokuFeaturePage(jitsuryokuFeature, SITE_URL));
   writeFile(`${FIELD_PHOTO_SLUG}.html`, photoGalleryPage(buildFieldReportGallery(guides), SITE_URL));
+  if (SENKYO) writeFile(`${SENKYO_PATH}.html`, senkyoPage(SENKYO, SITE_URL, ["gikai-2026-12-11", "gikai-2026-12-discussion"].map((slug) => publishedArticles.find((a) => a.slug === slug)).filter(Boolean)));
   writeFile("ad-policy.html", adPolicyPage(SITE_URL));
   writeFile("contact.html", contactPage(SITE_URL, process.env.TURNSTILE_SITE_KEY));
   writeFile(`${GOIKEN_PATH.slice(1)}.html`, goikenPage(SITE_URL, process.env.TURNSTILE_SITE_KEY));

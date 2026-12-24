@@ -1,0 +1,159 @@
+{
+  "slug": "2027-shigi",
+  "title": "2027年 宝塚市議会議員選挙 特設ページ",
+  "description": "2027年の宝塚市議会議員選挙について、任期満了日、定数（次回から25人）、過去の投票率、投票の方法、市議会のしくみを、選挙管理委員会と市議会の公式資料をもとに図解で整理しました。投票日・告示日はまだ発表されていません。",
+  "confirmedAt": "2026-12-25",
+  "publishedAt": "2026-12-25",
+  "lastUpdated": "2026-12-25",
+  "termEnds": "2027-04-29",
+  "electionDate": null,
+  "noticeDate": null,
+  "seats": {
+    "current": 26,
+    "next": 25
+  },
+  "seatHistory": [
+    {
+      "label": "1959年（昭和34年）の選挙から",
+      "seats": 30,
+      "sourceId": "gaiyo"
+    },
+    {
+      "label": "2007年（平成19年）4月の選挙から",
+      "seats": 26,
+      "sourceId": "gaiyo"
+    },
+    {
+      "label": "次の一般選挙（2027年）から",
+      "seats": 25,
+      "sourceId": "shusei13"
+    }
+  ],
+  "turnout": [
+    {
+      "year": 2007,
+      "date": "2007-04-22",
+      "notice": "2007-04-15",
+      "seats": 26,
+      "electorate": 177385,
+      "voters": 78195,
+      "rate": 44.08,
+      "sourceId": "rec2007"
+    },
+    {
+      "year": 2011,
+      "date": "2011-04-24",
+      "notice": "2011-04-17",
+      "seats": 26,
+      "electorate": 182122,
+      "voters": 75146,
+      "rate": 41.26,
+      "sourceId": "rec2011"
+    },
+    {
+      "year": 2015,
+      "date": "2015-04-26",
+      "notice": "2015-04-19",
+      "seats": 26,
+      "electorate": 184445,
+      "voters": 76165,
+      "rate": 41.29,
+      "sourceId": "rec2015"
+    },
+    {
+      "year": 2019,
+      "date": "2019-04-21",
+      "notice": "2019-04-14",
+      "seats": 26,
+      "electorate": 190679,
+      "voters": 73251,
+      "rate": 38.42,
+      "sourceId": "rec2019"
+    },
+    {
+      "year": 2023,
+      "date": "2023-04-23",
+      "notice": "2023-04-16",
+      "seats": 26,
+      "electorate": 189318,
+      "voters": 74572,
+      "rate": 39.39,
+      "candidates": 35,
+      "sourceId": "rec2023"
+    }
+  ],
+  "sources": {
+    "ninki": {
+      "label": "宝塚市選挙管理委員会「任期満了日一覧」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/1028653/index.html"
+    },
+    "kekka": {
+      "label": "宝塚市選挙管理委員会「選挙結果」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/1001008.html"
+    },
+    "rec2023": {
+      "label": "宝塚市選挙管理委員会「宝塚市議会議員選挙 選挙記録」令和5年4月23日執行（PDF）",
+      "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/001/028/shigikai0423.pdf"
+    },
+    "rec2019": {
+      "label": "同 平成31年4月21日執行（PDF）",
+      "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/001/028/shigi1.pdf"
+    },
+    "rec2015": {
+      "label": "同 平成27年4月26日執行（PDF）",
+      "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/001/028/shigi20150426.pdf"
+    },
+    "rec2011": {
+      "label": "同 平成23年4月24日執行（PDF）",
+      "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/001/028/sigi_20110424.pdf"
+    },
+    "rec2007": {
+      "label": "同 平成19年4月22日執行（PDF）",
+      "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/001/028/sigi_h190422.pdf"
+    },
+    "gaiyo": {
+      "label": "宝塚市議会「宝塚市議会の概要」",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/youkoso/1000841.html"
+    },
+    "giin13": {
+      "label": "宝塚市議会「議員提出議案第13号 宝塚市議会議員定数条例の一部を改正する条例の制定について」（原案、PDF）",
+      "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/037/642/giin13.pdf"
+    },
+    "shusei13": {
+      "label": "宝塚市議会「議員提出議案第13号に対する総務常任委員会修正案」（PDF）",
+      "url": "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_/001/041/643/2026giinshusei13.pdf"
+    },
+    "shingi": {
+      "label": "宝塚市議会「令和8年第2回定例会 議員提出議案等」（審議結果）",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/katsudo/1000795/1041633/1041643.html"
+    },
+    "senkyoken": {
+      "label": "宝塚市選挙管理委員会「選挙権と被選挙権」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/1000997.html"
+    },
+    "shurui": {
+      "label": "宝塚市選挙管理委員会「投票の種類」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/1001001.html"
+    },
+    "kijitsumae": {
+      "label": "宝塚市選挙管理委員会「期日前投票」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/1001004.html"
+    },
+    "fuzaisha": {
+      "label": "宝塚市選挙管理委員会「不在者投票」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/1028221.html"
+    },
+    "senkan": {
+      "label": "宝塚市選挙管理委員会",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/index.html"
+    },
+    "shikumi": {
+      "label": "宝塚市議会「市議会とは」",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/youkoso/1000840.html"
+    },
+    "kosei": {
+      "label": "宝塚市議会「議会構成」",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/shokai/1000983.html"
+    }
+  }
+}
