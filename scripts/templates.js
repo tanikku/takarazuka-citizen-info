@@ -7,7 +7,7 @@ import { contentVersion } from "./lib/asset-version.js";
 import { reasonLabel, monthDayLabel } from "./lib/home-news.js";
 import { HERO_SLIDES, SERIES_CARD_PHOTO } from "./lib/home-features.js";
 import { renderBlocks } from "./lib/series-blocks.js";
-import { GA4_POLICY_SOURCE, GA4_CONSENT_DENIED_REGIONS } from "./lib/ga4-policy.js";
+import { GA4_POLICY_SOURCE, GA4_CONSENT_DENIED_REGIONS, CMP_MESSAGE_START_DATE, CONSENT_LINK_SCRIPT } from "./lib/ga4-policy.js";
 
 // フェーズ17：回遊率向上のための「おすすめページ」「人気コンテンツ」データ（JSON管理）
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -267,7 +267,7 @@ export const GA4_MEASUREMENT_ID = "G-MBSLT3KKB7";
 export const GA4_PRODUCTION_HOST = "takarazuka-today.jp";
 export function ga4HeadScript(analyticsPage = "default") {
   return `<script>(function(){${GA4_POLICY_SOURCE}
-var mode="${analyticsPage}",h=location.hostname,href=location.href,loc,ref="";try{var bar=tdBarUrl(href,mode),hid=tdHashId(href,mode);if(bar&&window.history&&history.replaceState){history.replaceState(history.state,"",bar);if(hid)document.addEventListener("DOMContentLoaded",function(){try{var el=document.getElementById(hid);if(el){history.replaceState(history.state,"",location.origin+location.pathname+"#"+hid);el.scrollIntoView();}}catch(e){}});}}catch(e){}if(h!=="${GA4_PRODUCTION_HOST}")return;try{loc=tdGaLocation(href,mode);ref=tdGaReferrer(document.referrer,h);}catch(e){return;}var id="${GA4_MEASUREMENT_ID}";window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:${JSON.stringify(GA4_CONSENT_DENIED_REGIONS)}});gtag("set","allow_google_signals",false);gtag("set","allow_ad_personalization_signals",false);gtag("set","page_location",loc);if(ref)gtag("set","page_referrer",ref);gtag("js",new Date());gtag("config",id);var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);})();</script>`;
+var mode="${analyticsPage}",h=location.hostname,href=location.href,loc,ref="";try{var bar=tdBarUrl(href,mode),hid=tdHashId(href,mode);if(bar&&window.history&&history.replaceState){history.replaceState(history.state,"",bar);if(hid)document.addEventListener("DOMContentLoaded",function(){try{var el=document.getElementById(hid);if(el){history.replaceState(history.state,"",location.origin+location.pathname+location.search+"#"+hid);el.scrollIntoView();}}catch(e){}});}}catch(e){}if(h!=="${GA4_PRODUCTION_HOST}")return;try{loc=tdGaLocation(href,mode);ref=tdGaReferrer(document.referrer,h);}catch(e){return;}var id="${GA4_MEASUREMENT_ID}";window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:${JSON.stringify(GA4_CONSENT_DENIED_REGIONS)}});gtag("set","allow_google_signals",false);gtag("set","allow_ad_personalization_signals",false);gtag("set","page_location",loc);if(ref)gtag("set","page_referrer",ref);gtag("js",new Date());gtag("config",id);var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+id;document.head.appendChild(s);})();</script>`;
 }
 
 export function layout({ title, description, bodyHtml, canonicalUrl, ogType = "website", structuredData = null, extraScripts = [], ogImage = null, adsAllowed = true, noindex = false, extraHeadHtml = "", bodyClass = "", analyticsPage = "default" }) {
@@ -330,12 +330,13 @@ ${popularContentStrip(new URL(canonicalUrl).pathname)}
 <p>写真：<a href="https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/1015575/index.html" target="_blank" rel="noopener">宝塚市オープンデータ</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）、宝塚Today撮影など。出典・撮影情報は各ページをご確認ください。</p>
 <p>公式X：<a href="https://x.com/TakaTodayJP" target="_blank" rel="noopener">@TakaTodayJP</a>　公式Facebook：<a href="https://www.facebook.com/takarazukatoday" target="_blank" rel="noopener">宝塚Today</a></p>
 <p class="footer-contact"><a href="/contact">${icon("mail")}お問い合わせ</a></p>
-<p class="footer-links"><a href="/privacy">プライバシーポリシー</a>　<a href="/about">運営者情報</a>　<a href="/ad-policy">PR・広告掲載ポリシー</a></p>
+<p class="footer-links"><a href="/privacy">プライバシーポリシー</a>　<a href="/about">運営者情報</a>　<a href="/ad-policy">PR・広告掲載ポリシー</a>${footerConsentLink(Boolean(adsenseHeadScript))}</p>
 <p class="footer-copyright">&copy; ${siteYear()} Takarazuka Today</p>
 </footer>
 ${jsonLdScript}
 <script src="/js/theme.js" defer></script>
 ${extraScripts.map((src) => `<script src="${escapeHtml(src)}" defer></script>`).join("\n")}
+${CONSENT_LINK_SCRIPT}
 ${analyticsPage === "notfound" ? "" : `<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "5f991631faa34f22bb67b9b90d954848"}'></script><!-- End Cloudflare Web Analytics -->`}
 </body>
 </html>
@@ -3051,6 +3052,28 @@ ${contentHtml}
   });
 }
 
+// 欧州経済領域（EEA）・英国・スイスからの閲覧の扱い。同意メッセージの公開前と公開後で、実際の動作どおりに書き分ける
+// フッターの「プライバシーと Cookie の設定」。同意画面を表示する前から全ページに置き、押したときに実際にできることを案内する
+// hasAds：そのページに広告用のスクリプト（同意管理を読み込むもの）があるか。押したときの案内を変えるために使う
+export function footerConsentLink(hasAds = false) {
+  return `　<a href="/privacy#consent-settings" data-td-consent="${hasAds ? "ads" : "noads"}">プライバシーと Cookie の設定</a>`;
+}
+
+// 欧州経済領域（EEA）・英国・スイスからの閲覧の扱い。同意画面を表示しているかどうかに関わらず正しい文にし、
+// 表示を始めた日（startDate、未定なら null）だけを書き分ける
+export function consentSectionHtml(startDate = CMP_MESSAGE_START_DATE) {
+  const heading = `<h2 class="guide-q" id="consent-settings" style="font-size:1rem;">欧州経済領域（EEA）・英国・スイスからの閲覧について</h2>`;
+  const status = startDate
+    ? `${escapeHtml(startDate)}から、この地域からの閲覧で、Google AdSenseのスクリプトを読み込むページに、Cookieなどの利用について同意するかどうかを選ぶ画面（Google認定の同意管理の仕組み）を表示しています。`
+    : `この地域からの閲覧で、Cookieなどの利用について同意するかどうかを選ぶ画面（Google認定の同意管理の仕組み）は、現在準備中で、まだ表示していません。表示を始めたら、このページに開始日を記載します。`;
+  return `${heading}
+<p>${status}地域の判定はGoogleが行い、判定できない場合や、VPNなどにより別の地域と判定された場合は、この地域以外と同じ扱いになることがあります。</p>
+<p><strong>同意の画面で同意する前・同意しない場合</strong>：Google Analyticsは、Googleの同意モードで「同意していない」状態として動作し、Cookieなどを保存しません。ただし、Cookieを使わない形で、閲覧したページのURL（パスのみ）、参照元、閲覧日時、ブラウザ・端末の情報などをGoogleに送ります。Google AdSenseのスクリプトも読み込まれ、ページのURLやブラウザの情報などがGoogleに送られます（広告は表示していません）。</p>
+<p><strong>同意の画面で同意した場合</strong>：選んだ内容に応じて、Google AnalyticsはCookieを保存して計測し、Google AdSenseはCookieなどを利用します。</p>
+<p><strong>同意の画面が出ないページ</strong>：サイト内検索、見つからないページ（404）、まちカルテ、防災・防犯の情報など、Google AdSenseのスクリプトを読み込まないページでは、同意の画面は表示されず、Google Analyticsは同意する前と同じ扱いになります。</p>
+<p><strong>同意の変更・撤回</strong>：各ページの下にある「プライバシーと Cookie の設定」を押すと、同意の画面の対象の地域で、画面を表示しているときは、Googleの設定画面が開き、同意を変更・撤回できます。設定画面が開くのは、Google AdSenseのスクリプトを読み込むページ（このページなど）です。対象外の地域、画面を表示していない期間、読み込みに失敗した場合は、その旨を表示します。<a href="/privacy#consent-settings" data-td-consent="ads">プライバシーと Cookie の設定を開く</a></p>`;
+}
+
 export function privacyPage(siteUrl) {
   const contentHtml = `
 <p class="updated-at">最終更新日：2026年12月24日</p>
@@ -3063,9 +3086,9 @@ ${staticSectionHeading("アクセス解析について")}
 <p>本サイトでは、読まれているページや、どこから本サイトに来たかを把握し、記事の改善や企画に役立てるために、次の2つのアクセス解析サービスを利用しています。それぞれ送られる情報や取り扱いが異なります。</p>
 <p><strong>Cloudflare Web Analytics</strong>（Cloudflare, Inc.）：提供元のCloudflareは、CookieやlocalStorageなどの端末側の情報を使わずに利用状況を計測し、利用者の個人データを収集・利用しないと説明しています（<a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener">Cloudflare Web Analyticsの説明</a>）。</p>
 <p><strong>Google Analytics</strong>（Google LLC）：Cookieを使って、閲覧したページのURL・タイトル、参照元、閲覧日時、ブラウザ・端末の種類、おおよその地域、ページの読み進め具合や外部リンクのクリックなどの情報をGoogleに送ります。通信の際には、IPアドレスもGoogleに送られます。</p>
-<p>Google Analyticsに送るURLは、ページの場所（パス）だけです。サイト内検索の語句など、URLの「?」より後ろと「#」より後ろは送りません。例外として、本サイトのSNS投稿のリンクに付ける、あらかじめ決めた計測用の値（utm_で始まる項目のうち、本サイトが決めた値と完全に一致するもの）だけを送ります。見つからないページ（404）では、入力されたURLではなく、決まった値を送ります。お問い合わせフォームやご意見箱に入力した内容は送りません。Google Analyticsで集めた情報は、Googleシグナルや広告のパーソナライズには使わない設定にしています。欧州経済領域（EEA）・英国・スイスからの閲覧では、Google AnalyticsがCookieなどを保存しない設定（Googleの同意モード）にしています。</p>
+<p>Google Analyticsに送るURLは、ページの場所（パス）だけです。サイト内検索の語句など、URLの「?」より後ろと「#」より後ろは送りません。例外として、本サイトのSNS投稿のリンクに付ける、あらかじめ決めた計測用の値（utm_で始まる項目のうち、本サイトが決めた値と完全に一致するもの）だけを送ります。見つからないページ（404）では、入力されたURLではなく、決まった値を送ります。お問い合わせフォームやご意見箱に入力した内容は送りません。Google Analyticsで集めた情報は、Googleシグナルや広告のパーソナライズには使わない設定にしています。欧州経済領域（EEA）・英国・スイスからの閲覧での取り扱いは、下の「欧州経済領域（EEA）・英国・スイスからの閲覧について」をご覧ください。</p>
 <p>Google Analyticsで送られた情報の取り扱いは、<a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener">Google アナリティクス利用規約</a>、<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleのプライバシーポリシー</a>、<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">「Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用」</a>をご覧ください。</p>
-<p><strong>Google Analyticsの計測を止める方法</strong>：Googleが提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>を、対応するブラウザに追加してください。なお、ブラウザの設定でCookieを無効にしたり削除したりすると、同じ端末として識別されにくくなりますが、それだけでGoogle Analyticsへの通信が止まるとは限りません。どちらの場合も、本サイトの記事は通常どおりお読みいただけます。</p>
+<p id="ga-optout"><strong>Google Analyticsの計測を止める方法</strong>：Googleが提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>を、対応するブラウザに追加してください。なお、ブラウザの設定でCookieを無効にしたり削除したりすると、同じ端末として識別されにくくなりますが、それだけでGoogle Analyticsへの通信が止まるとは限りません。どちらの場合も、本サイトの記事は通常どおりお読みいただけます。</p>
 
 ${staticSectionHeading("Cookie・localStorageについて")}
 <p>本サイトでは、ダークモード表示設定を保存するために、お使いの端末のlocalStorageを利用しています。この情報は、利用者を識別または追跡する目的では使用していません。</p>
@@ -3076,6 +3099,8 @@ ${staticSectionHeading("Google AdSense（第三者配信の広告）について
 <p><strong>広告を表示する場合</strong>：広告の表示を開始する場合は、その時点で本ページを更新します。広告が表示される場合、Googleなどの第三者配信事業者は、Cookieを使用して、利用者が本サイトや他のウェブサイトに過去にアクセスした際の情報に基づいて広告を配信します。Googleが広告Cookieを使用することにより、利用者が本サイトや他のサイトにアクセスした際の情報に基づいて、Googleおよびそのパートナーが利用者に適切な広告を表示できるようになります。</p>
 <p>利用者は、Googleの<a href="https://adssettings.google.com/" target="_blank" rel="noopener">広告設定</a>でパーソナライズ広告を無効にできます。また、<a href="https://optout.aboutads.info/" target="_blank" rel="noopener">www.aboutads.info</a>にアクセスすれば、第三者配信事業者のCookieによるパーソナライズ広告の配信を無効にできます。</p>
 <p>Googleによるデータの利用については、Googleの<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">「Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用」</a>をご覧ください。</p>
+
+${consentSectionHtml()}
 
 ${staticSectionHeading("外部に送信される情報の一覧")}
 <p>本サイトを閲覧すると、次のサービスに対して、お使いの端末から情報が送信されます。</p>

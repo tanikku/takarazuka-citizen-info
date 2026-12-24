@@ -90,7 +90,7 @@ test("「#」を戻す候補は見出しIDの形だけ。戻すのはページ�
   assert.equal(tdHashId(`${S}/search#a`, "search"), "");
   // 形が合う任意の文字列（例：tel-…）は候補になるが、実在する id のときだけ戻す処理になっていること
   assert.equal(tdHashId(`${S}/articles/a#tel-09000000000`, "default"), "tel-09000000000");
-  assert.match(page(), /try\{var el=document\.getElementById\(hid\);if\(el\)\{history\.replaceState\(history\.state,"",location\.origin\+location\.pathname\+"#"\+hid\);el\.scrollIntoView\(\);\}\}catch\(e\)\{\}/);
+  assert.match(page(), /try\{var el=document\.getElementById\(hid\);if\(el\)\{history\.replaceState\(history\.state,"",location\.origin\+location\.pathname\+location\.search\+"#"\+hid\);el\.scrollIntoView\(\);\}\}catch\(e\)\{\}/);
 });
 
 test("不正な形の参照元・URLは例外になり、インラインスクリプト側で捕まえて計測しない", () => {
@@ -173,4 +173,123 @@ test("EEA・英国・スイスでは Consent Mode で最初から拒否にする
   assert.ok(html.indexOf('gtag("consent","default"') < html.indexOf('gtag("config"'));
   assert.ok(html.indexOf('gtag("consent","default"') < html.indexOf('gtag("js"'));
   assert.match(privacyPage(S), /Googleの同意モード/);
+});
+
+test("CMPのテスト用パラメータ：fc=alwaysshow と fctype=gdpr が両方そろって完全一致のときだけアドレスバーに残す", () => {
+  const keep = `${S}/articles/a?fc=alwaysshow&fctype=gdpr`;
+  assert.equal(tdBarUrl(keep, "default"), null); // 変更不要
+  assert.equal(tdBarUrl(`${S}/articles/a?fctype=gdpr&fc=alwaysshow`, "default"), keep);
+  assert.equal(tdBarUrl(`${S}/articles/a?fc=alwaysshow&fctype=gdpr&email=${FAKE_MAIL}`, "default"), keep);
+  assert.equal(tdBarUrl(`${S}/articles/a?fc=alwaysshow&fctype=gdpr#zaisei`, "default"), keep);
+  for (const bad of ["fc=alwaysshow", "fctype=gdpr", "fc=AlwaysShow&fctype=gdpr", "fc=alwaysshow&fctype=ccpa", "fc=alwaysshow&fc=x&fctype=gdpr", `fc=${FAKE_MAIL}&fctype=gdpr`]) {
+    assert.equal(tdBarUrl(`${S}/articles/a?${bad}`, "default"), `${S}/articles/a`, bad);
+  }
+  // GA4 に送るURLには含めない
+  assert.equal(tdGaLocation(keep, "default"), `${S}/articles/a`);
+  // 検索ページ・404は従来どおり書き換えない
+  assert.equal(tdBarUrl(`${S}/search?q=a&fc=alwaysshow&fctype=gdpr`, "search"), null);
+});
+
+test("CMPのテスト用パラメータとUTM・見出しIDの組み合わせ", () => {
+  const u = `${S}/articles/a?fc=alwaysshow&fctype=gdpr&utm_source=x&utm_medium=social&utm_campaign=sns#zaisei`;
+  // アドレスバーにはテスト用の組だけを残す（UTMは残さない。#は読み込み後に実在する見出しなら戻す）
+  assert.equal(tdBarUrl(u, "default"), `${S}/articles/a?fc=alwaysshow&fctype=gdpr`);
+  assert.equal(tdHashId(u, "default"), "zaisei");
+  // GA4には許可したUTMだけを送り、テスト用の組は送らない
+  assert.equal(tdGaLocation(u, "default"), `${S}/articles/a?utm_source=x&utm_medium=social&utm_campaign=sns`);
+  assert.equal(tdGaLocation(`${S}/articles/a?fc=alwaysshow&fctype=gdpr&utm_source=${FAKE_MAIL}`, "default"), `${S}/articles/a`);
+});
+
+test("撤回リンクは全ページのフッターに置き、ポリシーは同意画面の表示状態に関わらず正しい文にする", async () => {
+  const { CMP_MESSAGE_START_DATE } = await import("./ga4-policy.js");
+  const { footerConsentLink, consentSectionHtml } = await import("../templates.js");
+  assert.equal(CMP_MESSAGE_START_DATE, null);
+  assert.match(footerConsentLink(true), /<a href="\/privacy#consent-settings" data-td-consent="ads">プライバシーと Cookie の設定<\/a>/);
+  assert.match(footerConsentLink(false), /data-td-consent="noads"/);
+  assert.match(page({ adsAllowed: false }), /data-td-consent="noads"/);
+  const html = page();
+  assert.equal(html.split(">プライバシーと Cookie の設定</a>").length - 1, 1);
+  assert.equal(html.split("CONSENT_API_READY").length - 1, 1);
+  const pre = consentSectionHtml(null);
+  assert.match(pre, /現在準備中で、まだ表示していません。表示を始めたら、このページに開始日を記載します/);
+  const post = consentSectionHtml("2027年1月10日");
+  assert.match(post, /2027年1月10日から、この地域からの閲覧で/);
+  for (const v of [pre, post]) {
+    for (const k of ["同意の画面で同意する前・同意しない場合", "同意の画面で同意した場合", "同意の画面が出ないページ", "同意の変更・撤回", "対象外の地域、画面を表示していない期間、読み込みに失敗した場合は、その旨を表示します", "判定できない場合や、VPNなどにより別の地域と判定された場合は"]) assert.ok(v.includes(k), k);
+  }
+  assert.doesNotMatch(post, /準備中/);
+  assert.match(privacyPage(S), /id="ga-optout"/);
+  // 広告を出さないページには、広告用のスクリプト名の文字列を含めない（既存の広告除外テストと整合）
+  assert.doesNotMatch(page({ adsAllowed: false }), /adsbygoogle/);
+});
+
+// 撤回リンクのスクリプトを、仮の document・window で動かす
+function runConsentScript(CONSENT_LINK_SCRIPT, { tcf, hasAds = false, googlefcPreloaded = null, hash = "" } = {}) {
+  const code = CONSENT_LINK_SCRIPT.replace(/^<script>|<\/script>$/g, "");
+  let handler = null;
+  const nodes = {};
+  const document = {
+    addEventListener: (t, h) => { if (t === "click") handler = h; },
+    getElementById: (id) => nodes[id] ?? null,
+    createElement: () => ({ setAttribute() {}, style: {}, set id(v) { nodes[v] = this; } }),
+    querySelector: () => null,
+  };
+  const win = { location: { hash } };
+  if (googlefcPreloaded) win.googlefc = googlefcPreloaded;
+  new Function("document", "window", "location", code.replace(/\bw\.__tcfapi\b/g, "w.__tcfapi"))(document, win, win.location);
+  if (tcf) {
+    win.__tcfapi = (cmd, v, cb) => cb({ gdprApplies: tcf === "applies" }, true);
+    // Google の同意管理スクリプトが読み込まれ、キューを処理した状態を再現する
+    const queue = win.googlefc.callbackQueue;
+    const shown = [];
+    win.googlefc.showRevocationMessage = () => shown.push(1);
+    win.googlefc.callbackQueue = { push: (f) => (typeof f === "function" ? f() : f.CONSENT_API_READY && f.CONSENT_API_READY()) };
+    for (const item of queue) win.googlefc.callbackQueue.push(item);
+    win.__shown = shown;
+  }
+  const a = { parentNode: { insertBefore: (n) => { a.note = n; } }, nextSibling: null, getAttribute: () => (hasAds ? "ads" : "noads") };
+  let prevented = false;
+  const click = () => handler({ target: { closest: (sel) => (sel === "a[data-td-consent]" ? a : null) }, preventDefault: () => { prevented = true; } });
+  return { win, a, click, wasPrevented: () => prevented };
+}
+
+test("撤回リンク：対象の地域で同意管理が読み込まれていれば、公式の方法で設定画面を開く", async () => {
+  const { CONSENT_LINK_SCRIPT } = await import("./ga4-policy.js");
+  const r = runConsentScript(CONSENT_LINK_SCRIPT, { tcf: "applies", hasAds: true });
+  r.click();
+  assert.equal(r.wasPrevented(), true);
+  assert.equal(r.win.__shown.length, 1);
+  assert.match(r.a.note.innerHTML, /同意の設定画面を開いています/);
+});
+
+test("撤回リンク：対象外の地域では、設定画面が無いことと計測の止め方を案内する（撤回できるとは書かない）", async () => {
+  const { CONSENT_LINK_SCRIPT } = await import("./ga4-policy.js");
+  const r = runConsentScript(CONSENT_LINK_SCRIPT, { tcf: "notapplies", hasAds: true });
+  r.click();
+  assert.equal(r.win.__shown.length, 0);
+  assert.match(r.a.note.innerHTML, /対象ではないため、設定画面はありません/);
+  assert.doesNotMatch(r.a.note.innerHTML, /開いています/);
+});
+
+test("撤回リンク：同意管理が読み込まれていない・初期化前・失敗のときは、その旨と開けるページを案内する", async () => {
+  const { CONSENT_LINK_SCRIPT } = await import("./ga4-policy.js");
+  const noAds = runConsentScript(CONSENT_LINK_SCRIPT, { hasAds: false });
+  noAds.click();
+  assert.equal(noAds.wasPrevented(), true);
+  assert.match(noAds.a.note.innerHTML, /このページでは同意の設定画面を開けません。<a href='\/privacy#consent-settings'>/);
+  const withAds = runConsentScript(CONSENT_LINK_SCRIPT, { hasAds: true });
+  withAds.click();
+  assert.match(withAds.a.note.innerHTML, /同意の設定画面を読み込めませんでした/);
+  // showRevocationMessage が未定義の状態（初期化前）でも例外を出さない
+  const pre = runConsentScript(CONSENT_LINK_SCRIPT, { hasAds: true, googlefcPreloaded: { callbackQueue: [] } });
+  assert.doesNotThrow(() => pre.click());
+  assert.match(pre.a.note.innerHTML, /読み込めませんでした/);
+});
+
+test("撤回リンク：/privacy#consent-settings で開いたときは、対象と分かった時点で設定画面を1回だけ開く", async () => {
+  const { CONSENT_LINK_SCRIPT } = await import("./ga4-policy.js");
+  const r = runConsentScript(CONSENT_LINK_SCRIPT, { tcf: "applies", hasAds: true, hash: "#consent-settings" });
+  assert.equal(r.win.__shown.length, 1);
+  const n = runConsentScript(CONSENT_LINK_SCRIPT, { tcf: "notapplies", hasAds: true, hash: "#consent-settings" });
+  assert.equal(n.win.__shown.length, 0);
 });
