@@ -5118,6 +5118,24 @@ html[data-theme="dark"] .sk-way b { color: #9cc3ff; }
   .sk-bar__val { font-size: 0.78rem; }
 }
 
+/* トップの市議会情報枠に置く、特設ページのコンパクトなバナー（.sk-cbanner）。旧大型バナーの配色を引き継ぐ。2026-12-25 */
+.sk-cbanner { display: flex; align-items: flex-end; gap: 0.6rem; margin: 10px 0 14px; padding: 0.6rem 0.9rem 0; border-radius: 10px; background: linear-gradient(135deg, #1f3a5f 0%, #2c5282 100%); color: #fff; text-decoration: none; overflow: hidden; }
+.sk-cbanner:hover, .sk-cbanner:focus-visible { box-shadow: 0 0 0 3px #f2b134; }
+.sk-cbanner img { flex: none; width: auto; height: 96px; }
+.sk-cbanner__body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 0.2rem; align-self: center; padding-bottom: 0.6rem; }
+.sk-cbanner__tag { align-self: flex-start; padding: 0.05em 0.65em; border-radius: 999px; background: #f2b134; color: #1d1d1d; font-weight: 800; font-size: 0.72rem; }
+.sk-cbanner__title { font-size: 1.05rem; font-weight: 800; line-height: 1.35; }
+.sk-cbanner__sub { font-size: 0.8rem; line-height: 1.5; opacity: 0.95; }
+.sk-cbanner__note { align-self: flex-start; padding: 0.05em 0.6em; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 4px; font-size: 0.72rem; font-weight: 700; }
+.sk-cbanner__arrow { flex: none; align-self: center; padding-bottom: 0.6rem; font-size: 1.2rem; }
+@media (max-width: 760px) {
+  .sk-cbanner { gap: 0.4rem; padding: 0.55rem 0.6rem 0; }
+  .sk-cbanner img { height: 84px; }
+  .sk-cbanner__title { font-size: 0.88rem; word-break: keep-all; }
+  .sk-cbanner__sub { font-size: 0.74rem; }
+  .sk-cbanner__arrow { display: none; }
+}
+
 /* ===== 「宝塚の実力」第3回以降の読みやすさ（2026-11-14）=====
    第1・2弾の表示は変えない：次のルールは、第3回以降のページの枠（.jf--phrase）と、データで指定した部品（labels:top・phrase・compact）だけに効く。
    文字を小さくして詰め込まず、改行の位置（文節）と、項目名・表の置き方で読みやすくする。 */
