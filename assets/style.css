@@ -1679,6 +1679,23 @@ main {
   background: #6e4ba0;
 }
 
+/* 制作区分（2026-12-22）：宝塚Todayの取材・調べ、PR */
+.source-tag.source-own {
+  background: #1f6f5c;
+}
+
+.source-tag.source-research {
+  background: #8a5a00;
+}
+
+.source-tag.source-pr {
+  background: #c8102e;
+}
+
+.article-meta.article-credit {
+  margin-top: -0.4rem;
+}
+
 /* 記事の現在状態（終了・受付終了・復旧済み）。一覧のタグと、記事ページ冒頭の表示で共用する */
 .status-tag {
   display: inline-block;

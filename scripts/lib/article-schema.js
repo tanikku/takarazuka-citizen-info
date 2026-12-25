@@ -432,6 +432,15 @@ export function validateArticle(article, context = {}) {
   if (article.prNotice !== undefined && (!isNonEmptyString(article.prNotice) || article.prNotice.length > 150)) {
     errors.push("prNotice は1〜150字の文字列である必要があります");
   }
+  // 制作区分（任意）。field＝宝塚Todayの現地取材、research＝宝塚Todayの独自の調査・計算。未設定の記事は従来どおり出典元の表示。
+  // PR記事は prNotice で決まるので、ここには書かない。note は記事冒頭の1行（取材日など）
+  if (article.production !== undefined) {
+    const p = article.production;
+    if (!p || typeof p !== "object" || Array.isArray(p) || !["field", "research"].includes(p.kind)) errors.push('production.kind は "field"（取材）か "research"（調べ）です');
+    else if (p.note !== undefined && (!isNonEmptyString(p.note) || p.note.length > 80)) errors.push("production.note は1〜80字の文字列です");
+    else if (Object.keys(p).some((k) => !["kind", "note"].includes(k))) errors.push("production に使えるのは kind と note だけです");
+    else if (article.prNotice !== undefined) errors.push("PR記事（prNotice）には production を付けません");
+  }
   if (article.ogImage !== undefined && (typeof article.ogImage !== "string" || !PHOTO_SRC_PATTERN.test(article.ogImage))) {
     errors.push(`ogImage は /photos/xxx.webp 形式である必要があります: ${article.ogImage}`);
   }

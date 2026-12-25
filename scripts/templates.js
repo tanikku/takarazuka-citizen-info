@@ -501,9 +501,9 @@ ${article.relatedGuides.map((href) => recommendationCard(findRecommendation(href
 
   const bodyHtml = `<nav class="breadcrumb breadcrumb-article"><a href="/">トップ</a> &gt; ${categoryMeta ? `<a href="${categoryPath(categoryMeta.key)}">${escapeHtml(categoryMeta.label)}</a>` : escapeHtml(article.category)}</nav>
 <article class="article-detail">
-<p class="category-tag">${sourceBadge(article.sourceName)}${categoryMeta ? icon(categoryMeta.icon) : icon("newspaper")}${escapeHtml(article.category)}</p>
+<p class="category-tag">${creatorBadge(article)}${categoryMeta ? icon(categoryMeta.icon) : icon("newspaper")}${escapeHtml(article.category)}</p>
 <h1>${escapeHtml(pageTitle)}</h1>
-<p class="article-meta">${escapeHtml(article.publishedAt)}${updatedAtHtml}</p>${prNoticeBox(article)}${articleStatusBox(article)}${figureBeforePoints}
+<p class="article-meta">${escapeHtml(article.publishedAt)}${updatedAtHtml}</p>${productionNoteHtml(article)}${prNoticeBox(article)}${articleStatusBox(article)}${figureBeforePoints}
 ${aiEditorialBadge}
 ${quickLinksHtml(article.quickLinks)}${keyPointsBox}${guideTalkHtml}
 <p class="article-summary">${escapeHtml(article.summary)}</p>${figureAfterSummary}${sectionsHtml}
@@ -595,6 +595,18 @@ const SOURCE_BADGES = {
   "宝塚市議会インターネット中継": { label: "市議会", className: "source-gikai" },
 };
 
+// 記事の制作区分のタグ（2026-12-22 PM承認）。PRは「PR」、取材・調べは宝塚Todayの表示、それ以外は従来どおり出典元。
+// 未設定の記事に区分を推測で付けない（production は記事データに明記したものだけ）
+const PRODUCTION_BADGES = { field: { label: "宝塚Today取材", className: "source-own" }, research: { label: "宝塚Today調べ", className: "source-research" } };
+function creatorBadge(article) {
+  if (article.prNotice) return `<span class="source-tag source-pr">PR</span>`;
+  const p = PRODUCTION_BADGES[article.production?.kind];
+  return p ? `<span class="source-tag ${p.className}">${escapeHtml(p.label)}</span>` : sourceBadge(article.sourceName);
+}
+function productionNoteHtml(article) {
+  return article.production?.note ? `\n<p class="article-meta article-credit">${escapeHtml(article.production.note)}</p>` : "";
+}
+
 function sourceBadge(sourceName) {
   const badge = SOURCE_BADGES[sourceName] ?? { label: sourceName, className: "source-other" };
   return `<span class="source-tag ${badge.className}">${escapeHtml(badge.label)}</span>`;
@@ -645,7 +657,7 @@ function headlineRowWith(article, reasonTag) {
   const reason = reasonTag ? `<span class="reason-tag">${escapeHtml(reasonTag)}</span>` : "";
   return `<a class="headline-row" href="/articles/${article.slug}">
 ${thumbHtml(article)}<div>
-  <p class="headline-title">${reason}${prTag(article)}${sourceBadge(article.sourceName)}<span class="topic-tag">${escapeHtml(article.category)}</span>${statusTag(article)}${escapeHtml(article.title)}</p>
+  <p class="headline-title">${reason}${prTag(article)}${article.prNotice ? "" : creatorBadge(article)}<span class="topic-tag">${escapeHtml(article.category)}</span>${statusTag(article)}${escapeHtml(article.title)}</p>
   <p class="headline-meta">${escapeHtml(article.publishedAt)}・${escapeHtml(article.sourceName)}</p>
 </div>
 </a>`;

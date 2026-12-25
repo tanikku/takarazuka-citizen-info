@@ -152,3 +152,22 @@ test("イベントカレンダー：「登録されていません」は0件の�
   assert.ok(!many.includes("今月末までに開催予定のイベントは登録されていません"));
   assert.equal((many.match(/class="headline-row"/g) ?? []).length, 2);
 });
+
+test("制作区分：取材・調べ・PR・未設定の表示（未設定は従来どおり出典元）", () => {
+  const base = article({});
+  const field = articlePage({ ...base, production: { kind: "field", note: "取材・写真：宝塚Today（2026年11月8日 現地取材）" } }, SITE);
+  assert.ok(field.includes('<span class="source-tag source-own">宝塚Today取材</span>'));
+  assert.ok(field.includes('<p class="article-meta article-credit">取材・写真：宝塚Today（2026年11月8日 現地取材）</p>'));
+  assert.ok(field.includes('class="article-source">出典：'), "公式の出典は残す");
+  const research = articlePage({ ...base, production: { kind: "research" } }, SITE);
+  assert.ok(research.includes('<span class="source-tag source-research">宝塚Today調べ</span>'));
+  assert.ok(!research.includes("article-credit"));
+  const pr = articlePage({ ...base, prNotice: "この記事は店舗の依頼で掲載しています。" }, SITE);
+  assert.ok(pr.includes('<span class="source-tag source-pr">PR</span>'));
+  assert.ok(pr.includes("この記事は店舗の依頼で掲載しています。"), "既存のPR表記は残す");
+  const plain = articlePage(base, SITE);
+  assert.ok(!/source-own|source-research|source-pr|article-credit/.test(plain), "未設定の記事に区分を付けない");
+  assert.ok(validateArticle({ ...base, production: { kind: "other" } }).errors.length > 0);
+  assert.deepEqual(validateArticle({ ...base, production: { kind: "field", note: "取材・写真：宝塚Today" } }).errors, []);
+  assert.ok(validateArticle({ ...base, production: { kind: "field" }, prNotice: "PR" }).errors.length > 0);
+});
