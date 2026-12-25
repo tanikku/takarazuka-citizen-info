@@ -1,13 +1,14 @@
 {
   "slug": "2027-shigi",
   "title": "2027年 宝塚市議会議員選挙 特設ページ",
-  "description": "2027年の宝塚市議会議員選挙について、任期満了日、定数（次回から25人）、過去の投票率、投票の方法、市議会のしくみを、選挙管理委員会と市議会の公式資料をもとに図解で整理しました。投票日・告示日はまだ発表されていません。",
+  "description": "2027年の宝塚市議会議員選挙について、任期満了日、定数（次回から25人）、過去の投票率、投票の方法、市議会のしくみを、選挙管理委員会と市議会の公式資料をもとに図解で整理しました。兵庫県選挙管理委員会の公表では、投票日は2027年4月25日（日）、告示日は4月18日（日）の予定です。",
   "confirmedAt": "2026-12-25",
   "publishedAt": "2026-12-25",
   "lastUpdated": "2026-12-25",
   "termEnds": "2027-04-29",
-  "electionDate": null,
-  "noticeDate": null,
+  "electionDate": "2027-04-25",
+  "noticeDate": "2027-04-18",
+  "dateBasis": "ken-plan",
   "seats": {
     "current": 26,
     "next": 25
@@ -83,6 +84,10 @@
     }
   ],
   "sources": {
+    "ken": {
+      "label": "兵庫県選挙管理委員会「選挙スケジュール」（2026年12月15日更新）",
+      "url": "https://web.pref.hyogo.lg.jp/si01/pa25_000000003.html"
+    },
     "ninki": {
       "label": "宝塚市選挙管理委員会「任期満了日一覧」",
       "url": "https://www.city.takarazuka.hyogo.jp/senkan/1028653/index.html"

@@ -933,8 +933,8 @@ function shigikaiCornerPanel({ hasGianPage, gikaiArticles, gikaiNotices = [] }) 
 </a>`
     : "";
   const items = gikaiArticles.slice(0, 3).map(gikaiRow).join("\n");
-  // 2027年市議選の特設ページ。日程発表前は市議会情報枠に収まるコンパクトなバナーにとどめる（選挙が近いと誤解されないように。2026-12-25運営者指示）
-  const senkyoRow = `<a class="sk-cbanner" href="/senkyo/2027-shigi"><img class="sk-cbanner__wan" src="/characters/poses/takara-wan-board.webp" alt="" width="292" height="380" loading="lazy" decoding="async"><span class="sk-cbanner__body"><span class="sk-cbanner__tag">特設ページ</span><span class="sk-cbanner__title">2027年 宝塚市議会議員選挙</span><span class="sk-cbanner__sub">日頃から市政を知り、投票の判断に役立つ情報を。</span><span class="sk-cbanner__note">選挙日程は未発表です</span></span><img class="sk-cbanner__madoka" src="/characters/poses/takara-madoka-guide.webp" alt="" width="200" height="380" loading="lazy" decoding="async"><span class="sk-cbanner__arrow" aria-hidden="true">→</span></a>`;
+  // 2027年市議選の特設ページ。選挙が近づき運営者が判断するまでは、市議会情報枠に収まるコンパクトなバナーにとどめる（選挙が近いと誤解されないように。2026-12-25運営者指示）
+  const senkyoRow = `<a class="sk-cbanner" href="/senkyo/2027-shigi"><img class="sk-cbanner__wan" src="/characters/poses/takara-wan-board.webp" alt="" width="292" height="380" loading="lazy" decoding="async"><span class="sk-cbanner__body"><span class="sk-cbanner__tag">特設ページ</span><span class="sk-cbanner__title">2027年 宝塚市議会議員選挙</span><span class="sk-cbanner__sub">日頃から市政を知り、投票の判断に役立つ情報を。</span><span class="sk-cbanner__note">4月25日（日）投票予定</span></span><img class="sk-cbanner__madoka" src="/characters/poses/takara-madoka-guide.webp" alt="" width="200" height="380" loading="lazy" decoding="async"><span class="sk-cbanner__arrow" aria-hidden="true">→</span></a>`;
   const notices = gikaiNotices.map((n) => `<p class="panel-note gikai-notice"><a href="${escapeHtml(n.href)}">${escapeHtml(n.text)}</a></p>`).join("\n");
 
   return `<div class="panel shigikai-corner">

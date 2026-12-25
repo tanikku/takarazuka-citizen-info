@@ -19,12 +19,18 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const n0 = (x) => Math.round(x).toLocaleString("ja-JP");
 const ymd = (s) => { const [y, m, d] = s.split("-").map(Number); return `${y}年${m}月${d}日`; };
 const md = (s) => { const [, m, d] = s.split("-").map(Number); return `${m}月${d}日`; };
+const wd = (s) => "日月火水木金土"[new Date(`${s}T00:00:00Z`).getUTCDay()];
 
 export function validateSenkyo(d) {
   const errors = [];
   const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? "");
   for (const k of ["confirmedAt", "publishedAt", "lastUpdated", "termEnds"]) if (!isDate(d?.[k])) errors.push(`${k} は YYYY-MM-DD にしてください`);
   for (const k of ["electionDate", "noticeDate"]) if (d?.[k] !== null && !isDate(d?.[k])) errors.push(`${k} は null（未発表）か YYYY-MM-DD にしてください`);
+  // 日付を入れるときは、根拠を書き分ける。ken-plan＝兵庫県選管の選挙スケジュールの「予定」、senkan＝市選管の決定・発表
+  if (d?.electionDate || d?.noticeDate) {
+    if (!["ken-plan", "senkan"].includes(d?.dateBasis)) errors.push("日付を入れるときは dateBasis を ken-plan か senkan にしてください");
+    if (d?.dateBasis === "ken-plan" && !d.sources?.ken) errors.push("dateBasis が ken-plan のときは出典 ken（兵庫県の選挙スケジュール）が必要です");
+  }
   for (const t of d?.turnout ?? []) {
     const rate = Math.round((t.voters / t.electorate) * 10000) / 100;
     if (Math.abs(rate - t.rate) > 0.005) errors.push(`${t.year}: 投票者数÷当日有権者数（${rate}）と投票率（${t.rate}）が一致しません`);
@@ -54,8 +60,11 @@ const sec = (id, num, title, inner) => `<section class="sk-sec" id="${id}" aria-
 
 export function senkyoPage(d, siteUrl, relatedArticles = []) {
   const last = d.turnout.at(-1);
-  const dateText = d.electionDate ? ymd(d.electionDate) : "未発表";
-  const noticeText = d.noticeDate ? ymd(d.noticeDate) : "未発表";
+  const dateText = d.electionDate ? `${ymd(d.electionDate)}（${wd(d.electionDate)}）` : "未発表";
+  const noticeText = d.noticeDate ? `${ymd(d.noticeDate)}（${wd(d.noticeDate)}）` : "未発表";
+  const plan = d.dateBasis === "ken-plan";
+  const dated = Boolean(d.electionDate && d.noticeDate);
+  const basisText = plan ? "兵庫県選挙管理委員会の公表による予定" : "選挙管理委員会の発表";
 
   const hero = `<header class="sk-hero">
 <div class="sk-hero__text">
@@ -65,7 +74,7 @@ export function senkyoPage(d, siteUrl, relatedArticles = []) {
 </div>
 <div class="sk-hero__chars" aria-hidden="true"><img class="sk-hero__madoka" src="/characters/poses/${POSES["madoka-guide"].file}" alt="" width="200" height="380" fetchpriority="high" decoding="async"><img class="sk-hero__wan" src="/characters/poses/${POSES["wan-board"].file}" alt="" width="292" height="380" decoding="async"></div>
 <ul class="sk-keys" role="list">
-<li class="sk-key"><span class="sk-key__lbl">投票日</span><b class="sk-key__num${d.electionDate ? "" : " is-pending"}">${esc(dateText)}</b><span class="sk-key__sub">${d.electionDate ? "選挙管理委員会の発表" : "選挙管理委員会の発表待ち"}</span></li>
+<li class="sk-key"><span class="sk-key__lbl">投票日</span><b class="sk-key__num${d.electionDate ? "" : " is-pending"}">${d.electionDate ? `${esc(ymd(d.electionDate))}<small>（${wd(d.electionDate)}）</small>` : esc(dateText)}</b><span class="sk-key__sub">${d.electionDate ? basisText : "選挙管理委員会の発表待ち"}</span></li>
 <li class="sk-key"><span class="sk-key__lbl">今の議員の任期</span><b class="sk-key__num">${esc(ymd(d.termEnds))}<small>まで</small></b><span class="sk-key__sub">選挙は原則、この日の前30日以内</span></li>
 <li class="sk-key"><span class="sk-key__lbl">選ぶ議員の数（定数）</span><b class="sk-key__num">${d.seats.next}<small>人</small></b><span class="sk-key__sub">前回の${d.seats.current}人から1人減ります</span></li>
 <li class="sk-key"><span class="sk-key__lbl">前回（${last.year}年）の投票率</span><b class="sk-key__num">${last.rate.toFixed(2)}<small>%</small></b><span class="sk-key__sub">有権者の約4割が投票</span></li>
@@ -87,15 +96,17 @@ ${[
   // 1. 日程（タイムライン）
   const tl = [
     { when: "2026年5月22日", what: "議員定数を26人から25人に減らす条例改正が可決", state: "done" },
-    { when: `${ymd(d.confirmedAt)}現在`, what: "投票日・告示日は、まだ発表されていません", state: "now" },
-    { when: `告示日（${noticeText}）`, what: "立候補の受付。ここから選挙運動が始まります。候補者の一覧は、選挙管理委員会の公表を確認してから、このページに載せます", state: "next" },
+    dated
+      ? { when: `${ymd(d.confirmedAt)}現在`, what: plan ? `兵庫県選挙管理委員会の選挙スケジュールで、告示日・投票日の予定が公表されています${d.sources.ken.label.replace(/^.*「選挙スケジュール」/, "")}。宝塚市選挙管理委員会の発表は、まだ確認できていません` : "選挙管理委員会が、告示日・投票日を発表しました", state: "now" }
+      : { when: `${ymd(d.confirmedAt)}現在`, what: "投票日・告示日は、まだ発表されていません", state: "now" },
+    { when: `告示日（${noticeText}${plan ? "予定" : ""}）`, what: "立候補の受付。ここから選挙運動が始まります。候補者の一覧は、選挙管理委員会の公表を確認してから、このページに載せます", state: "next" },
     { when: "告示日の翌日〜投票日の前日", what: "期日前投票ができます（場所・時間は選挙ごとに選挙管理委員会が発表）", state: "next" },
-    { when: `投票日（${dateText}）`, what: "投票所は午前7時〜午後8時（市の「投票の種類」のページの記載）", state: "next" },
+    { when: `投票日（${dateText}${plan ? "予定" : ""}）`, what: `投票所は午前7時〜午後8時（市の「投票の種類」のページの記載）${plan ? "。兵庫県の公表では即日開票" : ""}`, state: "next" },
     { when: `${ymd(d.termEnds)}`, what: "今の議員の任期が満了", state: "next" },
   ];
   const timeline = `<ol class="sk-tl" role="list">${tl.map((x) => `<li class="sk-tl__item is-${x.state}"><span class="sk-tl__dot" aria-hidden="true"></span><span class="sk-tl__when">${esc(x.when)}${x.state === "now" ? '<span class="sk-badge">いまここ</span>' : ""}</span><span class="sk-tl__what">${esc(x.what)}</span></li>`).join("")}</ol>`;
   const prev = `<p class="sk-note">参考：前回（${last.year}年）は、告示日が${md(last.notice)}、投票日が${md(last.date)}でした（告示から投票日まで7日間）。</p>`;
-  const nittei = sec("nittei", "1", "選挙はいつ？", `${say("wan", "wan-board", "選挙はいつあるの？")}${say("madoka", "madoka-guide", `今の議員の任期は<b>${esc(ymd(d.termEnds))}</b>まで。任期満了による選挙は、原則としてその前の30日以内に行われます。<b>投票日と告示日は、まだ発表されていません</b>。`)}${timeline}${prev}${srcLinks(d, ["ninki", "kekka", "kijitsumae", "shurui"])}`);
+  const nittei = sec("nittei", "1", "選挙はいつ？", `${say("wan", "wan-board", "選挙はいつあるの？")}${say("madoka", "madoka-guide", `今の議員の任期は<b>${esc(ymd(d.termEnds))}</b>まで。任期満了による選挙は、原則としてその前の30日以内に行われます。${dated ? `${plan ? "兵庫県選挙管理委員会の公表では、" : ""}<b>投票日は${esc(dateText)}、告示日は${esc(noticeText)}${plan ? "の予定" : ""}</b>です。${plan ? "開票は投票日の当日です。" : ""}` : "<b>投票日と告示日は、まだ発表されていません</b>。"}`)}${timeline}${prev}${srcLinks(d, [...(d.sources.ken && dated ? ["ken"] : []), "ninki", "kekka", "kijitsumae", "shurui"])}`);
 
   // 2. 市議会のしくみ（図解）
   const shikumiFig = `<figure class="sk-fig" aria-labelledby="sk-shikumi-t"><figcaption id="sk-shikumi-t" class="sk-fig__t">市民・市議会・市長の関係</figcaption>
