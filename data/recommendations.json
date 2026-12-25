@@ -6,6 +6,13 @@
     { "href": "/category/kyoiku/guide", "label": "学校情報ガイド", "sub": "校区確認・転入学手続きをまとめました", "icon": "book" },
     { "href": "/category/kyoiku/suisougaku-guide", "label": "吹奏楽コンクールガイド", "sub": "西阪神地区大会の結果・大会情報", "icon": "book" }
   ],
+  "editorPicks": [
+    { "href": "/jitsuryoku", "label": "宝塚の実力（独自連載）", "sub": "統計で宝塚市を近くの市と比べる独自分析", "icon": "chart" },
+    { "href": "/articles/takedao-azare-higaeri-2026", "label": "武田尾温泉『あざれ』で日帰り入浴", "sub": "実際に車で行って確かめた現地取材", "icon": "camera" },
+    { "href": "/category/kurashi/gomi-guide", "label": "ゴミ出し完全ガイド", "sub": "分別ルール・収集日をまとめました", "icon": "flame" },
+    { "href": "/livecam", "label": "武庫川ライブカメラ", "sub": "武庫川のライブカメラ画像や水位情報を確認できます", "icon": "videoCamera" },
+    { "href": "/category/shigikai/zaisei-watch", "label": "宝塚市財政ウォッチ", "sub": "市の財政状況を資料から整理・比較", "icon": "chart" }
+  ],
   "categories": {
     "kyoiku": [
       { "href": "/category/kyoiku/guide", "label": "学校情報ガイド", "sub": "校区確認・転入学手続きをまとめました", "icon": "book" },

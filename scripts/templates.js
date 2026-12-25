@@ -1200,13 +1200,14 @@ ${list.map(recommendationCard).join("\n")}
 </div>`;
 }
 
-// 全ページ共通の「人気コンテンツ」導線（layout()から自動挿入。個別ページ側での対応は不要）
+// 全ページ共通の「編集部のおすすめ」導線（layout()から自動挿入）。閲覧数ではなく編集部が選んだページなので「人気」とは書かない（2026-12-22）。
+// 選定は data/recommendations.json の editorPicks（独自取材・独自分析・実用性の高いページ）。未設定なら default を使う
 function popularContentStrip(currentPath) {
-  const list = RECOMMENDATIONS.default.filter((item) => item.href !== currentPath).slice(0, 5);
+  const list = (RECOMMENDATIONS.editorPicks ?? RECOMMENDATIONS.default).filter((item) => item.href !== currentPath).slice(0, 5);
   if (list.length === 0) return "";
   return `<div class="page-content">
 <div class="panel">
-<p class="panel-title">${icon("flame")}人気コンテンツ</p>
+<p class="panel-title">${icon("flame")}編集部のおすすめ</p>
 ${list.map(recommendationCard).join("\n")}
 </div>
 </div>`;

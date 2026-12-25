@@ -485,3 +485,10 @@ test("現地取材フォト：外観だけを撮影したガイドは「外観�
   assert.ok(html.includes("外観の撮影：2026年11月3日・写真：宝塚Today撮影"));
   assert.ok(html.includes("現地取材：2026年10月3日・写真：宝塚Today撮影"));
 });
+
+test("全ページ共通の導線は「編集部のおすすめ」と表示し、閲覧数の人気とは書かない（2026-12-22）", () => {
+  const article = articlePage({ slug: "t", title: "市のお知らせ", summary: "s", category: "行政・くらし", publishedAt: "2026-11-01", sourceName: "宝塚市公式サイト", sourceUrl: "https://www.city.takarazuka.hyogo.jp/", valueScore: "A" }, SITE);
+  assert.ok(article.includes("編集部のおすすめ"));
+  assert.ok(!article.includes("人気コンテンツ"));
+  assert.ok(article.includes('href="/jitsuryoku"') && article.includes('href="/category/shigikai/zaisei-watch"'));
+});
