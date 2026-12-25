@@ -49,7 +49,7 @@ test("表の見出し：文字色（--text）と背景（--bg）のコントラ�
 });
 
 test("記事・市議会ガイド・吹奏楽ガイド・ライブカメラの代表的な表は、見出しの背景にサイト共通の色を使う", () => {
-  const article = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "articles", "3kan-osanpo-rally-2026.json"), "utf8"));
+  const article = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "articles", "tesuryo-shiyoryo-kaitei-2026.json"), "utf8"));
   assert.ok(Array.isArray(article.comparisonTables) && article.comparisonTables.length > 0);
   const years = fs
     .readdirSync(path.join(ROOT, "data", "events"))
