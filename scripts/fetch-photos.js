@@ -7,7 +7,7 @@ const ROOT = path.join(__dirname, "..");
 const PHOTOS_DIR = path.join(ROOT, "assets", "photos");
 const PHOTO_JSON = path.join(ROOT, "data", "photos.json");
 
-// 宝塚市オープンデータ「写真データ」（CC BY 4.0）
+// 宝塚市オープンデータ「写真データ」（CC BY-NC-ND 4.0：クレジット「宝塚市提供、作品タイトル」・非営利・改変不可）。サイトでは公開しない（build.js）
 // 出典: https://www.city.takarazuka.hyogo.jp/1014984/1015575/
 const BASE = "https://www.city.takarazuka.hyogo.jp/_res/projects/default_project/_page_";
 
@@ -89,7 +89,7 @@ async function main() {
       localFile: result.localFile,
       sourcePage: result.page,
       sourceUrl: result.url,
-      license: "CC BY 4.0",
+      license: "CC BY-NC-ND 4.0",
       credit: "写真提供：宝塚市オープンデータ",
     });
     console.log(`取得: ${result.title}（${result.year}）`);

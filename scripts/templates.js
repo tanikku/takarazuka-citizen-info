@@ -327,7 +327,7 @@ ${popularContentStrip(new URL(canonicalUrl).pathname)}
 <footer class="site-footer">
 <p>宝塚Todayは、宝塚市や兵庫県などの公式情報をもとに、地域のニュースや暮らしに役立つ情報を整理してお届けしています。一部の記事・ガイドでは、運営者が現地で取材・撮影しています。詳細・正式な内容は各ページの出典元をご確認ください。</p>
 <p>本サイトは宝塚市の公式サイトではありません。個人が運営する地域情報サイトです。</p>
-<p>写真：<a href="https://www.city.takarazuka.hyogo.jp/1060687/1060729/1014984/1015575/index.html" target="_blank" rel="noopener">宝塚市オープンデータ</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja" target="_blank" rel="noopener">CC BY 4.0</a>）、宝塚Today撮影など。出典・撮影情報は各ページをご確認ください。</p>
+<p>写真：宝塚Today撮影など。出典・撮影情報は各ページをご確認ください。</p>
 <p>公式X：<a href="https://x.com/TakaTodayJP" target="_blank" rel="noopener">@TakaTodayJP</a>　公式Facebook：<a href="https://www.facebook.com/takarazukatoday" target="_blank" rel="noopener">宝塚Today</a></p>
 <p class="footer-contact"><a href="/contact">${icon("mail")}お問い合わせ</a></p>
 <p class="footer-links"><a href="/privacy">プライバシーポリシー</a>　<a href="/about">運営者情報</a>　<a href="/ad-policy">PR・広告掲載ポリシー</a>${footerConsentLink(Boolean(adsenseHeadScript))}</p>
@@ -1148,7 +1148,8 @@ ${thumbHtml(article)}<div>
 }
 
 function guideCard(guide) {
-  const photoBox = guide.cardPhoto ? `<div class="icon-box icon-box-photo"><img src="${escapeHtml(guide.cardPhoto)}" alt="" loading="lazy"></div>\n` : "";
+  // cardPhotoPageOnly：利用条件でクレジットの表示が必要な写真は、クレジットを出せるガイド本体だけで使い、カードやOGPには出さない
+  const photoBox = guide.cardPhoto && !guide.cardPhotoPageOnly ? `<div class="icon-box icon-box-photo"><img src="${escapeHtml(guide.cardPhoto)}" alt="" loading="lazy"></div>\n` : "";
   return `<a class="guide-card" href="/category/${guide.categoryKey}/${escapeHtml(guide.slug)}">
 ${photoBox}<div>
   <div class="label">${escapeHtml(guide.title)}</div>
@@ -1368,22 +1369,22 @@ function guideCharactersPanel() {
 // フェーズ18〜22：宝塚おでかけガイドシリーズへの導線。既存.guide-cardデザインを流用し、シリーズ追加ごとにカードを増やす（順序は検索需要を考慮）
 const ODEKAKE_GUIDE_CARDS = [
   { href: "/category/kanko/takarazuka-kageki-guide", photo: "/photos/takarazuka-gekijo-facade-20261103-1200x630.webp", label: "宝塚歌劇ガイド", sub: "宝塚大劇場のアクセス・チケット購入・館内施設" },
-  { href: "/category/kanko/hanshin-keibajo-guide", photo: "/photos/hanshin-keibajo.jpg", label: "阪神競馬場ガイド", sub: "アクセス・駐車場・ファミリー向け情報" },
+  { href: "/category/kanko/hanshin-keibajo-guide", photo: null, label: "阪神競馬場ガイド", sub: "アクセス・駐車場・ファミリー向け情報" },
   { href: "/category/kanko/takarazuka-kita-sa-guide", photo: "/photos/takarazuka-kita-sa-entrance-20261103-1200x630.webp", label: "宝塚北サービスエリアガイド", sub: "西日本最大級SA。一般道からの利用方法も" },
-  { href: "/category/kanko/haisen-hiking-guide", photo: "/photos/001015680_takedaomomizi2013.jpg", label: "武田尾廃線ハイキングガイド", sub: "トンネルと鉄橋を歩く人気コース" },
+  { href: "/category/kanko/haisen-hiking-guide", photo: null, label: "武田尾廃線ハイキングガイド", sub: "トンネルと鉄橋を歩く人気コース" },
   { href: "/category/kanko/tezuka-museum-guide", photo: "/photos/tezuka-museum-tower-20261103-1200x630.webp", label: "手塚治虫記念館ガイド", sub: "アクセス・入館案内・館内のみどころ" },
   { href: "/category/kanko/nakayamadera-guide", photo: "/photos/nakayamadera-gate-20261003-1200x630.webp", label: "中山寺ガイド", sub: "安産祈願・戌の日・アクセス" },
   { href: "/category/kanko/kiyoshikojin-guide", photo: "/photos/kiyoshikojin-gate-20261003-1200x630.webp", label: "清荒神清澄寺ガイド", sub: "境内案内・参道商店街・アクセス" },
   { href: "/category/kanko/takedao-onsen-guide", photo: "/photos/takedao-tsuribashi-gorge-20261103-1200x630.webp", label: "武田尾温泉ガイド", sub: "武庫川渓谷の秘湯。日帰り入浴・足湯" },
   { href: "/category/kanko/takarazuka-onsen-guide", photo: "/photos/takarazuka-onsen-mukogawa-20261103-1200x630.webp", label: "宝塚温泉ガイド", sub: "宝塚駅近くの歴史ある街なか温泉" },
-  { href: "/category/kanko/aiaipark-guide", photo: "/photos/001015682_aiaipark2011.jpg", label: "あいあいパークガイド", sub: "植木のまち山本の園芸拠点。入場無料" },
+  { href: "/category/kanko/aiaipark-guide", photo: "/photos/aiaipark-exterior-20261016-1200x630.webp", label: "あいあいパークガイド", sub: "植木のまち山本の園芸拠点。入場無料" },
   { href: "/category/kanko/dahlia-en-guide", photo: "/photos/dahlia-field-orange-20261017-1200x630.webp", label: "宝塚ダリア園ガイド", sub: "約300種10万本のダリア。花摘み体験も" },
 ];
 
 function entertainmentPanel() {
   const cards = ODEKAKE_GUIDE_CARDS.map(
     (c) => `<a class="guide-card" href="${escapeHtml(c.href)}">
-<div class="icon-box icon-box-photo"><img src="${escapeHtml(c.photo)}" alt="" loading="lazy"></div>
+${c.photo ? `<div class="icon-box icon-box-photo"><img src="${escapeHtml(c.photo)}" alt="" loading="lazy"></div>` : `<div class="icon-box">${icon("ticket")}</div>`}
 <div>
   <div class="label">${escapeHtml(c.label)}</div>
   <div class="sub">${escapeHtml(c.sub)}</div>
@@ -1534,7 +1535,6 @@ ${recommendedPagesPanel("bosai", canonicalUrl.replace(siteUrl, ""))}
     bodyHtml,
     canonicalUrl,
     structuredData: [breadcrumbLd, faqLd],
-    ogImage: "/photos/001015680_takedaomomizi2013.jpg",
     adsAllowed: false,
   });
 }
@@ -3017,7 +3017,7 @@ ${recommendedPagesPanel(guide.categoryKey, canonicalUrl.replace(siteUrl, ""))}
     canonicalUrl,
     structuredData: [breadcrumbLd, faqLd],
     // cardPhotoを持つガイドはOGP画像として自動設定される（宝塚歌劇・阪神競馬場・手塚治虫記念館・中山寺・清荒神清澄寺等）
-    ogImage: guide.cardPhoto ?? null,
+    ogImage: guide.cardPhotoPageOnly ? null : guide.cardPhoto ?? null,
     adsAllowed: guideAdsAllowed,
   });
 }

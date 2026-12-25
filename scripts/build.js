@@ -59,7 +59,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
 const ARTICLES_DIR = path.join(ROOT, "data", "articles");
 const RANKING_FILE = path.join(ROOT, "data", "ranking.json");
-const PHOTOS_JSON = path.join(ROOT, "data", "photos.json");
 const PHOTOS_DIR = path.join(ROOT, "assets", "photos");
 // 2027年市議選の特設ページ（広告なし）。関連記事は特定の議員を大きく扱う記事が自動で出ないよう、固定のリストにしている
 const SENKYO = loadSenkyo(path.join(ROOT, "data", "senkyo", "2027-shigi.json"));
@@ -179,11 +178,6 @@ function loadGikaiVoteIndex() {
     }
   }
   return index;
-}
-
-function loadPhotos() {
-  if (!fs.existsSync(PHOTOS_JSON)) return [];
-  return JSON.parse(fs.readFileSync(PHOTOS_JSON, "utf-8"));
 }
 
 function loadWeather() {
@@ -591,7 +585,6 @@ function main() {
   })).filter((section) => section.allArticles.length > 0 || section.guides.length > 0);
 
   const categoryPageKeys = new Set(categorySections.map((s) => s.key));
-  const allPhotos = loadPhotos();
 
   writeFile(
     "index.html",
@@ -746,17 +739,11 @@ function main() {
     writeFile(`photos/${file}`, fs.readFileSync(path.join(PHOTOS_DIR, file)));
   }
 
-  for (const photo of allPhotos) {
-    const srcPath = path.join(PHOTOS_DIR, photo.localFile);
-    if (fs.existsSync(srcPath)) {
-      writeFile(`photos/${photo.localFile}`, fs.readFileSync(srcPath));
-    }
-  }
+  // 宝塚市オープンデータの写真（data/photos.json）は、利用条件がCC BY-NC-ND 4.0（非営利・改変不可）で、広告のある当サイトでの利用許諾を確認できないため公開しない（2026-12-25 PM判断）
 
   console.log(`連載「宝塚の実力」（第2回以降）: 公開${seriesEpisodes.length}件 / 非公開${seriesSelection.excluded.length}件${seriesSelection.excluded.map((x) => `（${x.slug}: ${x.reason}）`).join("")}`);
   console.log(`PR枠: ${localPr ? `${localPr.article.slug}（${localPr.end}まで）` : "掲載なし"}`);
   console.log(`公開記事: ${publishedArticles.length}件（S/A=${featuredArticles.length}件・B=${publishedArticles.length - featuredArticles.length}件） / 非公開(C): ${skippedCount}件`);
-  console.log(`写真: ${allPhotos.length}枚をpublic/photos/にコピー（記事・パネルのサムネイル用）`);
   console.log(`カテゴリーページ: ${categorySections.length}件`);
   console.log(`議員活動サマリー: ${giinWithArticles.length}名`);
   console.log(`ランキング表示: ${ranking ? "有効" : "なし（データ未蓄積または集計が古いため、トップに出さず /ranking/ は新着で代替）"}`);
