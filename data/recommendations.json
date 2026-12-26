@@ -58,7 +58,6 @@
     ],
     "kanko": [
       { "href": "/category/kanko/takarazuka-kageki-guide", "label": "宝塚歌劇ガイド", "sub": "宝塚大劇場のアクセス・チケット購入・館内施設", "icon": "ticket" },
-      { "href": "/category/kanko/hanshin-keibajo-guide", "label": "阪神競馬場ガイド", "sub": "アクセス・駐車場・ファミリー向け情報", "icon": "camera" },
       { "href": "/category/kanko/takarazuka-kita-sa-guide", "label": "宝塚北サービスエリアガイド", "sub": "西日本最大級SA。一般道からの利用方法も", "icon": "building" },
       { "href": "/category/kanko/haisen-hiking-guide", "label": "武田尾廃線ハイキングガイド", "sub": "トンネルと鉄橋を歩く人気コース", "icon": "camera" },
       { "href": "/category/kanko/tezuka-museum-guide", "label": "手塚治虫記念館ガイド", "sub": "アクセス・入館案内・館内のみどころ", "icon": "book" },

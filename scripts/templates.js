@@ -1382,7 +1382,6 @@ function guideCharactersPanel() {
 // フェーズ18〜22：宝塚おでかけガイドシリーズへの導線。既存.guide-cardデザインを流用し、シリーズ追加ごとにカードを増やす（順序は検索需要を考慮）
 const ODEKAKE_GUIDE_CARDS = [
   { href: "/category/kanko/takarazuka-kageki-guide", photo: "/photos/takarazuka-gekijo-facade-20261103-1200x630.webp", label: "宝塚歌劇ガイド", sub: "宝塚大劇場のアクセス・チケット購入・館内施設" },
-  { href: "/category/kanko/hanshin-keibajo-guide", photo: null, label: "阪神競馬場ガイド", sub: "アクセス・駐車場・ファミリー向け情報" },
   { href: "/category/kanko/takarazuka-kita-sa-guide", photo: "/photos/takarazuka-kita-sa-entrance-20261103-1200x630.webp", label: "宝塚北サービスエリアガイド", sub: "西日本最大級SA。一般道からの利用方法も" },
   { href: "/category/kanko/haisen-hiking-guide", photo: null, label: "武田尾廃線ハイキングガイド", sub: "トンネルと鉄橋を歩く人気コース" },
   { href: "/category/kanko/tezuka-museum-guide", photo: "/photos/tezuka-museum-tower-20261103-1200x630.webp", label: "手塚治虫記念館ガイド", sub: "アクセス・入館案内・館内のみどころ" },

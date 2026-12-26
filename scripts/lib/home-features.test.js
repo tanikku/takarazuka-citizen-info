@@ -428,7 +428,7 @@ test("現地取材フォトは撮影を明記したガイドの写真だけで�
 
 test("撮影の明記が無いガイドや存在しない写真は、推測で埋めずにエラーにする", () => {
   const guides = loadAllGuides();
-  assert.throws(() => buildFieldReportGallery(guides, [{ guide: "hanshin-keibajo-guide", place: "阪神競馬場", photos: ["/photos/hanshin-keibajo.jpg"] }]));
+  assert.throws(() => buildFieldReportGallery(guides, [{ guide: "haisen-hiking-guide", place: "武田尾廃線敷", photos: ["/photos/not-found.webp"] }]));
   assert.throws(() => buildFieldReportGallery(guides, [{ guide: "dahlia-en-guide", place: "宝塚ダリア園", photos: ["/photos/not-found.webp"] }]));
 });
 

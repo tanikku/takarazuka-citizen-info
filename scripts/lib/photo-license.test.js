@@ -17,12 +17,9 @@ test("写真の利用条件：宝塚市オープンデータの写真をテン�
   assert.ok(!/loadPhotos|PHOTOS_JSON|allPhotos/.test(read("scripts/build.js")), "build が photos.json の写真を公開している");
 });
 
-test("写真の利用条件：阪神競馬場の写真（CC BY-SA 3.0）は、クレジットのあるガイド本体だけで使い、OGPにしない", () => {
-  const g = guide("hanshin-keibajo-guide");
-  assert.equal(g.cardPhotoPageOnly, true);
-  const html = guidePage({ ...g, category: CATEGORIES.find((c) => c.key === g.categoryKey) }, "https://takarazuka-today.jp");
-  assert.ok(html.includes('src="/photos/hanshin-keibajo.jpg"'));
-  assert.ok(html.includes("Cake6") && html.includes("creativecommons.org/licenses/by-sa/3.0"));
-  assert.ok(!/<meta property="og:image" content="[^"]*hanshin-keibajo\.jpg"/.test(html));
-  assert.ok(!read("scripts/templates.js").includes('photo: "/photos/hanshin-keibajo.jpg"'), "おでかけガイドのカードにクレジットなしで出している");
+// 阪神競馬場ガイドは公開を終えた（2026-12-26、C区分の整理）。Wikimedia の写真（CC BY-SA 3.0）も公開しない
+test("写真の利用条件：公開を終えた阪神競馬場ガイドと、その写真を参照・公開しない", () => {
+  assert.ok(!fs.existsSync(path.join(ROOT, "data", "guides", "hanshin-keibajo-guide.json")));
+  assert.ok(!fs.existsSync(path.join(ROOT, "assets", "photos", "hanshin-keibajo.jpg")));
+  for (const p of ["scripts/templates.js", "scripts/build.js", "data/recommendations.json"]) assert.ok(!read(p).includes("hanshin-keibajo"), p);
 });

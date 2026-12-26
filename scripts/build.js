@@ -676,6 +676,8 @@ function main() {
   // 退役記事のうち、内容が現行ページに実質的に引き継がれているものだけを転送する（2026-10-17監査でA判定の5件）。
   // 吹奏楽コンクールの結果・出演時刻の3記事は、学校名・賞・代表・出典をガイドへ移したうえで統合した（2026-12、AdSense承認に向けた改善）。
   // リニューアルのお知らせ記事は、編集方針などの内容を運営者情報（/about）が引き継いでいるため転送する（2026-12、Phase G）。
+  // C区分の整理（2026-12-26）：市民祭りの事前案内は取材レポートへ、保育所4月入所は子育てガイドへ、ユース保健室は相談窓口まとめへ、
+  // 有効な情報を移したうえで転送する。
   // それ以外の退役記事は404のまま。元ファイルが無いと.html付きURLは308されず404になるため、こちらも2行ずつ明示する。
   writeFile(
     "_redirects",
@@ -702,6 +704,12 @@ function main() {
       "/articles/suikon-kenTaikai-schedule-2026.html /category/kyoiku/suisougaku-guide 301",
       "/articles/site-renewal-2026 /about 301",
       "/articles/site-renewal-2026.html /about 301",
+      "/articles/takarazuka-shimin-matsuri-2026 /articles/takarazuka-shimin-matsuri-2026-report 301",
+      "/articles/takarazuka-shimin-matsuri-2026.html /articles/takarazuka-shimin-matsuri-2026-report 301",
+      "/articles/hoiku-nyusho-r9-4gatsu /category/kosodate/guide 301",
+      "/articles/hoiku-nyusho-r9-4gatsu.html /category/kosodate/guide 301",
+      "/articles/youth-hokenroom-2026 /articles/kodomo-sodan-madoguchi-2026 301",
+      "/articles/youth-hokenroom-2026.html /articles/kodomo-sodan-madoguchi-2026 301",
     ].join("\n") + "\n"
   );
 
@@ -724,7 +732,6 @@ function main() {
   writeFile("favicon.svg", fs.readFileSync(path.join(ASSETS_DIR, "favicon.svg"), "utf-8"));
   writeFile("img/header-banner.png", fs.readFileSync(path.join(ASSETS_DIR, "header-banner.png")));
   writeFile("img/jitsuryoku-visual.webp", fs.readFileSync(path.join(ASSETS_DIR, "jitsuryoku-visual.webp")));
-  writeFile("photos/hanshin-keibajo.jpg", fs.readFileSync(path.join(ASSETS_DIR, "photos", "hanshin-keibajo.jpg")));
   writeFile("photos/takarazuka-kita-sa.jpg", fs.readFileSync(path.join(ASSETS_DIR, "photos", "takarazuka-kita-sa.jpg")));
   // 案内役（たから まどか・たからワン）の正式原画。紹介ページで表示する（元PNGはコピーしない）
   for (const file of fs.readdirSync(path.join(ASSETS_DIR, "characters")).filter((f) => f.endsWith(".webp"))) {
