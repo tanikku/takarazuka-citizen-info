@@ -49,6 +49,10 @@ test("部品の検査：正しい形は通り、型・必須項目・数値・UR
   assert.ok(bad({ t: "table", caption: "c", cols: [{ h: "a", kind: "text" }, { h: "b", kind: "num" }], rows: [["x", 1, 2]] }), "行の列数の不一致");
   assert.ok(bad({ t: "table", caption: "c", cols: [{ h: "a", kind: "text" }, { h: "b", kind: "num" }, { h: "d", kind: "sub", a: 1, b: 1 }], rows: [["x", 1, 5]] }), "計算列のセルが null でない");
   assert.ok(bad({ t: "next", title: "t", text: "x", href: "https://evil.example/", linkText: "l" }), "次回予告のリンクはサイト内だけ");
+  assert.ok(bad({ t: "next", title: "t", text: "x", tag: "おすすめ" }), "next の見出しは次回予告か関連記事だけ");
+  assert.ok(!bad({ t: "next", title: "t", text: "x", tag: "関連記事", href: "/jitsuryoku/kanko-six-cities", linkText: "l" }), "関連記事の見出しは使える");
+  assert.ok(renderBlock({ t: "next", title: "t", text: "x", tag: "関連記事" }).includes('<p class="jf-next__tag">関連記事</p>'));
+  assert.ok(renderBlock({ t: "next", title: "t", text: "x" }).includes('aria-label="次回予告"><p class="jf-next__tag">次回予告</p>'), "指定がなければ従来どおり");
 });
 
 test("表の計算：増減・増減率・差・和・割合・合計セルを数値から計算する", () => {
