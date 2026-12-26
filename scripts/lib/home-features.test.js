@@ -156,10 +156,10 @@ function home(overrides = {}) {
 
 // --- 現地取材写真 ---
 
-test("現地取材の写真は宝塚Today撮影の3枚で、リンク先は現地取材を明記したガイドだけ", () => {
+test("現地取材の写真は宝塚Today撮影の2枚で、リンク先は現地取材を明記したガイドだけ", () => {
   assert.deepEqual(
     FIELD_REPORT_PHOTOS.map((p) => p.href),
-    ["/category/kanko/kiyoshikojin-guide", "/category/kanko/nakayamadera-guide", "/category/kanko/aiaipark-guide"]
+    ["/category/kanko/kiyoshikojin-guide", "/category/kanko/aiaipark-guide"]
   );
   for (const p of FIELD_REPORT_PHOTOS) {
     assert.ok(fs.existsSync(path.join(ROOT, "assets", p.src)), p.src);
@@ -168,11 +168,11 @@ test("現地取材の写真は宝塚Today撮影の3枚で、リンク先は現�
   }
 });
 
-test("日替わりで3件を順に回り、同じ日は常に同じ写真", () => {
+test("日替わりで2件を順に回り、同じ日は常に同じ写真", () => {
   assert.equal(pickFieldReportPhoto("2026-10-16"), pickFieldReportPhoto("2026-10-16"));
-  const days = ["2026-10-16", "2026-10-17", "2026-10-18"].map((d) => pickFieldReportPhoto(d));
-  assert.equal(new Set(days).size, 3);
-  assert.equal(pickFieldReportPhoto("2026-10-19"), days[0]);
+  const days = ["2026-10-16", "2026-10-17"].map((d) => pickFieldReportPhoto(d));
+  assert.equal(new Set(days).size, 2);
+  assert.equal(pickFieldReportPhoto("2026-10-18"), days[0]);
   assert.equal(pickFieldReportPhoto("2026-10-16", []), null);
 });
 
@@ -184,7 +184,7 @@ test("年をまたいでも翌日は次の候補へ進む", () => {
 });
 
 test("あいあいパークの日は、場所と撮影日（2026年10月16日）を出してガイドへリンクする", () => {
-  const html = home({ fieldReportPhoto: FIELD_REPORT_PHOTOS[2] });
+  const html = home({ fieldReportPhoto: FIELD_REPORT_PHOTOS.find((p) => p.href.endsWith("/aiaipark-guide")) });
   assert.ok(html.includes('<a class="ah-feature" href="/category/kanko/aiaipark-guide">'));
   assert.ok(html.includes('<span class="ah-feature__title">あいあいパーク</span>'));
   assert.ok(html.includes('<span class="ah-feature__sub">宝塚Today撮影｜2026年10月16日</span>'));
@@ -395,6 +395,14 @@ test("サイトのお知らせはニュースと区別して注目枠の下に�
   const panel = panelSlice(html, "注目・新着ニュース");
   assert.ok(panel.includes("サイトからのお知らせ") && panel.includes("テストのお知らせ") && panel.includes('href="/category/shigikai/gian"'));
   assert.ok(panel.indexOf("テストのお知らせ") > panel.indexOf("記事a2"), "お知らせは記事の後ろ");
+});
+
+test("中山寺の写真は、寺院の撮影規約の確認が済むまで公開しない（2026-12-26）", () => {
+  assert.deepEqual(fs.readdirSync(path.join(ROOT, "assets", "photos")).filter((f) => f.startsWith("nakayamadera") && f.endsWith(".webp")), [], "公開される webp を置かない");
+  const guide = fs.readFileSync(path.join(ROOT, "data", "guides", "nakayamadera-guide.json"), "utf8");
+  assert.ok(!guide.includes("/photos/"), "ガイドに写真を載せない");
+  assert.ok(!FIELD_REPORT_PHOTOS.some((p) => p.href.endsWith("/nakayamadera-guide")));
+  assert.ok(!FIELD_REPORT_GALLERY.some((g) => g.guide === "nakayamadera-guide"));
 });
 
 // --- 現地取材フォト（/photo） ---

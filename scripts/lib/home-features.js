@@ -1,7 +1,8 @@
 // トップページの「現地取材」写真と人気記事ランキングの表示可否。build.js が使い、テストから直接呼べるよう純粋関数にしている。
 
 // 宝塚Todayが自ら現地で撮影した写真だけを載せる。リンク先は現地取材を明記したガイドに限る
-// （ガイド側の fieldReport に「現地取材：…」「掲載写真は宝塚Todayが現地で撮影…」とある3件）。
+// （ガイド側の fieldReport に「現地取材：…」「掲載写真は宝塚Todayが現地で撮影…」とあるもの）。
+// 中山寺は寺院の撮影規約（境内の写真のインターネット掲載）の確認が済むまで載せない（2026-12-26 PM判断）
 export const FIELD_REPORT_PHOTOS = [
   {
     src: "/photos/kiyoshikojin-gate-20261003-1200x630.webp",
@@ -9,13 +10,6 @@ export const FIELD_REPORT_PHOTOS = [
     place: "清荒神清澄寺・山門",
     shotOn: "2026年10月3日",
     href: "/category/kanko/kiyoshikojin-guide",
-  },
-  {
-    src: "/photos/nakayamadera-gate-20261003-1200x630.webp",
-    alt: "中山寺の山門（2026年10月3日 宝塚Today撮影）",
-    place: "中山寺・山門",
-    shotOn: "2026年10月3日",
-    href: "/category/kanko/nakayamadera-guide",
   },
   {
     src: "/photos/aiaipark-exterior-20261016-1200x630.webp",
@@ -138,11 +132,6 @@ export const FIELD_REPORT_GALLERY = [
     guide: "kiyoshikojin-guide",
     place: "清荒神清澄寺",
     photos: ["/photos/kiyoshikojin-approach-20261003.webp", "/photos/kiyoshikojin-keidai-20261003.webp", "/photos/kiyoshikojin-keidai-green-20261003.webp"],
-  },
-  {
-    guide: "nakayamadera-guide",
-    place: "中山寺",
-    photos: ["/photos/nakayamadera-keidai-path-20261003.webp", "/photos/nakayamadera-keidai-20261003.webp"],
   },
 ];
 
