@@ -397,12 +397,22 @@ test("サイトのお知らせはニュースと区別して注目枠の下に�
   assert.ok(panel.indexOf("テストのお知らせ") > panel.indexOf("記事a2"), "お知らせは記事の後ろ");
 });
 
-test("中山寺の写真は、寺院の撮影規約の確認が済むまで公開しない（2026-12-26）", () => {
-  assert.deepEqual(fs.readdirSync(path.join(ROOT, "assets", "photos")).filter((f) => f.startsWith("nakayamadera") && f.endsWith(".webp")), [], "公開される webp を置かない");
-  const guide = fs.readFileSync(path.join(ROOT, "data", "guides", "nakayamadera-guide.json"), "utf8");
-  assert.ok(!guide.includes("/photos/"), "ガイドに写真を載せない");
+// 中山寺の境内で撮影した写真は、寺院の撮影規約の確認が済むまで公開しない（2026-12-26）。
+// 公道から撮影したと運営者が確認した12月26日の山門2枚（sanmon-dusk・sanmon-wide）だけは掲載してよい（同日 PM判断）
+test("中山寺の写真は、公道から撮影した12月26日の山門2枚だけを公開する", () => {
+  const allowed = /^nakayamadera-sanmon-(dusk|wide)-20261226(-800w|-1200x630)?\.webp$/;
+  const files = fs.readdirSync(path.join(ROOT, "assets", "photos")).filter((f) => f.startsWith("nakayamadera") && f.endsWith(".webp"));
+  assert.ok(files.length > 0);
+  for (const f of files) assert.match(f, allowed);
+  for (const slug of ["nakayamadera-guide", "hatsumode-guide"]) {
+    const guide = fs.readFileSync(path.join(ROOT, "data", "guides", `${slug}.json`), "utf8");
+    for (const src of guide.match(/\/photos\/nakayamadera-[^"]+/g) ?? []) assert.match(src.replace("/photos/", ""), allowed, `${slug}: ${src}`);
+    assert.ok(!/20261003|city-|keidai/.test(guide.match(/\/photos\/[^"]+/g)?.join(" ") ?? ""), `${slug} に境内・市街地の写真を載せない`);
+  }
   assert.ok(!FIELD_REPORT_PHOTOS.some((p) => p.href.endsWith("/nakayamadera-guide")));
-  assert.ok(!FIELD_REPORT_GALLERY.some((g) => g.guide === "nakayamadera-guide"));
+  const g = FIELD_REPORT_GALLERY.filter((x) => x.guide === "nakayamadera-guide");
+  assert.equal(g.length, 1);
+  for (const src of g[0].photos) assert.match(src.replace("/photos/", ""), allowed);
 });
 
 // --- 現地取材フォト（/photo） ---
@@ -437,7 +447,7 @@ test("/photo は場所ごとに取材日・撮影者・ガイドへのリンク�
   const html = photoGalleryPage(gallery, SITE);
   for (const g of gallery) {
     assert.ok(html.includes(g.place));
-    assert.ok(html.includes(`現地取材：${g.reportedOn}・写真：宝塚Today撮影`));
+    assert.ok(html.includes(`${g.reportLabel}：${g.reportedOn}・写真：宝塚Today撮影`), g.place);
     assert.ok(html.includes(`href="${g.href}"`));
   }
   assert.ok(html.includes('rel="canonical" href="https://takarazuka-today.jp/photo"'));

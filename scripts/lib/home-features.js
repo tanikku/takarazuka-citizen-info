@@ -133,6 +133,13 @@ export const FIELD_REPORT_GALLERY = [
     place: "清荒神清澄寺",
     photos: ["/photos/kiyoshikojin-approach-20261003.webp", "/photos/kiyoshikojin-keidai-20261003.webp", "/photos/kiyoshikojin-keidai-green-20261003.webp"],
   },
+  // 2026-12-26 運営者の確認で公道から撮影したと分かった山門の2枚だけ（境内の写真は掲載停止のまま）
+  {
+    guide: "nakayamadera-guide",
+    place: "中山寺・山門",
+    note: "2026年12月26日の夕方、公道から山門を撮影しました。",
+    photos: ["/photos/nakayamadera-sanmon-dusk-20261226.webp", "/photos/nakayamadera-sanmon-wide-20261226.webp"],
+  },
 ];
 
 const OWN_PHOTO_STATEMENT = "宝塚Todayが現地で撮影";
