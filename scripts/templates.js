@@ -347,7 +347,7 @@ function findCategory(label) {
   return CATEGORIES.find((c) => c.label === label);
 }
 
-export function articlePage(article, siteUrl, giinList = [], articlesBySlug = new Map()) {
+export function articlePage(article, siteUrl, giinList = [], articlesBySlug = new Map(), { todayKey = null } = {}) {
   const findGiinName = (slug) => giinList.find((g) => g.slug === slug)?.name;
   // description は検索結果・OGP用の短い概要。未設定の記事は従来どおり summary を使う
   const metaDescription = article.description ?? article.summary;
@@ -505,7 +505,7 @@ ${article.relatedGuides.map((href) => recommendationCard(findRecommendation(href
 <h1>${escapeHtml(pageTitle)}</h1>
 <p class="article-meta">${escapeHtml(article.publishedAt)}${updatedAtHtml}</p>${productionNoteHtml(article)}${prNoticeBox(article)}${articleStatusBox(article)}${figureBeforePoints}
 ${aiEditorialBadge}
-${quickLinksHtml(article.quickLinks)}${keyPointsBox}${guideTalkHtml}
+${dateCardsHtml(article.dateCards, todayKey)}${quickLinksHtml(article.quickLinks)}${keyPointsBox}${guideTalkHtml}
 <p class="article-summary">${escapeHtml(article.summary)}</p>${figureAfterSummary}${sectionsHtml}
 ${comparisonTablesHtml}
 ${giinLinkBox}
@@ -2912,6 +2912,27 @@ ${c.note ? `<p class="contact-cards-note">${escapeHtml(c.note)}</p>` : ""}
 
 // 目的別の入口カード（guide.quickLinks を持つガイドだけ）。同じページ内の節へのリンクで、
 // 見出しと一覧の見た目は連絡先カードと共通。アイコンとラベルを併記し、色だけに頼らない
+// 記事冒頭の日付の早見カード（年末年始のごみ収集など）。日付は大きく、曜日・説明も文字で出す（色だけに頼らない）
+function dateCardsHtml(d, todayKey) {
+  if (!d) return "";
+  const links = (d.links ?? []).map((l) => `<a href="${escapeHtml(l.href)}">${escapeHtml(l.text)} →</a>`).join("\n");
+  const linksHtml = links ? `\n<div class="date-cards-links">\n${links}\n</div>` : "";
+  if (d.endedAfter && todayKey && todayKey > d.endedAfter) {
+    return `<section class="date-cards date-cards--ended" aria-labelledby="date-cards-title">
+<h2 id="date-cards-title">${icon("calendar")}${escapeHtml(d.heading)}</h2>
+<p class="date-cards-ended">${escapeHtml(d.endedText)}</p>${linksHtml}
+</section>
+`;
+  }
+  return `<section class="date-cards" aria-labelledby="date-cards-title">
+<h2 id="date-cards-title">${icon("calendar")}${escapeHtml(d.heading)}</h2>
+<ul class="date-cards-list">
+${d.cards.map((c) => `<li class="date-card"><span class="date-card-label">${escapeHtml(c.label)}</span><span class="date-card-date">${escapeHtml(c.date)}</span><span class="date-card-note">${escapeHtml(c.note)}</span></li>`).join("\n")}
+</ul>${(d.notes ?? []).length ? `\n<ul class="date-cards-notes">${d.notes.map((n) => `<li>${escapeHtml(n)}</li>`).join("")}</ul>` : ""}${linksHtml}
+</section>
+`;
+}
+
 function quickLinksHtml(q) {
   if (!q) return "";
   return `<nav class="contact-cards quick-links${q.links.length === 4 ? " quick-links--four" : ""}" aria-labelledby="quick-links-title">

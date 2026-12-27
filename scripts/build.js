@@ -614,7 +614,7 @@ function main() {
   // （validateArticles の参照先チェックと同じ集合を使う）
   const articlesBySlug = new Map(publishedArticles.map((a) => [a.slug, a]));
   for (const article of publishedArticles) {
-    writeFile(`articles/${article.slug}.html`, articlePage(article, SITE_URL, giinList, articlesBySlug));
+    writeFile(`articles/${article.slug}.html`, articlePage(article, SITE_URL, giinList, articlesBySlug, { todayKey }));
   }
 
   for (const section of categorySections) {

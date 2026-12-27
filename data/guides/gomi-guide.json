@@ -4,7 +4,7 @@
   "title": "宝塚市ゴミ出し完全ガイド",
   "cardSummary": "分別ルール・収集日・よくある質問をまとめました",
   "lead": "宝塚市のごみ出しを、市の公式情報をもとに整理したガイドです。燃やすごみ・プラスチック類・かん、びん・紙、布・ペットボトル・小型不燃ごみの6区分の早見表、電池やスプレー缶など迷いやすい品目の出し方、粗大ごみの申し込み、市で収集できないもの、収集日の確認方法をまとめています。",
-  "updatedAt": "2026-10-19",
+  "updatedAt": "2026-12-27",
   "changelog": [
     { "date": "2026-10-19", "note": "粗大ごみの戸別収集で、月曜日の収集を希望する場合などの申込期限（前の週の金曜日の正午まで）を追記" },
     { "date": "2026-10-14", "note": "6区分の早見表、迷いやすい品目、粗大ごみの申し込み・持ち込み、市で収集できないもの、問い合わせ先を追加し、収集日の確認方法とよくある質問を見直し" }
@@ -115,6 +115,7 @@
       "id": "calendar",
       "heading": "収集日の確認方法",
       "items": [
+        "年末年始は収集日が通常と異なります。2026年末〜2027年始の日程は<a href=\"/articles/nenmatsu-nenshi-2026-2027\">年末年始のごみ収集・休日診療などのまとめ</a>をご覧ください",
         "<a href=\"https://www.city.takarazuka.hyogo.jp/cleancenter/household_garbage/1007880/index.html\" target=\"_blank\" rel=\"noopener\">通年カレンダー（町名別索引）</a>：町名からお住まいの地区を選ぶと、その地区の年間の収集日を確認できます",
         "<a href=\"https://www.city.takarazuka.hyogo.jp/cleancenter/household_garbage/1010940.html\" target=\"_blank\" rel=\"noopener\">ごみ収集カレンダー</a>：市公式サイトのカレンダーの案内ページです",
         "<a href=\"https://www.city.takarazuka.hyogo.jp/cleancenter/household_garbage/1049789.html\" target=\"_blank\" rel=\"noopener\">ごみ分別アプリ「さんあ～る」</a>：カレンダーの表示と、収集日の通知を受け取れます",
@@ -171,6 +172,7 @@
     }
   ],
   "relatedLinks": [
+    { "href": "/articles/nenmatsu-nenshi-2026-2027", "label": "年末年始（2026年末〜2027年始）のごみ収集日を見る" },
     {
       "href": "/category/kurashi",
       "label": "行政・くらしの記事一覧を見る"

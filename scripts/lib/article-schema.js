@@ -163,7 +163,32 @@ const SECTION_ID_PATTERN = /^[a-z][a-z0-9-]{1,40}$/;
 const RESERVED_SECTION_IDS = new Set(["quick-links-title", "site-search-form"]);
 
 // 冒頭の目的別カード。ガイドの quickLinks と同じ形・同じ描画で、リンク先は同じ記事の節（sections[].id）だけ
-const ARTICLE_QUICK_LINK_ICONS = ["building", "newspaper", "user", "child", "ticket"];
+const ARTICLE_QUICK_LINK_ICONS = ["building", "newspaper", "user", "child", "ticket", "calendar", "alert", "shield"];
+// 冒頭の日付の早見カード（年末年始のごみ収集など）。日付を大きく見せ、サイト内の関連ページへのリンクを添える。
+// endedAfter の翌日以降は、カードの代わりに endedText を出す（ビルドした日で切り替える。案内そのものを消すのは手作業）
+function validateDateCards(d, errors) {
+  if (!d || typeof d !== "object" || Array.isArray(d)) return errors.push("dateCards はオブジェクトにしてください");
+  for (const k of Object.keys(d)) if (!["heading", "cards", "notes", "links", "endedAfter", "endedText"].includes(k)) errors.push(`dateCards に未知のキーがあります: ${k}`);
+  if (!isNonEmptyString(d.heading)) errors.push("dateCards.heading は空でない文字列にしてください");
+  if (!Array.isArray(d.cards) || d.cards.length < 1 || d.cards.length > 4) return errors.push("dateCards.cards は1〜4件にしてください");
+  d.cards.forEach((c, i) => {
+    validatePlainObject(c, ["label", "date", "note"], `dateCards.cards[${i}]`, errors);
+    for (const k of ["label", "date", "note"]) if (!isNonEmptyString(c?.[k])) errors.push(`dateCards.cards[${i}].${k} は空でない文字列にしてください`);
+  });
+  if (d.notes !== undefined && (!Array.isArray(d.notes) || !d.notes.every(isNonEmptyString))) errors.push("dateCards.notes は文字列の配列にしてください");
+  if (d.links !== undefined) {
+    if (!Array.isArray(d.links)) errors.push("dateCards.links は配列にしてください");
+    else d.links.forEach((l, i) => {
+      validatePlainObject(l, ["href", "text"], `dateCards.links[${i}]`, errors);
+      if (typeof l?.href !== "string" || !/^\/[a-z0-9\-/#]*$/.test(l.href)) errors.push(`dateCards.links[${i}].href はサイト内の絶対パスにしてください`);
+      if (!isNonEmptyString(l?.text)) errors.push(`dateCards.links[${i}].text は空でない文字列にしてください`);
+    });
+  }
+  if ((d.endedAfter === undefined) !== (d.endedText === undefined)) errors.push("dateCards の endedAfter と endedText は両方そろえてください");
+  if (d.endedAfter !== undefined && !isValidDateString(d.endedAfter)) errors.push("dateCards.endedAfter は YYYY-MM-DD の日付にしてください");
+  if (d.endedText !== undefined && !isNonEmptyString(d.endedText)) errors.push("dateCards.endedText は空でない文字列にしてください");
+}
+
 function validateArticleQuickLinks(q, sections, errors) {
   if (!q || typeof q !== "object" || Array.isArray(q)) return errors.push("quickLinks はオブジェクトにしてください");
   for (const k of Object.keys(q)) if (k !== "heading" && k !== "links") errors.push(`quickLinks に未知のキーがあります: ${k}`);
@@ -403,6 +428,7 @@ export function validateArticle(article, context = {}) {
 
   if (article.sections !== undefined) validateSections(article.sections, errors, publishedSlugs);
   if (article.quickLinks !== undefined) validateArticleQuickLinks(article.quickLinks, article.sections, errors);
+  if (article.dateCards !== undefined) validateDateCards(article.dateCards, errors);
   if (article.relatedArticles !== undefined) validateRelatedArticles(article.relatedArticles, article, publishedSlugs, errors);
   if (article.sources !== undefined) validateSources(article.sources, article, errors);
   if (article.comparisonTables !== undefined) validateComparisonTables(article.comparisonTables, errors);

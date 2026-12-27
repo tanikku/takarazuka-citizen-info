@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { escapeHtml } from "../templates.js";
+import { areaNenmatsuNoteHtml } from "./nenmatsu-gomi.js";
 
 export const MASTER_FILE = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..", "data", "area-master", "takarazuka.json");
 
@@ -112,7 +113,7 @@ function populationCell(u) {
 
 // 町名ページの本文（パンくず・見出しは呼び出し側）。icon/section は build-area.js のものを受け取る
 // populationHistoryHtml：世帯数・人口の推移（試作。対象の町だけ。ほかの町は空文字で従来と同一）
-export function townSectionsHtml(master, town, { section, detailCards = "", mapLinksHtml = "", populationHistoryHtml = "", schoolsHtml = "" }) {
+export function townSectionsHtml(master, town, { section, detailCards = "", mapLinksHtml = "", populationHistoryHtml = "", schoolsHtml = "", todayKey = null }) {
   const f = townFacts(master, town);
   const src = master.sources;
   const parts = [];
@@ -131,8 +132,12 @@ export function townSectionsHtml(master, town, { section, detailCards = "", mapL
 
   if (f.garbage.length > 0) {
     // 通常の収集日を先に、一部の集積場所だけが対象の「コンテナ収集箇所」を後に並べる
-    const blocks = [...f.garbage.filter((g) => !g.container), ...f.garbage.filter((g) => g.container)].map((g) => {
-      const heading = g.container ? `${displayLabel(g.label)}のコンテナ収集箇所（市の案内による区分）` : displayLabel(g.label);
+    const ordered = [...f.garbage.filter((g) => !g.container), ...f.garbage.filter((g) => g.container)];
+    const headingOf = (g) => (g.container ? `${displayLabel(g.label)}のコンテナ収集箇所（市の案内による区分）` : displayLabel(g.label));
+    // 年末年始の特別日程（共通の案内）。通常の収集日の表とは分けて、表の前に出す
+    const nenmatsuHtml = areaNenmatsuNoteHtml(ordered.map((g) => ({ heading: headingOf(g), schedule: g.schedule })), todayKey, escapeHtml);
+    const blocks = ordered.map((g) => {
+      const heading = headingOf(g);
       return `<div class="rule-card"><strong>${escapeHtml(heading)}</strong>${g.unitsHere.length < g.units.length || g.units.length > 1 ? `<br>対象：${escapeHtml(g.units.join("・"))}` : ""}</div>
 ${table(["ごみの種類", "収集日"], g.schedule.map((s) => [s.type, s.days]))}
 <p>月ごとの収集日：${ext(g.url, `ごみの日カレンダー（${heading}）`)}</p>`;
@@ -144,7 +149,7 @@ ${table(["ごみの種類", "収集日"], g.schedule.map((s) => [s.type, s.days]
         "garbage",
         "calendar",
         "ごみの収集日",
-        `${hasContainer ? `<div class="note-box">この町には、市が「コンテナ収集箇所」として別の収集日を案内している場所があります。お住まいの集積場所がどちらに当たるかは、宝塚市クリーンセンターの案内でご確認ください。</div>\n` : ""}${blocks.join("\n")}
+        `${nenmatsuHtml}${hasContainer ? `<div class="note-box">この町には、市が「コンテナ収集箇所」として別の収集日を案内している場所があります。お住まいの集積場所がどちらに当たるかは、宝塚市クリーンセンターの案内でご確認ください。</div>\n` : ""}${blocks.join("\n")}
 ${missing.length ? `<p>${escapeHtml(missing.join("・"))}は、市のごみカレンダーで町名を確認できませんでした。</p>\n` : ""}<p class="source-note">出典：${ext(src.garbage.url, src.garbage.name)}（${escapeHtml(src.garbage.fiscalYear ?? "")}年度、${escapeHtml(jpDate(src.garbage.retrievedAt))}確認）</p>`,
       ),
     );

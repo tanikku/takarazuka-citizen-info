@@ -10,6 +10,7 @@ import { loadMapPoints, townMapLinksHtml, rankingMapCell, rankingMapNote } from 
 
 // 周辺地図リンク（地理院地図・外部サイト）。点は全件照合済みの町丁目だけ（data/area-master/map-points.json）
 const MAP_POINTS = loadMapPoints();
+import { jstDateKey } from "./lib/home-news.js";
 import { loadMaster, publishedTowns, townPath, townSectionsHtml, townDescription, indexTableHtml, indexIntro, jpDate, jpMonthEnd, table as areaTable } from "./lib/area-master.js";
 import { loadHistory, validateHistory, populationHistoryHtml } from "./lib/area-history.js";
 import { loadSchoolDistrict, townSchoolsHtml, gakkuIndexBody, GAKKU_PATH, s2Publication, s2Dates, townSchoolsLastmod } from "./lib/school-district.js";
@@ -401,7 +402,7 @@ function townPage(master, town, detailAreas, noindex = false, sd = null) {
 <p class="lead">${escapeHtml(description)}</p>
 <p class="updated-at">データ確認日：${escapeHtml(jpDate(master.generatedAt))}</p>
 <div class="disclosure-box">${escapeHtml(DATA_POLICY)}</div>
-${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, schoolsHtml: sd ? townSchoolsHtml(sd, town) : "", populationHistoryHtml: populationHistoryHtml(HISTORY, town, { section, table: areaTable, currentAsOf: master.sources.population.asOf }), mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
+${detailAreas.length ? `<p class="area-link-guide">${escapeHtml(detailAreas.map((a) => a.name).join("・"))}には、投票所・子育て施設・AEDなども載せた<a href="#detail">先行版の詳しいまちカルテ</a>があります。</p>\n` : ""}${townSectionsHtml(master, town, { section, todayKey: jstDateKey(new Date()), schoolsHtml: sd ? townSchoolsHtml(sd, town) : "", populationHistoryHtml: populationHistoryHtml(HISTORY, town, { section, table: areaTable, currentAsOf: master.sources.population.asOf }), mapLinksHtml: townMapLinksHtml(MAP_POINTS, town), detailCards: detailAreas.length ? `<p>${escapeHtml(detailAreas.map((a) => a.name).join("・"))}は、このページの内容（世帯数・人口、ごみの収集日、町内の公園・避難所）に加えて、投票所・子育て施設・AED・ハザードマップなども1ページにまとめた先行版のページがあります。内容の確認日はページごとに異なります。</p>\n${detailAreas.map(areaCard).join("\n")}` : "" })}
 ${closingNote()}
 <section class="guide-section">
 <h2>${icon("newspaper")}関連リンク</h2>

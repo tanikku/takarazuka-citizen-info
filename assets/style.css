@@ -5153,6 +5153,22 @@ html[data-theme="dark"] .sk-way b { color: #9cc3ff; }
   .sk-cbanner__arrow { display: none; }
 }
 
+/* 記事冒頭の日付の早見カード（2026-12-27、年末年始のごみ収集）。日付を大きく、曜日・説明は文字で出す */
+.date-cards { margin: 1rem 0 1.25rem; padding: 1rem; border: 1px solid var(--border-color, #e3e3e3); border-radius: 12px; background: var(--card-bg, #fff); }
+.date-cards h2 { display: flex; align-items: center; gap: 0.4rem; margin: 0 0 0.75rem; font-size: 1.05rem; }
+.date-cards-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.6rem; }
+.date-card { display: flex; flex-direction: column; gap: 0.2rem; padding: 0.75rem 0.9rem; border-radius: 10px; background: #f4f6fa; border-left: 5px solid #1f3a5f; }
+.date-card-label { font-size: 0.9rem; font-weight: 700; color: #1f3a5f; }
+.date-card-date { font-size: 1.6rem; font-weight: 800; line-height: 1.25; color: #1d1d1d; }
+.date-card-note { font-size: 0.85rem; color: #555; }
+.date-cards-notes { margin: 0.75rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
+.date-cards-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.75rem; font-size: 0.95rem; }
+.date-cards-ended { margin: 0; font-weight: 700; }
+[data-theme="dark"] .date-card { background: #20262f; }
+[data-theme="dark"] .date-card-date { color: #f2f2f2; }
+[data-theme="dark"] .date-card-label { color: #9fc3ff; }
+[data-theme="dark"] .date-card-note { color: #c9c9c9; }
+
 /* ===== 「宝塚の実力」第3回以降の読みやすさ（2026-11-14）=====
    第1・2弾の表示は変えない：次のルールは、第3回以降のページの枠（.jf--phrase）と、データで指定した部品（labels:top・phrase・compact）だけに効く。
    文字を小さくして詰め込まず、改行の位置（文節）と、項目名・表の置き方で読みやすくする。 */
