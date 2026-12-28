@@ -127,6 +127,7 @@
     { "q": "予防接種の予診票をなくしてしまった場合は？", "a": "健康センターや窓口サービス課、各サービスセンター・ステーションで再度入手できます。詳細は<a href=\"https://www.city.takarazuka.hyogo.jp/kyoiku/kodomokenko/1000103/1000535.html\" target=\"_blank\" rel=\"noopener\">こどもの予防接種について</a>をご確認ください。" }
   ],
   "relatedLinks": [
+    { "href": "/category/kyoiku/school-lunch-guide", "label": "宝塚市の学校給食ガイド（給食費・就学援助・アレルギー）を見る" },
     { "href": "/category/kosodate/boshitecho-guide", "label": "母子健康手帳・妊娠届ガイドを見る" },
     { "href": "/category/kosodate", "label": "子育ての記事一覧を見る" },
     { "href": "/articles/ikuseikai-nyusho-shinsei-r9", "label": "学童保育（地域児童育成会）の令和9年度入所申請を見る" },

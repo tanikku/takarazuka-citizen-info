@@ -79,6 +79,7 @@
     { "q": "学校の年間行事予定はどこで確認できますか？", "a": "各校が配布する年間行事予定表や学校からの案内でご確認ください。行事の有無や時期は学校・年度によって異なります。" }
   ],
   "relatedLinks": [
+    { "href": "/category/kyoiku/school-lunch-guide", "label": "宝塚市の学校給食ガイド（給食費・就学援助・アレルギー）を見る" },
     { "href": "/category/kurashi/school-admission-guide", "label": "学区・高校受験ガイドを見る" },
     { "href": "/category/kyoiku/suisougaku-guide", "label": "吹奏楽コンクールガイドを見る" },
     { "href": "/category/kyoiku/open-school-guide", "label": "オープンスクールガイドを見る" },
