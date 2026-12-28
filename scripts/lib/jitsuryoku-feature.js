@@ -12,6 +12,7 @@ const POSES = {
   "madoka-point": { file: "takara-madoka-point.webp", w: 225, h: 380 },
   "wan-cheer": { file: "takara-wan-cheer.webp", w: 320, h: 380 },
   "wan-board": { file: "takara-wan-board.webp", w: 292, h: 380 },
+  "wan-think": { file: "takara-wan-think.webp", w: 286, h: 380 },
 };
 export const FEATURE_POSE_FILES = Object.values(POSES).map((p) => p.file);
 

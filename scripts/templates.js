@@ -2878,6 +2878,8 @@ function guideItemHtml(item, opts) {
   if (typeof item === "string") return `<div class="rule-card">${item}</div>`;
   if (item.table) return guideTableHtml(item.table, opts);
   if (item.subheading) return `<h3 class="guide-subheading">${escapeHtml(item.subheading)}</h3>`;
+  // まどか・たからワンの会話（宝塚クイズなど）。連載と同じ say の部品で描く
+  if (item.talk) return `<div class="guide-talk">${renderBlocks(item.talk)}</div>`;
   return photoFigureHtml(item.photo);
 }
 

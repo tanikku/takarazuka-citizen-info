@@ -5,6 +5,7 @@
 //   既存ガイドの文字列項目・小見出し・写真の書き方には手を入れない。
 // - 表は任意HTMLを持てない構造化データなので、ここで形を厳格に確かめる。
 import { validateGuideTable } from "./table.js";
+import { validateBlocks } from "./series-blocks.js";
 
 const CONTACT_CARD_ICONS = ["alert", "shield", "bell"];
 
@@ -47,8 +48,16 @@ export function validateGuide(guide) {
   if (guide?.visual !== undefined && typeof guide.visual !== "boolean") errors.push("visual は true / false にしてください");
   (guide?.sections ?? []).forEach((section, i) => {
     (section?.items ?? []).forEach((item, j) => {
-      if (!item || typeof item !== "object" || !("table" in item)) return;
+      if (!item || typeof item !== "object") return;
       const at = `sections[${i}].items[${j}]`;
+      // 会話（talk）は、まどか・たからワンの吹き出し（say）だけを並べる
+      if ("talk" in item) {
+        if (Object.keys(item).length !== 1) errors.push(`${at} に talk 以外のキーがあります`);
+        if (!Array.isArray(item.talk) || item.talk.length === 0 || !item.talk.every((b) => b?.t === "say")) errors.push(`${at}.talk は say の吹き出しを1件以上並べてください`);
+        else errors.push(...validateBlocks(item.talk, `${at}.talk`));
+        return;
+      }
+      if (!("table" in item)) return;
       const extraKeys = Object.keys(item).filter((k) => k !== "table");
       if (extraKeys.length > 0) errors.push(`${at} に table 以外のキーがあります: ${extraKeys.join(", ")}`);
       validateGuideTable(item.table, `${at}.table`, errors);
