@@ -24,14 +24,17 @@ function validateContactCards(c, errors) {
   });
 }
 
-const QUICK_LINK_ICONS = ["building", "newspaper", "user", "child", "ticket"];
+const QUICK_LINK_ICONS = ["building", "newspaper", "user", "child", "ticket", "temple", "clock", "calendar", "book", "sun", "alert"];
 
-// 任意の quickLinks（冒頭の目的別カード）。リンク先は同じページの節（sections[].id）だけ
+// 任意の quickLinks（冒頭の目的別カード）。リンク先は同じページの節（sections[].id）だけ。
+// 通常は3件まで。季節の総合ガイドなど、探す入口が多いページだけ many: true で8件まで使える（5件以上はスマホで2列に並ぶ）
 function validateQuickLinks(q, sectionIds, errors) {
   if (q === undefined) return;
   if (!q || typeof q !== "object" || Array.isArray(q)) return errors.push("quickLinks はオブジェクトにしてください");
   if (typeof q.heading !== "string" || !q.heading.trim()) errors.push("quickLinks.heading は空でない文字列にしてください");
-  if (!Array.isArray(q.links) || q.links.length < 1 || q.links.length > 3) return errors.push("quickLinks.links は1〜3件にしてください");
+  if (q.many !== undefined && q.many !== true) errors.push("quickLinks.many は true だけを指定できます");
+  const max = q.many === true ? 8 : 3;
+  if (!Array.isArray(q.links) || q.links.length < 1 || q.links.length > max) return errors.push(`quickLinks.links は1〜${max}件にしてください`);
   q.links.forEach((l, i) => {
     for (const k of ["tag", "title", "desc"]) {
       if (typeof l?.[k] !== "string" || !l[k].trim()) errors.push(`quickLinks.links[${i}].${k} は空でない文字列にしてください`);

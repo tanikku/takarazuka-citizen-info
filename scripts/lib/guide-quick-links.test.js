@@ -35,6 +35,9 @@ test("quickLinks は1〜3件、全項目が空でない文字列で、icon は�
   assert.deepEqual(validateGuide(guide({ quickLinks: { heading: "見出し", links: [LINK] } })).errors, []);
   assert.ok(validateGuide(guide({ quickLinks: { heading: "見出し", links: [] } })).errors.length > 0);
   assert.ok(validateGuide(guide({ quickLinks: { heading: "見出し", links: [LINK, LINK, LINK, LINK] } })).errors.length > 0);
+  // 季節の総合ガイドなど、many: true を指定したときだけ8件まで（9件はエラー）
+  assert.deepEqual(validateGuide(guide({ quickLinks: { heading: "見出し", many: true, links: Array(8).fill(LINK) } })).errors, []);
+  assert.ok(validateGuide(guide({ quickLinks: { heading: "見出し", many: true, links: Array(9).fill(LINK) } })).errors.length > 0);
   assert.ok(validateGuide(guide({ quickLinks: { heading: "見出し", links: [{ ...LINK, title: "" }] } })).errors.length > 0);
   assert.ok(validateGuide(guide({ quickLinks: { heading: "見出し", links: [{ ...LINK, icon: "nothing" }] } })).errors.length > 0);
   assert.ok(validateGuide(guide({ quickLinks: { heading: "見出し", links: [{ ...LINK, href: "#missing" }] } })).errors.length > 0);

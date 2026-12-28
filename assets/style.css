@@ -5169,6 +5169,15 @@ html[data-theme="dark"] .sk-way b { color: #9cc3ff; }
 [data-theme="dark"] .date-card-label { color: #9fc3ff; }
 [data-theme="dark"] .date-card-note { color: #c9c9c9; }
 
+/* 冒頭の目的別カードが5件以上（季節の総合ガイドなど）のときは、スマホで2列・PCで4列に並べる（2026-12-28） */
+.quick-links--many .contact-cards-list { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 768px) { .quick-links--many .contact-cards-list { grid-template-columns: repeat(4, 1fr); } }
+.quick-links--many .quick-link { padding: 10px; gap: 8px; }
+@media (max-width: 767px) {
+  .quick-links--many .quick-link-desc { display: none; }
+  .quick-links--many .quick-link-title { font-size: 0.95rem; }
+}
+
 /* ===== 「宝塚の実力」第3回以降の読みやすさ（2026-11-14）=====
    第1・2弾の表示は変えない：次のルールは、第3回以降のページの枠（.jf--phrase）と、データで指定した部品（labels:top・phrase・compact）だけに効く。
    文字を小さくして詰め込まず、改行の位置（文節）と、項目名・表の置き方で読みやすくする。 */

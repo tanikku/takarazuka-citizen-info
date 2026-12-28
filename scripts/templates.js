@@ -1385,7 +1385,7 @@ const ODEKAKE_GUIDE_CARDS = [
   { href: "/category/kanko/takarazuka-kita-sa-guide", photo: "/photos/takarazuka-kita-sa-entrance-20261103-1200x630.webp", label: "宝塚北サービスエリアガイド", sub: "西日本最大級SA。一般道からの利用方法も" },
   { href: "/category/kanko/haisen-hiking-guide", photo: null, label: "武田尾廃線ハイキングガイド", sub: "トンネルと鉄橋を歩く人気コース" },
   { href: "/category/kanko/tezuka-museum-guide", photo: "/photos/tezuka-museum-tower-20261103-1200x630.webp", label: "手塚治虫記念館ガイド", sub: "アクセス・入館案内・館内のみどころ" },
-  { href: "/category/kanko/hatsumode-guide", photo: "/photos/nakayamadera-sanmon-dusk-20261226-1200x630.webp", label: "宝塚の初詣ガイド2027", sub: "中山寺・清荒神の交通規制・受付時間" },
+  { href: "/category/kanko/hatsumode-guide", photo: "/photos/nakayamadera-sanmon-dusk-20261226-1200x630.webp", label: "宝塚のお正月ガイド2027", sub: "初詣・交通規制・元日営業・正月イベント" },
   { href: "/category/kanko/nakayamadera-guide", photo: "/photos/nakayamadera-sanmon-dusk-20261226-1200x630.webp", label: "中山寺ガイド", sub: "安産祈願・戌の日・アクセス" },
   { href: "/category/kanko/kiyoshikojin-guide", photo: "/photos/kiyoshikojin-gate-20261003-1200x630.webp", label: "清荒神清澄寺ガイド", sub: "境内案内・参道商店街・アクセス" },
   { href: "/category/kanko/takedao-onsen-guide", photo: "/photos/takedao-tsuribashi-gorge-20261103-1200x630.webp", label: "武田尾温泉ガイド", sub: "武庫川渓谷の秘湯。日帰り入浴・足湯" },
@@ -2937,7 +2937,7 @@ ${d.cards.map((c) => `<li class="date-card"><span class="date-card-label">${esca
 
 function quickLinksHtml(q) {
   if (!q) return "";
-  return `<nav class="contact-cards quick-links${q.links.length === 4 ? " quick-links--four" : ""}" aria-labelledby="quick-links-title">
+  return `<nav class="contact-cards quick-links${q.links.length === 4 ? " quick-links--four" : ""}${q.links.length > 4 ? " quick-links--many" : ""}" aria-labelledby="quick-links-title">
 <h2 id="quick-links-title">${icon("search")}${escapeHtml(q.heading)}</h2>
 <ul class="contact-cards-list">
 ${q.links
