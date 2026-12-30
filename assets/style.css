@@ -5178,6 +5178,67 @@ html[data-theme="dark"] .sk-way b { color: #9cc3ff; }
   .quick-links--many .quick-link-title { font-size: 0.95rem; }
 }
 
+/* ガイド冒頭の見出し画像（heroPhoto）と、8件の入口カードの矢印（直前の文字と一緒に折り返す） */
+.guide-hero-photo--visual { max-width: 690px; margin-left: auto; margin-right: auto; }
+.quick-links--many .quick-link-title::after { content: "\00a0↓"; }
+
+/* ガイドのカード（お正月ガイドなど）。種類はアイコンと文字のタグで示す */
+.info-cards { list-style: none; margin: 0.75rem 0 1rem; padding: 0; display: grid; grid-template-columns: 1fr; gap: 0.6rem; }
+@media (min-width: 640px) { .info-cards { grid-template-columns: repeat(2, 1fr); } }
+.info-card { text-align: left; display: flex; flex-direction: column; gap: 0.25rem; padding: 0.8rem 0.95rem; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); border-top: 4px solid #b0122c; }
+.info-card p { margin: 0; }
+.info-card-tag { display: inline-flex; align-items: center; gap: 0.3rem; align-self: flex-start; padding: 0.1rem 0.55rem 0.1rem 0.35rem; border-radius: 999px; background: #fdf0e6; color: #8a1023; font-size: 0.8rem; font-weight: 700; }
+.info-card-tag .icon { width: 16px; height: 16px; }
+.info-card-title { font-size: 1.05rem; font-weight: 800; line-height: 1.4; }
+.info-card-meta { font-size: 0.95rem; font-weight: 700; color: #1f3a5f; }
+.info-card-text { font-size: 0.88rem; color: var(--text-sub); line-height: 1.6; }
+.info-card-link { margin-top: auto; padding-top: 0.3rem; font-size: 0.9rem; font-weight: 700; }
+.info-cards--highlight { grid-template-columns: 1fr; }
+.info-cards--highlight .info-card { border: 2px solid #c9a03f; border-top-width: 6px; background: #fffaf0; }
+.info-cards--highlight .info-card-title { font-size: 1.25rem; }
+.info-cards--highlight .info-card-meta { font-size: 1.15rem; color: #8a1023; }
+.info-cards--date .info-card { border-top-color: #1f3a5f; }
+.info-cards--event .info-card { border-top-color: #c9a03f; background: #fffdf8; }
+html[data-theme="dark"] .info-cards--event .info-card { background: var(--surface); }
+.info-cards--date .info-card-meta { font-size: 1.1rem; color: #1d1d1d; }
+html[data-theme="dark"] .info-card-tag { background: #3a2226; color: #ffb3bd; }
+html[data-theme="dark"] .info-card-meta { color: #9fc3ff; }
+html[data-theme="dark"] .info-cards--highlight .info-card { background: #2a2419; }
+html[data-theme="dark"] .info-cards--highlight .info-card-meta { color: #ffb3bd; }
+html[data-theme="dark"] .info-cards--date .info-card-meta { color: #f2f2f2; }
+
+/* 営業カレンダー。状態は色に加えて記号（○×△？）と文字で示す */
+.guide-calendar { margin: 0.75rem 0 1rem; }
+.guide-calendar-hint { margin: 0 0 0.35rem; font-size: 0.8rem; color: var(--text-sub); }
+@media (min-width: 640px) { .guide-calendar-hint { display: none; } }
+.guide-calendar-table tbody th { position: sticky; left: 0; z-index: 1; }
+.guide-calendar-table caption { position: sticky; left: 0; }
+
+.guide-calendar-legend { list-style: none; margin: 0 0 0.5rem; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem 0.9rem; font-size: 0.85rem; }
+.guide-calendar-legend li { display: inline-flex; align-items: center; gap: 0.3rem; }
+.guide-calendar-legend .cal-mark { display: inline-flex; justify-content: center; align-items: center; width: 1.5em; height: 1.5em; border-radius: 4px; font-weight: 800; }
+.guide-calendar-table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 0.82rem; }
+.guide-calendar-table caption { text-align: left; font-weight: 700; padding: 0 0 0.4rem; }
+.guide-calendar-table th, .guide-calendar-table td { border: 1px solid var(--border); padding: 0.35rem 0.3rem; text-align: center; vertical-align: middle; }
+.guide-calendar-table thead th { background: #8a1023; color: #fff; white-space: nowrap; }
+.guide-calendar-table tbody th { text-align: left; font-weight: 700; background: var(--surface); min-width: 8.5em; }
+.guide-calendar-table td .cal-mark { display: block; font-size: 1.1rem; font-weight: 800; line-height: 1.2; }
+.guide-calendar-table td .cal-state { display: block; font-size: 0.72rem; font-weight: 700; }
+.guide-calendar-table td .cal-time { display: block; font-size: 0.75rem; }
+.cal-open { background: #e3f4e6; color: #145a24; }
+.cal-closed { background: #ececec; color: #444; }
+.cal-partial { background: #fff2cc; color: #6b4b00; }
+.cal-unknown { background: #fff; color: #5a3d8a; }
+.guide-calendar-legend .cal-unknown .cal-mark, .guide-calendar-legend li.cal-unknown .cal-mark { border: 1px dashed #5a3d8a; }
+.guide-calendar-legend li { background: none; }
+.guide-calendar-legend li.cal-open .cal-mark { background: #e3f4e6; }
+.guide-calendar-legend li.cal-closed .cal-mark { background: #ececec; }
+.guide-calendar-legend li.cal-partial .cal-mark { background: #fff2cc; }
+html[data-theme="dark"] .cal-open { background: #1d3a24; color: #b9f0c4; }
+html[data-theme="dark"] .cal-closed { background: #2c2c2c; color: #cfcfcf; }
+html[data-theme="dark"] .cal-partial { background: #3d3418; color: #ffe39a; }
+html[data-theme="dark"] .cal-unknown { background: #1d1d1d; color: #d2bcff; }
+
 /* ===== 「宝塚の実力」第3回以降の読みやすさ（2026-11-14）=====
    第1・2弾の表示は変えない：次のルールは、第3回以降のページの枠（.jf--phrase）と、データで指定した部品（labels:top・phrase・compact）だけに効く。
    文字を小さくして詰め込まず、改行の位置（文節）と、項目名・表の置き方で読みやすくする。 */

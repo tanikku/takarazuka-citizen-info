@@ -44,8 +44,54 @@ function validateQuickLinks(q, sectionIds, errors) {
   });
 }
 
+const CARD_KINDS = ["spot", "event", "date", "highlight"];
+const CARD_ICONS = [...QUICK_LINK_ICONS, "jiin", "music", "food", "bell", "camera"];
+const CALENDAR_STATES = ["open", "closed", "partial", "unknown"];
+const nonEmpty = (v) => typeof v === "string" && v.trim() !== "";
+
+// カード（{ cards }）。文字はプレーンテキスト、リンクは同じページの節（#id）・サイト内（/）・https だけ
+function validateCards(c, at, sectionIds, errors) {
+  if (!c || typeof c !== "object" || Array.isArray(c)) return errors.push(`${at}.cards はオブジェクトにしてください`);
+  const extra = Object.keys(c).filter((k) => !["kind", "items"].includes(k));
+  if (extra.length) errors.push(`${at}.cards に未知のキーがあります: ${extra.join(", ")}`);
+  if (!CARD_KINDS.includes(c.kind)) errors.push(`${at}.cards.kind は ${CARD_KINDS.join(" / ")} のいずれかにしてください`);
+  if (!Array.isArray(c.items) || c.items.length < 1 || c.items.length > 12) return errors.push(`${at}.cards.items は1〜12件にしてください`);
+  c.items.forEach((it, i) => {
+    const p = `${at}.cards.items[${i}]`;
+    const unknown = Object.keys(it ?? {}).filter((k) => !["icon", "tag", "title", "meta", "text", "link"].includes(k));
+    if (unknown.length) errors.push(`${p} に未知のキーがあります: ${unknown.join(", ")}`);
+    for (const k of ["tag", "title", "text"]) if (!nonEmpty(it?.[k])) errors.push(`${p}.${k} は空でない文字列にしてください`);
+    if (it?.meta !== undefined && !nonEmpty(it.meta)) errors.push(`${p}.meta は空でない文字列にしてください`);
+    if (!CARD_ICONS.includes(it?.icon)) errors.push(`${p}.icon は ${CARD_ICONS.join(" / ")} のいずれかにしてください`);
+    if (it?.link !== undefined) {
+      const l = it.link;
+      if (!nonEmpty(l?.text) || !nonEmpty(l?.href)) errors.push(`${p}.link は text と href を持たせてください`);
+      else if (l.href.startsWith("#") ? !sectionIds.has(l.href.slice(1)) : !(l.href.startsWith("/") || l.href.startsWith("https://"))) errors.push(`${p}.link.href は同じページの節（#id）・サイト内（/）・https にしてください`);
+    }
+  });
+}
+
+// 営業カレンダー（{ calendar }）。列は日付、各セルは状態（記号で表示）と任意の時間
+function validateCalendar(c, at, errors) {
+  if (!c || typeof c !== "object" || Array.isArray(c)) return errors.push(`${at}.calendar はオブジェクトにしてください`);
+  if (!nonEmpty(c.caption) || !nonEmpty(c.nameHeader)) errors.push(`${at}.calendar は caption と nameHeader を持たせてください`);
+  if (!Array.isArray(c.days) || c.days.length < 1 || c.days.length > 7 || !c.days.every(nonEmpty)) return errors.push(`${at}.calendar.days は1〜7件の文字列にしてください`);
+  if (!Array.isArray(c.rows) || c.rows.length < 1) return errors.push(`${at}.calendar.rows は1件以上にしてください`);
+  c.rows.forEach((r, i) => {
+    const p = `${at}.calendar.rows[${i}]`;
+    if (!nonEmpty(r?.name)) errors.push(`${p}.name は空でない文字列にしてください`);
+    if (!Array.isArray(r?.cells) || r.cells.length !== c.days.length) return errors.push(`${p}.cells は days と同じ ${c.days.length} 件にしてください`);
+    r.cells.forEach((cell, j) => {
+      if (!CALENDAR_STATES.includes(cell?.s)) errors.push(`${p}.cells[${j}].s は ${CALENDAR_STATES.join(" / ")} のいずれかにしてください`);
+      if (cell?.t !== undefined && !nonEmpty(cell.t)) errors.push(`${p}.cells[${j}].t は空でない文字列にしてください`);
+    });
+  });
+}
+
 export function validateGuide(guide) {
   const errors = [];
+  if (guide?.heroPhoto !== undefined && (!nonEmpty(guide.heroPhoto?.src) || !guide.heroPhoto.src.startsWith("/photos/") || !nonEmpty(guide.heroPhoto?.alt))) errors.push("heroPhoto は /photos/ の src と alt を持たせてください");
+  const sectionIdSet = new Set((guide?.sections ?? []).map((s) => s?.id));
   validateContactCards(guide?.contactCards, errors);
   validateQuickLinks(guide?.quickLinks, new Set((guide?.sections ?? []).map((s) => s?.id)), errors);
   if (guide?.visual !== undefined && typeof guide.visual !== "boolean") errors.push("visual は true / false にしてください");
@@ -58,6 +104,12 @@ export function validateGuide(guide) {
         if (Object.keys(item).length !== 1) errors.push(`${at} に talk 以外のキーがあります`);
         if (!Array.isArray(item.talk) || item.talk.length === 0 || !item.talk.every((b) => b?.t === "say")) errors.push(`${at}.talk は say の吹き出しを1件以上並べてください`);
         else errors.push(...validateBlocks(item.talk, `${at}.talk`));
+        return;
+      }
+      if ("cards" in item || "calendar" in item) {
+        if (Object.keys(item).length !== 1) errors.push(`${at} に cards / calendar 以外のキーがあります`);
+        if ("cards" in item) validateCards(item.cards, at, sectionIdSet, errors);
+        else validateCalendar(item.calendar, at, errors);
         return;
       }
       if (!("table" in item)) return;

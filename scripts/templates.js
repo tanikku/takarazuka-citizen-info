@@ -93,6 +93,9 @@ const ICON_PATHS = {
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/>',
   temple: '<path d="M3 8 Q12 4 21 8"/><line x1="3" y1="8" x2="3" y2="9.5"/><line x1="21" y1="8" x2="21" y2="9.5"/><line x1="4.5" y1="11" x2="19.5" y2="11"/><line x1="7" y1="11" x2="7" y2="21"/><line x1="17" y1="11" x2="17" y2="21"/>',
   search: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/>',
+  jiin: '<path d="M2.5 10.5 Q12 4 21.5 10.5"/><line x1="12" y1="3.5" x2="12" y2="6"/><rect x="5.5" y="10.5" width="13" height="9"/><line x1="3" y1="20.5" x2="21" y2="20.5"/><rect x="10" y="14" width="4" height="6"/>',
+  music: '<path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  food: '<path d="M4 13h16a8 8 0 0 1-16 0z"/><line x1="3" y1="20.5" x2="21" y2="20.5"/><path d="M9 9c0-2 1.5-2 1.5-4M13.5 9c0-2 1.5-2 1.5-4"/>',
 };
 
 export function icon(name) {
@@ -2880,7 +2883,64 @@ function guideItemHtml(item, opts) {
   if (item.subheading) return `<h3 class="guide-subheading">${escapeHtml(item.subheading)}</h3>`;
   // まどか・たからワンの会話（宝塚クイズなど）。連載と同じ say の部品で描く
   if (item.talk) return `<div class="guide-talk">${renderBlocks(item.talk)}</div>`;
+  if (item.cards) return guideCardsHtml(item.cards);
+  if (item.calendar) return guideCalendarHtml(item.calendar);
   return photoFigureHtml(item.photo);
+}
+
+// ガイドのカード（スポット・イベント・施設の日付・目立たせたい案内）。文字はすべてエスケープし、
+// 種類はアイコンと文字のタグで示す（色だけに頼らない）。外部リンクは別タブで開く
+function guideCardsHtml(c) {
+  const linkHtml = (l) => {
+    if (!l) return "";
+    const ext = l.href.startsWith("https://") ? ' target="_blank" rel="noopener"' : "";
+    return `<a class="info-card-link" href="${escapeHtml(l.href)}"${ext}>${escapeHtml(l.text)} →</a>`;
+  };
+  return `<ul class="info-cards info-cards--${escapeHtml(c.kind)}">
+${c.items
+  .map(
+    (it) => `<li class="info-card">
+<p class="info-card-tag">${icon(it.icon)}${escapeHtml(it.tag)}</p>
+<p class="info-card-title">${escapeHtml(it.title)}</p>${it.meta ? `\n<p class="info-card-meta">${escapeHtml(it.meta)}</p>` : ""}
+<p class="info-card-text">${escapeHtml(it.text)}</p>${it.link ? `\n${linkHtml(it.link)}` : ""}
+</li>`,
+  )
+  .join("\n")}
+</ul>`;
+}
+
+// 営業カレンダー（日付×店舗）。営業・休業・一部・未確認を、色に加えて記号と文字で区別する
+const CALENDAR_STATES = {
+  open: { mark: "○", label: "営業" },
+  closed: { mark: "×", label: "休業" },
+  partial: { mark: "△", label: "店舗により異なる・一部営業" },
+  unknown: { mark: "？", label: "公式の掲載なし" },
+};
+
+function guideCalendarHtml(c) {
+  const head = c.days.map((d) => `<th scope="col">${escapeHtml(d)}</th>`).join("");
+  const body = c.rows
+    .map((r) => {
+      const cells = r.cells
+        .map((cell) => {
+          const st = CALENDAR_STATES[cell.s];
+          return `<td class="cal-${cell.s}"><span class="cal-mark" aria-hidden="true">${st.mark}</span><span class="cal-state">${st.label}</span>${cell.t ? `<span class="cal-time">${escapeHtml(cell.t)}</span>` : ""}</td>`;
+        })
+        .join("");
+      return `<tr><th scope="row">${escapeHtml(r.name)}</th>${cells}</tr>`;
+    })
+    .join("\n");
+  const legend = Object.values(CALENDAR_STATES).map((st, i) => `<li class="cal-${Object.keys(CALENDAR_STATES)[i]}"><span class="cal-mark" aria-hidden="true">${st.mark}</span>${st.label}</li>`).join("");
+  return `<div class="guide-calendar">
+<ul class="guide-calendar-legend">${legend}</ul>
+<p class="guide-calendar-hint">表は横にスクロールできます →</p>
+<div class="table-scroll"><table class="guide-calendar-table"><caption>${escapeHtml(c.caption)}</caption>
+<thead><tr><th scope="col">${escapeHtml(c.nameHeader)}</th>${head}</tr></thead>
+<tbody>
+${body}
+</tbody>
+</table></div>
+</div>`;
 }
 
 // 現地取材写真。ガイドと記事で同じ見た目にする
@@ -2994,8 +3054,11 @@ ${guide.relatedLinks.map((l) => `<a href="${escapeHtml(l.href)}">${escapeHtml(l.
 </section>`;
 
   const disclosureHtml = guide.disclosure ? `<div class="disclosure-box">${escapeHtml(guide.disclosure)}</div>` : "";
-  const heroPhotoHtml = guide.cardPhoto
-    ? `<div class="guide-hero-photo"><img src="${escapeHtml(guide.cardPhoto)}" alt="${escapeHtml(guide.cardPhotoAlt ?? guide.title)}" loading="lazy"></div>${guide.photoCredit ? `<p class="photo-credit">${guide.photoCredit}</p>` : ""}`
+  // heroPhoto はページの冒頭だけに出す画像（OGP・一覧のカードは cardPhoto のまま）
+  const heroSrc = guide.heroPhoto?.src ?? guide.cardPhoto;
+  const heroAlt = guide.heroPhoto?.alt ?? guide.cardPhotoAlt ?? guide.title;
+  const heroPhotoHtml = heroSrc
+    ? `<div class="guide-hero-photo${guide.heroPhoto ? " guide-hero-photo--visual" : ""}"><img src="${escapeHtml(heroSrc)}" alt="${escapeHtml(heroAlt)}" loading="lazy"></div>${guide.photoCredit ? `<p class="photo-credit">${guide.photoCredit}</p>` : ""}`
     : "";
 
   const fieldReportHtml = guide.fieldReport ? `<p class="field-report-note">${guide.fieldReport.map(escapeHtml).join("<br>")}</p>` : "";
