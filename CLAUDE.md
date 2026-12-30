@@ -12,6 +12,11 @@ Context消費を抑えるため、詳細はすべて以下の3ファイルに分
 
 簡易版の方針サマリーは [SKILL_TAKARAZUKA_TODAY.md](./SKILL_TAKARAZUKA_TODAY.md) にもある（PROJECT_RULES.mdが詳細版）。
 
+## 作業許可範囲（最重要・2026-12-31 運営者・PM指示）
+- 宝塚Todayの作業・成果物・報告資料・プレビュー・調査資料・Worktreeは、すべて `C:\Users\user\Desktop\AIの作業場\宝塚市民向け情報サイト` の配下に置く。作業開始時に、現在の作業パスがこの中にあるかを確認する
+- Desktop直下・Temp・「AIの作業場」直下・他のプロジェクト・`Codexの作業場` を作業場所にしない。範囲外への書き込みが必要なときは事前に承認を得る。守れない作業は中止して報告する
+- 詳細（作業資料/ の使い方、Worktreeの上限と場所、作業終了時の確認）は [PROJECT_RULES.md](./PROJECT_RULES.md)「作業許可範囲とフォルダ管理」
+
 ## 新しい決定を記録する際のルール
 - 実装状況が変わったら → PROJECT_STATUS.md を更新
 - ルール・方針そのものが変わったら → PROJECT_RULES.md を更新
