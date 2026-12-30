@@ -7,6 +7,7 @@ import { contentVersion } from "./lib/asset-version.js";
 import { reasonLabel, monthDayLabel } from "./lib/home-news.js";
 import { HERO_SLIDES, SERIES_CARD_PHOTO } from "./lib/home-features.js";
 import { renderBlocks } from "./lib/series-blocks.js";
+import { NEW_YEAR_DECOR, newYearDecorBuildActive, newYearDecorScript } from "./lib/new-year-decor.js";
 import { GA4_POLICY_SOURCE, GA4_CONSENT_DENIED_REGIONS, CMP_MESSAGE_START_DATE, CONSENT_LINK_SCRIPT } from "./lib/ga4-policy.js";
 
 // フェーズ17：回遊率向上のための「おすすめページ」「人気コンテンツ」データ（JSON管理）
@@ -319,7 +320,7 @@ ${ga4HeadScript(analyticsPage)}
 ${ogImageTags}
 <link rel="stylesheet" href="${STYLESHEET_HREF}">
 <script>${themeInitScript()}</script>
-${adsenseHeadScript}
+${newYearDecorBuildActive() ? `<script>${newYearDecorScript()}</script>\n` : ""}${adsenseHeadScript}
 </head>
 <body${bodyClass ? ` class="${escapeHtml(bodyClass)}"` : ""}>
 ${header()}
@@ -963,6 +964,22 @@ ${notices}
 </div>`;
 }
 
+// お正月限定（2027-01-01〜01-07）のご挨拶バナー。html.ny2027 のときだけCSSで表示する（lib/new-year-decor.js）。
+// 期間後のビルドでは出力しない。キャラクターは公式原画のポーズ素材をそのまま使う
+function newYearGreetingBanner() {
+  if (!newYearDecorBuildActive()) return "";
+  return `<section class="ny-banner" aria-labelledby="ny-banner-title">
+<img class="ny-banner__chara ny-banner__chara--madoka" src="/characters/poses/takara-madoka-guide.webp" alt="" width="200" height="380" loading="lazy" decoding="async">
+<div class="ny-banner__body">
+<h2 class="ny-banner__title" id="ny-banner-title">謹賀新年<span class="ny-banner__year">2027</span></h2>
+<p class="ny-banner__msg">あけましておめでとうございます。<br>今年も宝塚の魅力と暮らしに役立つ情報をお届けします。<br>本年も宝塚Todayをよろしくお願いいたします。</p>
+<a class="ny-banner__cta" href="${NEW_YEAR_DECOR.guideHref}">宝塚のお正月ガイド2027を見る →</a>
+</div>
+<img class="ny-banner__chara ny-banner__chara--wan" src="/characters/poses/takara-wan-cheer.webp" alt="" width="320" height="380" loading="lazy" decoding="async">
+</section>
+`;
+}
+
 export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedArticles, ranking, weather, todayCounts, fieldReportPhoto, dateLabel, siteUrl, hasGianPage = false, activeNotices = [], gikaiNotices = [], latestEpisode = null, seriesPrevious = [], areaStats = null, localPr = null }) {
   // 同じ記事を「注目・新着ニュース」「市議会情報」「新着記事」で重ねて出さない。上の枠から順に表示済みを除く
   // （注目枠は選定側で決まるので、重複を避けるために古い記事が繰り上がることはない。市議会情報は次の新しい市議会記事が出る）
@@ -981,7 +998,7 @@ export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedA
 
   // 正式A案（2026-11-17）：メインビジュアル → 検索 → クイックアクセス → 天気 → 4つの入口 → 現地取材・独自連載 → 注目・新着
   const bodyHtml = `${heroPanel()}
-${searchBoxPanel()}
+${newYearGreetingBanner()}${searchBoxPanel()}
 ${quickAccessPanel()}
 ${weatherStrip(weather)}
 ${pillarPanel(areaStats)}
