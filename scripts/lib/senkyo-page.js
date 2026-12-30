@@ -26,10 +26,22 @@ export function validateSenkyo(d) {
   const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? "");
   for (const k of ["confirmedAt", "publishedAt", "lastUpdated", "termEnds"]) if (!isDate(d?.[k])) errors.push(`${k} は YYYY-MM-DD にしてください`);
   for (const k of ["electionDate", "noticeDate"]) if (d?.[k] !== null && !isDate(d?.[k])) errors.push(`${k} は null（未発表）か YYYY-MM-DD にしてください`);
-  // 日付を入れるときは、根拠を書き分ける。ken-plan＝兵庫県選管の選挙スケジュールの「予定」、senkan＝市選管の決定・発表
+  // 日付を入れるときは、根拠を書き分ける。ken-plan＝兵庫県選管の選挙スケジュールの「予定」、senkan＝市選管の決定・発表、
+  // senkan-election＝投票日は市選管も案内（告示日は兵庫県選管の公表による予定のまま）
   if (d?.electionDate || d?.noticeDate) {
-    if (!["ken-plan", "senkan"].includes(d?.dateBasis)) errors.push("日付を入れるときは dateBasis を ken-plan か senkan にしてください");
-    if (d?.dateBasis === "ken-plan" && !d.sources?.ken) errors.push("dateBasis が ken-plan のときは出典 ken（兵庫県の選挙スケジュール）が必要です");
+    if (!["ken-plan", "senkan", "senkan-election"].includes(d?.dateBasis)) errors.push("日付を入れるときは dateBasis を ken-plan・senkan・senkan-election のいずれかにしてください");
+    if (["ken-plan", "senkan-election"].includes(d?.dateBasis) && !d.sources?.ken) errors.push("dateBasis が ken-plan / senkan-election のときは出典 ken（兵庫県の選挙スケジュール）が必要です");
+    if (d?.dateBasis === "senkan-election" && !d.sources?.setsumeikai) errors.push("dateBasis が senkan-election のときは、投票日を案内した市選管の出典（setsumeikai）が必要です");
+  }
+  const s = d?.setsumeikai;
+  if (s !== undefined) {
+    for (const k of ["date", "deadline"]) if (!isDate(s?.[k])) errors.push(`setsumeikai.${k} は YYYY-MM-DD にしてください`);
+    for (const k of ["time", "place", "target", "contact"]) if (typeof s?.[k] !== "string" || !s[k].trim()) errors.push(`setsumeikai.${k} は空でない文字列にしてください`);
+    if (!d.sources?.[s?.sourceId]) errors.push("setsumeikai の出典がありません");
+  }
+  for (const u of d?.updates ?? []) {
+    if (!isDate(u?.date) || typeof u?.text !== "string" || !u.text.trim()) errors.push("updates は date（YYYY-MM-DD）と text を持たせてください");
+    if (!d.sources?.[u?.sourceId]) errors.push(`updates の出典 ${u?.sourceId} がありません`);
   }
   for (const t of d?.turnout ?? []) {
     const rate = Math.round((t.voters / t.electorate) * 10000) / 100;
@@ -63,8 +75,15 @@ export function senkyoPage(d, siteUrl, relatedArticles = []) {
   const dateText = d.electionDate ? `${ymd(d.electionDate)}（${wd(d.electionDate)}）` : "未発表";
   const noticeText = d.noticeDate ? `${ymd(d.noticeDate)}（${wd(d.noticeDate)}）` : "未発表";
   const plan = d.dateBasis === "ken-plan";
+  // 投票日は市選管も案内、告示日は県選管の公表による予定（senkan-election）
+  const mixed = d.dateBasis === "senkan-election";
   const dated = Boolean(d.electionDate && d.noticeDate);
-  const basisText = plan ? "兵庫県選挙管理委員会の公表による予定" : "選挙管理委員会の発表";
+  const basisText = plan ? "兵庫県選挙管理委員会の公表による予定" : mixed ? "宝塚市・兵庫県の選挙管理委員会が案内" : "選挙管理委員会の発表";
+  const noticePlan = plan || mixed;
+  const sm = d.setsumeikai;
+  const updatesHtml = (d.updates ?? []).length
+    ? `<aside class="sk-news" aria-labelledby="sk-news-h"><p class="sk-news__h" id="sk-news-h">更新情報</p><ul role="list">${d.updates.map((u) => `<li><b>${esc(ymd(u.date))}</b>${esc(u.text)}（<a href="${esc(d.sources[u.sourceId].url)}" target="_blank" rel="noopener">出典</a>）</li>`).join("")}</ul></aside>`
+    : "";
 
   const hero = `<header class="sk-hero">
 <div class="sk-hero__text">
@@ -80,7 +99,8 @@ export function senkyoPage(d, siteUrl, relatedArticles = []) {
 <li class="sk-key"><span class="sk-key__lbl">前回（${last.year}年）の投票率</span><b class="sk-key__num">${last.rate.toFixed(2)}<small>%</small></b><span class="sk-key__sub">有権者の約4割が投票</span></li>
 </ul>
 <p class="sk-updated">情報は${esc(ymd(d.confirmedAt))}に公式資料で確認しました。新しい発表があれば更新します。</p>
-</header>`;
+</header>
+${updatesHtml}`;
 
   const nav = `<nav class="sk-nav" aria-label="このページの内容"><ul role="list">
 ${[
@@ -96,17 +116,25 @@ ${[
   // 1. 日程（タイムライン）
   const tl = [
     { when: "2026年5月22日", what: "議員定数を26人から25人に減らす条例改正が可決", state: "done" },
-    dated
+    ...(mixed
+      ? [
+          { when: "2026年12月15日", what: "兵庫県選挙管理委員会の選挙スケジュールで、告示日（4月18日）・投票日（4月25日）の予定と即日開票が公表", state: "done" },
+          { when: "2026年12月28日", what: "宝塚市選挙管理委員会が、立候補予定者説明会の開催を発表（市議会議員選挙を「令和9年4月25日執行」と案内）", state: "done" },
+          { when: `${ymd(d.confirmedAt)}現在`, what: "告示日は、兵庫県選挙管理委員会の公表による予定です。宝塚市選挙管理委員会による告示日の案内は、まだ確認できていません", state: "now" },
+          ...(sm ? [{ when: `${ymd(sm.date)}（${wd(sm.date)}）${sm.time.replace(/から$/, "")}`, what: `立候補予定者説明会（${sm.place}）。立候補予定者とその関係者向けの手続きの説明会で、一般の人向けの催しではありません。申込は${md(sm.deadline)}（${wd(sm.deadline)}）まで`, state: "next" }] : []),
+        ]
+      : []),
+    mixed ? null : dated
       ? { when: `${ymd(d.confirmedAt)}現在`, what: plan ? `兵庫県選挙管理委員会の選挙スケジュールで、告示日・投票日の予定が公表されています${d.sources.ken.label.replace(/^.*「選挙スケジュール」/, "")}。宝塚市選挙管理委員会の発表は、まだ確認できていません` : "選挙管理委員会が、告示日・投票日を発表しました", state: "now" }
       : { when: `${ymd(d.confirmedAt)}現在`, what: "投票日・告示日は、まだ発表されていません", state: "now" },
-    { when: `告示日（${noticeText}${plan ? "予定" : ""}）`, what: "立候補の受付。ここから選挙運動が始まります。候補者の一覧は、選挙管理委員会の公表を確認してから、このページに載せます", state: "next" },
+    { when: `告示日（${noticeText}${noticePlan ? "予定" : ""}）`, what: "立候補の受付。ここから選挙運動が始まります。候補者の一覧は、選挙管理委員会の公表を確認してから、このページに載せます", state: "next" },
     { when: "告示日の翌日〜投票日の前日", what: "期日前投票ができます（場所・時間は選挙ごとに選挙管理委員会が発表）", state: "next" },
-    { when: `投票日（${dateText}${plan ? "予定" : ""}）`, what: `投票所は午前7時〜午後8時（市の「投票の種類」のページの記載）${plan ? "。兵庫県の公表では即日開票" : ""}`, state: "next" },
+    { when: `投票日（${dateText}${plan ? "予定" : ""}）`, what: `投票所は午前7時〜午後8時（市の「投票の種類」のページの記載）${noticePlan ? "。兵庫県の公表では即日開票" : ""}`, state: "next" },
     { when: `${ymd(d.termEnds)}`, what: "今の議員の任期が満了", state: "next" },
-  ];
+  ].filter(Boolean);
   const timeline = `<ol class="sk-tl" role="list">${tl.map((x) => `<li class="sk-tl__item is-${x.state}"><span class="sk-tl__dot" aria-hidden="true"></span><span class="sk-tl__when">${esc(x.when)}${x.state === "now" ? '<span class="sk-badge">いまここ</span>' : ""}</span><span class="sk-tl__what">${esc(x.what)}</span></li>`).join("")}</ol>`;
   const prev = `<p class="sk-note">参考：前回（${last.year}年）は、告示日が${md(last.notice)}、投票日が${md(last.date)}でした（告示から投票日まで7日間）。</p>`;
-  const nittei = sec("nittei", "1", "選挙はいつ？", `${say("wan", "wan-board", "選挙はいつあるの？")}${say("madoka", "madoka-guide", `今の議員の任期は<b>${esc(ymd(d.termEnds))}</b>まで。任期満了による選挙は、原則としてその前の30日以内に行われます。${dated ? `${plan ? "兵庫県選挙管理委員会の公表では、" : ""}<b>投票日は${esc(dateText)}、告示日は${esc(noticeText)}${plan ? "の予定" : ""}</b>です。${plan ? "開票は投票日の当日です。" : ""}` : "<b>投票日と告示日は、まだ発表されていません</b>。"}`)}${timeline}${prev}${srcLinks(d, [...(d.sources.ken && dated ? ["ken"] : []), "ninki", "kekka", "kijitsumae", "shurui"])}`);
+  const nittei = sec("nittei", "1", "選挙はいつ？", `${say("wan", "wan-board", "選挙はいつあるの？")}${say("madoka", "madoka-guide", `今の議員の任期は<b>${esc(ymd(d.termEnds))}</b>まで。任期満了による選挙は、原則としてその前の30日以内に行われます。${dated ? (mixed ? `<b>投票日は${esc(dateText)}</b>です（宝塚市選挙管理委員会・兵庫県選挙管理委員会の案内）。告示日は、兵庫県選挙管理委員会の公表では<b>${esc(noticeText)}の予定</b>です。開票は投票日の当日です（同）。` : `${plan ? "兵庫県選挙管理委員会の公表では、" : ""}<b>投票日は${esc(dateText)}、告示日は${esc(noticeText)}${plan ? "の予定" : ""}</b>です。${plan ? "開票は投票日の当日です。" : ""}`) : "<b>投票日と告示日は、まだ発表されていません</b>。"}`)}${timeline}${prev}${srcLinks(d, [...(d.sources.setsumeikai && mixed ? ["setsumeikai"] : []), ...(d.sources.ken && dated ? ["ken"] : []), "ninki", "kekka", "kijitsumae", "shurui"])}`);
 
   // 2. 市議会のしくみ（図解）
   const shikumiFig = `<figure class="sk-fig" aria-labelledby="sk-shikumi-t"><figcaption id="sk-shikumi-t" class="sk-fig__t">市民・市議会・市長の関係</figcaption>
@@ -152,7 +180,7 @@ ${[
 
   // 6. Q&A
   const qa = [
-    ["候補者は、もう決まっているの？", "立候補の受付は告示日です。宝塚Todayは、選挙管理委員会が公表した内容を確認してから、全員を同じ形式で、公表の順に載せます。うわさや出馬予定の報道をもとにした一覧は作りません。"],
+    ["候補者は、もう決まっているの？", `立候補の受付は告示日です。${sm ? `${md(sm.date)}の立候補予定者説明会は、立候補を予定している人と関係者向けの手続きの説明会で、候補者が決まるのは告示日の立候補の受付です。` : ""}宝塚Todayは、選挙管理委員会が公表した内容を確認してから、全員を同じ形式で、公表の順に載せます。うわさや出馬予定の報道をもとにした一覧は作りません。`],
     ["どの候補がいいか、教えてくれる？", "宝塚Todayは、特定の候補者・政党・会派を支持したり、批判したりしません。採点やランキング、AIによる「おすすめ」、当落の予想や人気投票も行いません。"],
     ["候補者を選ぶ前に、何を見ればいい？", "市議会で何が話し合われてきたかは、会議録や議案の結果で確かめられます。宝塚Todayでは、一般質問の一覧や議案採決一覧で整理しています（下の「関連ページ」）。"],
     ["引っ越したばかりでも投票できる？", "宝塚市の選挙で投票するには、宝塚市に3か月以上住所があることが必要です。くわしくは選挙管理委員会にご確認ください。"],

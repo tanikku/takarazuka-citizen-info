@@ -5043,6 +5043,11 @@ html[data-theme="dark"] .sk-say__who { color: #9cc3ff; }
 html[data-theme="dark"] .sk-say--wan .sk-say__who { color: #f2b134; }
 .sk-src { font-size: 0.8rem; color: var(--text-sub); line-height: 1.7; margin: 0.75rem 0 0; }
 .sk-note { font-size: 0.9rem; color: var(--text-sub); }
+/* 特設ページ冒頭の更新情報（公式発表の反映） */
+.sk-news { margin: 0 0 1rem; padding: 0.75rem 1rem; border: 1px solid var(--border); border-left: 5px solid var(--sk-navy-2); border-radius: 12px; background: var(--surface); }
+.sk-news__h { margin: 0 0 0.35rem; font-weight: 700; font-size: 0.95rem; }
+.sk-news ul { margin: 0; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.7; }
+.sk-news b { margin-right: 0.5em; }
 .sk-badge { display: inline-block; margin-left: 0.4em; padding: 0 0.5em; border-radius: 999px; background: var(--accent); color: #fff; font-size: 0.75rem; vertical-align: 0.1em; }
 .sk-tl { list-style: none; margin: 1rem 0 0.5rem; padding: 0 0 0 1.4rem; border-left: 3px solid var(--sk-sky); }
 .sk-tl__item { position: relative; padding: 0 0 1rem 0.6rem; display: flex; flex-direction: column; }
