@@ -8,6 +8,7 @@ import { reasonLabel, monthDayLabel } from "./lib/home-news.js";
 import { HERO_SLIDES, SERIES_CARD_PHOTO } from "./lib/home-features.js";
 import { renderBlocks } from "./lib/series-blocks.js";
 import { NEW_YEAR_DECOR, newYearDecorBuildActive, newYearDecorScript } from "./lib/new-year-decor.js";
+import { SEASONAL_FEATURE, seasonalFeatureBuildActive, seasonalFeatureScript } from "./lib/seasonal-feature.js";
 import { GA4_POLICY_SOURCE, GA4_CONSENT_DENIED_REGIONS, CMP_MESSAGE_START_DATE, CONSENT_LINK_SCRIPT } from "./lib/ga4-policy.js";
 
 // フェーズ17：回遊率向上のための「おすすめページ」「人気コンテンツ」データ（JSON管理）
@@ -980,6 +981,26 @@ function newYearGreetingBanner() {
 `;
 }
 
+// 期間限定の特集バナー（lib/seasonal-feature.js）。バナー全体がガイドへのリンク。期間後のビルドでは出力せず、
+// 期限を過ぎて開かれたときは直後のスクリプトが取り除く
+export function seasonalFeatureBanner(feature = SEASONAL_FEATURE, todayKey) {
+  if (!seasonalFeatureBuildActive(feature, todayKey)) return "";
+  const id = escapeHtml(feature.id);
+  return `<section class="season-banner" id="${id}" aria-labelledby="${id}-title">
+<a class="season-banner__link" href="${escapeHtml(feature.href)}">
+<img class="season-banner__img" src="${escapeHtml(feature.image.src)}" alt="" width="${Number(feature.image.width)}" height="${Number(feature.image.height)}" loading="lazy" decoding="async">
+<div class="season-banner__body">
+<span class="season-banner__label">${escapeHtml(feature.label)}</span>
+<h2 class="season-banner__title" id="${id}-title">${escapeHtml(feature.title)}</h2>
+<ul class="season-banner__points">${feature.points.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+<span class="season-banner__cta">${escapeHtml(feature.cta)} →</span>
+</div>
+</a>
+</section>
+<script>${seasonalFeatureScript(feature)}</script>
+`;
+}
+
 export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedArticles, ranking, weather, todayCounts, fieldReportPhoto, dateLabel, siteUrl, hasGianPage = false, activeNotices = [], gikaiNotices = [], latestEpisode = null, seriesPrevious = [], areaStats = null, localPr = null }) {
   // 同じ記事を「注目・新着ニュース」「市議会情報」「新着記事」で重ねて出さない。上の枠から順に表示済みを除く
   // （注目枠は選定側で決まるので、重複を避けるために古い記事が繰り上がることはない。市議会情報は次の新しい市議会記事が出る）
@@ -1001,7 +1022,7 @@ export function indexPage({ featuredNews, todayKey, categoryPageKeys, publishedA
 ${newYearGreetingBanner()}${searchBoxPanel()}
 ${quickAccessPanel()}
 ${weatherStrip(weather)}
-${pillarPanel(areaStats)}
+${seasonalFeatureBanner()}${pillarPanel(areaStats)}
 ${featureCards(fieldReportPhoto, latestEpisode)}
 <div class="grid-2">
   <div class="col-main">
