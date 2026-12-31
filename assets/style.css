@@ -5169,6 +5169,7 @@ html[data-theme="dark"] .sk-way b { color: #9cc3ff; }
 .date-cards-notes { margin: 0.75rem 0 0; padding-left: 1.2rem; font-size: 0.9rem; }
 .date-cards-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.75rem; font-size: 0.95rem; }
 .date-cards-ended { margin: 0; font-weight: 700; }
+[data-theme="dark"] .date-cards { background: var(--surface); border-color: var(--border); }
 [data-theme="dark"] .date-card { background: #20262f; }
 [data-theme="dark"] .date-card-date { color: #f2f2f2; }
 [data-theme="dark"] .date-card-label { color: #9fc3ff; }
