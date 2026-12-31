@@ -17,6 +17,10 @@
   "changelog": [
     {
       "date": "2026-12-31",
+      "note": "初詣マップ（市・観光協会が紹介する21か所の地図）を追加。塩尾寺・毫摂寺を地区別の表に追加し、地図のリンクを確かめた座標のリンクに変更"
+    },
+    {
+      "date": "2026-12-31",
       "note": "フレスコ小林店・まねき屋宝塚店の年末年始の営業を、各店舗がトクバイに掲載した当季の告知チラシで確認して追加（両店とも1月1日〜3日は休業）"
     },
     {
@@ -219,7 +223,7 @@
                 "text": "社町4-8。宝塚市国際観光協会が初日の出の名所として紹介。阪急 逆瀬川駅・小林駅から徒歩約10分",
                 "link": {
                   "text": "地図（Googleマップ）",
-                  "href": "https://www.google.com/maps/search/?api=1&query=宝塚神社+宝塚市"
+                  "href": "https://www.google.com/maps/search/?api=1&query=34.79429,135.35114"
                 }
               },
               {
@@ -230,12 +234,58 @@
                 "text": "宮の町11-7。794年の創建と伝わり、宝塚歌劇生にも親しまれる「出世神社」。阪急 清荒神駅から徒歩約5分",
                 "link": {
                   "text": "地図（Googleマップ）",
-                  "href": "https://www.google.com/maps/search/?api=1&query=川面神社+宝塚市"
+                  "href": "https://www.google.com/maps/search/?api=1&query=34.80899,135.3506"
                 }
               }
             ]
           }
         },
+        {
+          "subheading": "初詣マップ（市内21か所）"
+        },
+        "宝塚市・宝塚市国際観光協会が紹介する神社・寺院のうち、位置を複数の資料で確かめられた21か所を地図にしました。2027年のお正月に向けて、2026年12月31日時点で確認した情報です。地図を押すと、拡大して見られます。各社寺の紹介は、下の地区別の表にもあります",
+        "<strong>一般の参拝ができると公式・観光協会の案内で確認できたのは、伊和志津神社・川面神社・宝塚神社と、中山寺・清荒神だけです。</strong>ほかの社寺は、市・観光協会の紹介をもとに載せています",
+        {
+          "photo": {
+            "src": "/photos/hatsumode-map-2027-zentai.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "宝塚市の地図に、市・観光協会が紹介する神社14か所・寺院7か所の位置を示した全体図。西南部8か所、東南部10か所、西谷3か所。一般参拝の可否と正月の参拝時間の多くが未確認であることの注意",
+            "caption": "図：初詣マップ（全体）。宝塚Today作成（2026年12月31日確認）。背景地図は国土地理院「地理院タイル（淡色地図）」を加工",
+            "map": true
+          }
+        },
+        {
+          "photo": {
+            "src": "/photos/hatsumode-map-2027-nansei.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "宝塚駅・宝塚南口・逆瀬川・小林・高司・清荒神周辺の地図。伊和志津神社、宝塚神社、平林寺、塩尾寺、高司素盞嗚神社、川面神社、清荒神清澄寺、中山寺奥之院の位置",
+            "caption": "図：西南部（宝塚・宝塚南口・逆瀬川・小林・高司・清荒神）。宝塚Today作成（2026年12月31日確認）。背景地図は国土地理院「地理院タイル（淡色地図）」を加工",
+            "map": true
+          }
+        },
+        {
+          "photo": {
+            "src": "/photos/hatsumode-map-2027-nantou.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "売布・小浜・安倉・中山・山本周辺の地図。売布神社、小浜皇大神社、毫摂寺、安倉住吉神社、中山寺、中筋八幡神社、八王子神社、天満神社、松尾神社、八坂神社の位置",
+            "caption": "図：東南部（売布・小浜・安倉・中山・山本）。宝塚Today作成（2026年12月31日確認）。背景地図は国土地理院「地理院タイル（淡色地図）」を加工",
+            "map": true
+          }
+        },
+        {
+          "photo": {
+            "src": "/photos/hatsumode-map-2027-nishitani.webp",
+            "width": 1080,
+            "height": 1350,
+            "alt": "西谷の波豆・大原野の地図。波豆八幡神社、普明寺、大原野素盞嗚命神社の位置",
+            "caption": "図：西谷（波豆・大原野）。宝塚Today作成（2026年12月31日確認）。背景地図は国土地理院「地理院タイル（淡色地図）」を加工",
+            "map": true
+          }
+        },
+        "<strong>地図に載せていない社寺：</strong>熊野神社（鹿塩）・泉流寺・大宝寺・長谷素盞嗚神社・宝山寺は、市の散策マップで紹介されていますが、正確な位置を複数の資料で確かめられなかったため、地図には載せていません（熊野神社・泉流寺は下の表で紹介しています）",
         {
           "subheading": "市内の神社・寺院（地区別）"
         },
@@ -260,7 +310,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=宝塚神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.79429,135.35114"
                     }
                   ]
                 }
@@ -272,7 +322,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=伊和志津神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.8001,135.35297"
                     }
                   ]
                 }
@@ -284,7 +334,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=高司素盞嗚神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.7869,135.36393"
                     }
                   ]
                 }
@@ -308,7 +358,19 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=平林寺+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.79527,135.351"
+                    }
+                  ]
+                }
+              ],
+              [
+                "塩尾寺",
+                "伊孑志。宝塚温泉の源泉にゆかりのある柳の木を彫って観音像として祀ったという縁起伝説がある",
+                {
+                  "links": [
+                    {
+                      "text": "地図",
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.80575,135.32606"
                     }
                   ]
                 }
@@ -335,7 +397,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=川面神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.80899,135.3506"
                     }
                   ]
                 }
@@ -347,7 +409,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=売布神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.81715,135.35832"
                     }
                   ]
                 }
@@ -359,7 +421,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=中筋八幡神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.81892,135.37703"
                     }
                   ]
                 }
@@ -371,7 +433,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=八王子神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.81418,135.37843"
                     }
                   ]
                 }
@@ -383,7 +445,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=中山寺奥の院+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.83358,135.35097"
                     }
                   ]
                 }
@@ -410,7 +472,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=松尾神社+宝塚市+山本"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.82253,135.38433"
                     }
                   ]
                 }
@@ -422,7 +484,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=天満神社+宝塚市+山本"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.82151,135.37789"
                     }
                   ]
                 }
@@ -434,7 +496,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=八坂神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.82568,135.38937"
                     }
                   ]
                 }
@@ -473,7 +535,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=小浜皇大神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.80711,135.36308"
                     }
                   ]
                 }
@@ -485,7 +547,19 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=安倉住吉神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.79988,135.37161"
+                    }
+                  ]
+                }
+              ],
+              [
+                "毫摂寺",
+                "小浜5-5-12。浄土真宗本願寺派の寺（観光協会）。小浜地域は15世紀末に毫摂寺の寺内町として発展した",
+                {
+                  "links": [
+                    {
+                      "text": "地図",
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.80678,135.3643"
                     }
                   ]
                 }
@@ -512,7 +586,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=波豆八幡神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.9075,135.28373"
                     }
                   ]
                 }
@@ -524,7 +598,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=大原野素盞嗚命神社+宝塚市"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.90647,135.30647"
                     }
                   ]
                 }
@@ -536,7 +610,7 @@
                   "links": [
                     {
                       "text": "地図",
-                      "href": "https://www.google.com/maps/search/?api=1&query=普明寺+宝塚市+大原野"
+                      "href": "https://www.google.com/maps/search/?api=1&query=34.90472,135.28056"
                     }
                   ]
                 }
@@ -544,7 +618,7 @@
             ]
           }
         },
-        "長尾神社は、市の散策マップや観光協会に紹介がなく、公式の情報を確認できなかったため掲載していません。地図のリンクは、名前での検索結果を開きます"
+        "長尾神社は、市の散策マップや観光協会に紹介がなく、公式の情報を確認できなかったため掲載していません。表の「地図」は、宝塚Todayが複数の資料で確かめた位置を開きます（熊野神社・泉流寺は名前での検索結果を開きます）"
       ],
       "icon": "temple"
     },

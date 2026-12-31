@@ -49,6 +49,12 @@ test("縦長写真には portrait クラスを付け、キャプションと alt
   assert.ok(html.includes("<figcaption>&quot;x&quot; &amp; &lt;y&gt;</figcaption>"));
 });
 
+test("地図（map: true）は縦長でも幅を絞らず、押すと原寸の画像を開く", () => {
+  const html = articlePage(withItems([{ photo: { ...PHOTO, src: "/photos/test-map.webp", width: 1080, height: 1350, map: true } }]), SITE);
+  assert.ok(html.includes('<figure class="guide-photo"><a href="/photos/test-map.webp"><img src="/photos/test-map.webp" width="1080" height="1350" alt="テスト用の畑の写真" loading="lazy" decoding="async"></a>'));
+  assert.ok(!html.includes("guide-photo--portrait"));
+});
+
 test("写真のない記事の箇条書きは従来どおり <ul> 1つ", () => {
   const html = articlePage(withItems(["一つ目", "二つ目"]), SITE);
   assert.ok(html.includes("<ul><li>一つ目</li>\n<li>二つ目</li></ul>"));

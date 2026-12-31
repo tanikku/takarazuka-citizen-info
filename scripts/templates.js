@@ -2962,8 +2962,10 @@ ${body}
 
 // 現地取材写真。ガイドと記事で同じ見た目にする
 function photoFigureHtml(p) {
-  const portraitClass = p.height > p.width ? " guide-photo--portrait" : "";
-  return `<figure class="guide-photo${portraitClass}"><img src="${escapeHtml(p.src)}" width="${p.width}" height="${p.height}" alt="${escapeHtml(p.alt)}" loading="lazy" decoding="async"><figcaption>${escapeHtml(p.caption)}</figcaption></figure>`;
+  // 地図（map: true）は文字を読めるよう縦長でも幅を絞らず、押すと原寸の画像を開く
+  const portraitClass = p.height > p.width && !p.map ? " guide-photo--portrait" : "";
+  const img = `<img src="${escapeHtml(p.src)}" width="${p.width}" height="${p.height}" alt="${escapeHtml(p.alt)}" loading="lazy" decoding="async">`;
+  return `<figure class="guide-photo${portraitClass}">${p.map ? `<a href="${escapeHtml(p.src)}">${img}</a>` : img}<figcaption>${escapeHtml(p.caption)}</figcaption></figure>`;
 }
 
 // 困ったときに最初に見る連絡先カード（guide.contactCards を持つガイドだけ）。番号と用途はHTMLテキストで出し、
