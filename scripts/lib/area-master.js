@@ -177,7 +177,7 @@ ${missing.length ? `<p>${escapeHtml(missing.join("・"))}は、市のごみカ�
 ${table(["施設・場所", "区分", "浸水時の開設", "土砂災害時の開設", "所在地"], f.shelters.map((s) => [s.name + (s.notes?.length ? "（※）" : ""), s.district ? `${s.type}（${s.district}）` : s.type, s.flood, s.landslide, s.address]))}
 ${f.shelters.some((s) => s.notes?.length) ? `<ul>${f.shelters.filter((s) => s.notes?.length).map((s) => `<li>${escapeHtml(s.name)}：${escapeHtml(s.notes.join("／"))}（市の一覧の注記）</li>`).join("")}</ul>` : ""}
 <p class="source-note">出典：${ext(src.shelters.url, src.shelters.name)}（${src.shelters.updatedAt ? `${escapeHtml(jpDate(src.shelters.updatedAt))}更新、` : ""}${escapeHtml(jpDate(src.shelters.retrievedAt))}確認）</p>
-<p class="source-note">〇・×は、市の一覧の「浸水時の開設」「土砂災害時の開設」欄の表示です。〇はその災害のときに開設の対象となる施設、×は対象とならない施設を表し、いま開設しているという意味ではありません。市は、避難所を開設するときはホームページや安心メールなどで知らせるとしています。</p>`,
+<p class="source-note">〇・×は、市の一覧の「浸水時の開設」「土砂災害時の開設」欄の表示です。〇はその災害のときに開設の対象となる施設、×は対象とならない施設を表し、いま開設しているという意味ではありません。市は、避難所を開設するときはホームページや安心メールなどで知らせるとしています。ただし、安心メールは2026年10月31日からメールの配信を停止しています（再開の時期は未定、2027年1月1日確認）。代わりの受け取り方は、<a href="/category/bosai/guide#info">防災ガイド</a>にまとめています。</p>`,
       ),
     );
   } else {

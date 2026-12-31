@@ -69,8 +69,8 @@ test("気象庁の情報は市の避難情報を待たず自分で避難を判�
 test("本文の「発令されます」の誤認を避け、改訂日と短い更新履歴が揃っている", () => {
   assert.doesNotMatch(raw, /避難情報は5段階の「警戒レベル」で発令されます/);
   assert.match(level.items[1], /レベル3〜5は宝塚市が避難情報として発令し、レベル1・2は気象庁が防災気象情報として発表します/);
-  assert.equal(g.updatedAt, "2026-10-26");
-  assert.equal(g.changelog.length, 1);
+  assert.equal(g.updatedAt, "2027-01-01");
+  assert.deepEqual(g.changelog.map((c) => c.date), ["2027-01-01", "2026-10-26"]);
   assert.equal(g.changelog[0].date, g.updatedAt);
-  assert.ok(g.changelog[0].note.length <= 100, "更新履歴を長文化しない");
+  for (const c of g.changelog) assert.ok(c.note.length <= 100, "更新履歴を長文化しない");
 });

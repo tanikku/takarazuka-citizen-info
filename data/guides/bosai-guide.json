@@ -4,8 +4,13 @@
   "title": "宝塚市防災ガイド",
   "cardSummary": "ハザードマップ・避難所・事前の備えをまとめました",
   "lead": "宝塚市公式サイトの情報をもとに、ハザードマップの見方・避難所一覧・警戒レベルごとの避難情報・土砂災害警戒区域・防災行政無線（すみれ防災スピーカー）・非常持ち出し品など事前の備えをまとめました。最新情報は出典元の公式サイトでご確認ください。",
-  "updatedAt": "2026-10-26",
+  "disclosure": "市の「安心メール」は、2026年10月31日からメールの配信を停止しています（再開の時期は未定、2027年1月1日確認）。代わりの受け取り方は、このページの「緊急情報の受け取り方」にまとめています。",
+  "updatedAt": "2027-01-01",
   "changelog": [
+    {
+      "date": "2027-01-01",
+      "note": "「緊急情報の受け取り方」を更新。安心メールのメール配信の停止（2026年10月31日から、再開時期は未定）と、使えるアプリ・ウェブサイトを案内"
+    },
     {
       "date": "2026-10-26",
       "note": "警戒レベルの図をHTMLの一覧に変更。レベル4までの避難とレベル5の注意を追記し、警報名を「レベル3大雨警報」に訂正（公式資料に基づく）"
@@ -104,12 +109,19 @@
       "id": "info",
       "heading": "緊急情報の受け取り方",
       "items": [
-        "<a href=\"https://bosai.net/takarazuka/\" target=\"_blank\" rel=\"noopener\">「安心メール」</a>に登録すると、緊急情報を受け取れます",
+        "<div class=\"disclosure-box\" role=\"note\"><strong>市の「安心メール」は、メールの配信を停止しています</strong><br>緊急メンテナンスのため、2026年10月31日からメールが送信されていません。再開の時期は未定です（2027年1月1日に、<a href=\"https://bosai.net/supportcenter/ja\" target=\"_blank\" rel=\"noopener\">ひょうご防災ネットのお知らせ</a>・<a href=\"https://web.pref.hyogo.lg.jp/kk40/pa20_000000001.html\" target=\"_blank\" rel=\"noopener\">兵庫県</a>・<a href=\"https://www.city.takarazuka.hyogo.jp/1013056/1013222/1025907/1025911/1000416.html\" target=\"_blank\" rel=\"noopener\">宝塚市</a>のページで確認）。メールで受け取っていた方は、下のアプリかウェブサイトを使ってください。</div>",
+        "<strong>アプリ</strong>：<a href=\"https://bosai.net/app_introduction/app_introduction_jp.html\" target=\"_blank\" rel=\"noopener\">「ひょうご防災ネット」のスマートフォンアプリ</a>。避難に関する情報や気象情報などを、プッシュ通知で受け取れます。通常どおり使えます",
+        "<strong>ウェブサイト</strong>：<a href=\"https://bosai.net/takarazuka/\" target=\"_blank\" rel=\"noopener\">ひょうご防災ネットの宝塚市のページ</a>。自分で開いて確認します。登録しなくても、市の緊急情報や気象警報などを見られます。ページの名前は「安心メール」で、メール登録の案内もありますが、メールの配信は停止中です",
+        "<strong>携帯電話の緊急速報メール（エリアメール）</strong>：安心メールとは別の仕組みです。市は、避難情報などを発令するときに<a href=\"https://www.city.takarazuka.hyogo.jp/1013056/1013222/1025907/1025911/1013156.html\" target=\"_blank\" rel=\"noopener\">緊急速報メールでも知らせる</a>としています",
         "防災に関するお問い合わせ：宝塚市都市安全部総合防災課（0797-77-2078）"
       ]
     }
   ],
   "faq": [
+    {
+      "q": "「安心メール」が届かないのはなぜ？",
+      "a": "2026年10月31日から、緊急メンテナンスのためメールの配信が停止しています。再開の時期は未定です（2027年1月1日確認）。ひょうご防災ネットの<a href=\"https://bosai.net/app_introduction/app_introduction_jp.html\" target=\"_blank\" rel=\"noopener\">スマートフォンアプリ</a>と<a href=\"https://bosai.net/takarazuka/\" target=\"_blank\" rel=\"noopener\">ウェブサイト</a>は、通常どおり使えます。最新の状況は<a href=\"https://bosai.net/supportcenter/ja\" target=\"_blank\" rel=\"noopener\">ひょうご防災ネットのお知らせ</a>で確認できます。"
+    },
     {
       "q": "自分の避難所はどこで確認できる？",
       "a": "<a href=\"https://www.city.takarazuka.hyogo.jp/1013056/1001456/1002647/1001112.html\" target=\"_blank\" rel=\"noopener\">宝塚市避難所・避難地等一覧</a>（公式サイト）で、お住まいの地域の指定緊急避難場所を確認できます。"
