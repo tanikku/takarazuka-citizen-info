@@ -5315,6 +5315,11 @@ html[data-theme="dark"] .cal-open { background: #1d3a24; color: #b9f0c4; }
 html[data-theme="dark"] .cal-closed { background: #2c2c2c; color: #cfcfcf; }
 html[data-theme="dark"] .cal-partial { background: #3d3418; color: #ffe39a; }
 html[data-theme="dark"] .cal-unknown { background: #1d1d1d; color: #d2bcff; }
+html[data-theme="dark"] .guide-calendar-legend li { background: none; }
+html[data-theme="dark"] .guide-calendar-legend li.cal-open .cal-mark { background: #1d3a24; }
+html[data-theme="dark"] .guide-calendar-legend li.cal-closed .cal-mark { background: #2c2c2c; }
+html[data-theme="dark"] .guide-calendar-legend li.cal-partial .cal-mark { background: #3d3418; }
+html[data-theme="dark"] .guide-calendar-legend li.cal-unknown .cal-mark { background: #1d1d1d; border-color: #d2bcff; }
 
 /* ===== 「宝塚の実力」第3回以降の読みやすさ（2026-11-14）=====
    第1・2弾の表示は変えない：次のルールは、第3回以降のページの枠（.jf--phrase）と、データで指定した部品（labels:top・phrase・compact）だけに効く。
