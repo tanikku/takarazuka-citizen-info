@@ -9,6 +9,7 @@ import {
   categoryPage,
   giinPage,
   giinIndexPage,
+  GIIN_PAGES_HIDDEN,
   gikaiGuidePage,
   gianResultPage,
   CATEGORIES,
@@ -108,6 +109,16 @@ test("/giin/ と議員個別ページは robots noindex を1つだけ出し、ca
     assert.equal(robotsCount(html), 1);
     assert.ok(html.includes(`<link rel="canonical" href="${canonical}">`));
   }
+});
+
+test("議員活動サマリーを非公開にしている間は、カテゴリ・ガイド・市議会記事から /giin/ へリンクしない", () => {
+  const shigikai = CATEGORIES.find((c) => c.key === "shigikai");
+  const pages = [
+    categoryPage(shigikai, [article({ category: "市議会", slug: "gikai-test" })], SITE),
+    gikaiGuidePage(SITE),
+    articlePage(article({ category: "市議会", slug: "gikai-test", giin: ["test-giin"] }), SITE, [giin]),
+  ];
+  for (const html of pages) assert.equal(html.includes('href="/giin/'), !GIIN_PAGES_HIDDEN);
 });
 
 test("市議会カテゴリ・市議会ガイド・議案採決一覧・市議会記事には noindex が付かない", () => {

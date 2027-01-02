@@ -15,6 +15,7 @@ import {
   guidePage,
   giinPage,
   giinIndexPage,
+  GIIN_PAGES_HIDDEN,
   privacyPage,
   aboutPage,
   guideCharactersPage,
@@ -651,7 +652,7 @@ function main() {
   // 未マッチURL用。Cloudflare Pagesがルート直下の404.htmlをHTTP 404で自動配信する（sitemap・検索インデックスには載せない）
   writeFile("404.html", notFoundPage(SITE_URL));
 
-  const giinWithArticles = giinList.filter(
+  const giinWithArticles = GIIN_PAGES_HIDDEN ? [] : giinList.filter(
     (giin) => publishedArticles.filter((a) => (a.giin ?? []).includes(giin.slug)).length > 0,
   );
   for (const giin of giinWithArticles) {
@@ -711,6 +712,8 @@ function main() {
       "/articles/hoiku-nyusho-r9-4gatsu.html /category/kosodate/guide 301",
       "/articles/youth-hokenroom-2026 /articles/kodomo-sodan-madoguchi-2026 301",
       "/articles/youth-hokenroom-2026.html /articles/kodomo-sodan-madoguchi-2026 301",
+      // 議員活動サマリーの一時非公開。再公開するので、ブラウザに記憶される301ではなく302にする
+      ...(GIIN_PAGES_HIDDEN ? ["/giin /category/shigikai 302", "/giin/* /category/shigikai 302"] : []),
     ].join("\n") + "\n"
   );
 

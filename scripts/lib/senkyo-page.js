@@ -27,17 +27,24 @@ export function validateSenkyo(d) {
   for (const k of ["confirmedAt", "publishedAt", "lastUpdated", "termEnds"]) if (!isDate(d?.[k])) errors.push(`${k} は YYYY-MM-DD にしてください`);
   for (const k of ["electionDate", "noticeDate"]) if (d?.[k] !== null && !isDate(d?.[k])) errors.push(`${k} は null（未発表）か YYYY-MM-DD にしてください`);
   // 日付を入れるときは、根拠を書き分ける。ken-plan＝兵庫県選管の選挙スケジュールの「予定」、senkan＝市選管の決定・発表、
-  // senkan-election＝投票日は市選管も案内（告示日は兵庫県選管の公表による予定のまま）
+  // tokurei＝統一地方選挙の特例法で告示日・投票日が決まっている（市選管が告示日を案内したかは senkanNoticeAnnounced で別に持つ）
   if (d?.electionDate || d?.noticeDate) {
-    if (!["ken-plan", "senkan", "senkan-election"].includes(d?.dateBasis)) errors.push("日付を入れるときは dateBasis を ken-plan・senkan・senkan-election のいずれかにしてください");
-    if (["ken-plan", "senkan-election"].includes(d?.dateBasis) && !d.sources?.ken) errors.push("dateBasis が ken-plan / senkan-election のときは出典 ken（兵庫県の選挙スケジュール）が必要です");
-    if (d?.dateBasis === "senkan-election" && !d.sources?.setsumeikai) errors.push("dateBasis が senkan-election のときは、投票日を案内した市選管の出典（setsumeikai）が必要です");
+    if (!["ken-plan", "senkan", "tokurei"].includes(d?.dateBasis)) errors.push("日付を入れるときは dateBasis を ken-plan・senkan・tokurei のいずれかにしてください");
+    if (["ken-plan", "tokurei"].includes(d?.dateBasis) && !d.sources?.ken) errors.push("dateBasis が ken-plan / tokurei のときは出典 ken（兵庫県の選挙スケジュール）が必要です");
+    if (d?.dateBasis === "tokurei") {
+      for (const k of ["tokurei", "setsumeikai"]) if (!d.sources?.[k]) errors.push(`dateBasis が tokurei のときは出典 ${k} が必要です`);
+      if (typeof d.senkanNoticeAnnounced !== "boolean") errors.push("senkanNoticeAnnounced は true か false にしてください");
+    }
   }
   const s = d?.setsumeikai;
   if (s !== undefined) {
     for (const k of ["date", "deadline"]) if (!isDate(s?.[k])) errors.push(`setsumeikai.${k} は YYYY-MM-DD にしてください`);
     for (const k of ["time", "place", "target", "contact"]) if (typeof s?.[k] !== "string" || !s[k].trim()) errors.push(`setsumeikai.${k} は空でない文字列にしてください`);
     if (!d.sources?.[s?.sourceId]) errors.push("setsumeikai の出典がありません");
+  }
+  if (d?.kengi !== undefined) {
+    for (const k of ["noticeDate", "electionDate"]) if (!isDate(d.kengi?.[k])) errors.push(`kengi.${k} は YYYY-MM-DD にしてください`);
+    for (const k of ["kengi", "koshoku", "shikorei", "meibo"]) if (!d.sources?.[k]) errors.push(`県議選の説明には出典 ${k} が必要です`);
   }
   for (const u of d?.updates ?? []) {
     if (!isDate(u?.date) || typeof u?.text !== "string" || !u.text.trim()) errors.push("updates は date（YYYY-MM-DD）と text を持たせてください");
@@ -75,12 +82,11 @@ export function senkyoPage(d, siteUrl, relatedArticles = []) {
   const dateText = d.electionDate ? `${ymd(d.electionDate)}（${wd(d.electionDate)}）` : "未発表";
   const noticeText = d.noticeDate ? `${ymd(d.noticeDate)}（${wd(d.noticeDate)}）` : "未発表";
   const plan = d.dateBasis === "ken-plan";
-  // 投票日は市選管も案内、告示日は県選管の公表による予定（senkan-election）
-  const mixed = d.dateBasis === "senkan-election";
+  const law = d.dateBasis === "tokurei";
   const dated = Boolean(d.electionDate && d.noticeDate);
-  const basisText = plan ? "兵庫県選挙管理委員会の公表による予定" : mixed ? "宝塚市・兵庫県の選挙管理委員会が案内" : "選挙管理委員会の発表";
-  const noticePlan = plan || mixed;
+  const basisText = plan ? "兵庫県選挙管理委員会の公表による予定" : law ? "特例法で定められた日" : "選挙管理委員会の発表";
   const sm = d.setsumeikai;
+  const kg = d.kengi;
   const updatesHtml = (d.updates ?? []).length
     ? `<aside class="sk-news" aria-labelledby="sk-news-h"><p class="sk-news__h" id="sk-news-h">更新情報</p><ul role="list">${d.updates.map((u) => `<li><b>${esc(ymd(u.date))}</b>${esc(u.text)}（<a href="${esc(d.sources[u.sourceId].url)}" target="_blank" rel="noopener">出典</a>）</li>`).join("")}</ul></aside>`
     : "";
@@ -116,25 +122,35 @@ ${[
   // 1. 日程（タイムライン）
   const tl = [
     { when: "2026年5月22日", what: "議員定数を26人から25人に減らす条例改正が可決", state: "done" },
-    ...(mixed
+    ...(law
       ? [
-          { when: "2026年12月15日", what: "兵庫県選挙管理委員会の選挙スケジュールで、告示日（4月18日）・投票日（4月25日）の予定と即日開票が公表", state: "done" },
+          { when: "2026年11月18日", what: "統一地方選挙の特例法が公布・施行。市議会議員選挙の告示日は4月18日、投票日は4月25日と定められる", state: "done" },
+          { when: "2026年12月15日", what: "兵庫県選挙管理委員会の選挙スケジュールに、同じ日程と即日開票の予定が掲載", state: "done" },
           { when: "2026年12月28日", what: "宝塚市選挙管理委員会が、立候補予定者説明会の開催を発表（市議会議員選挙を「令和9年4月25日執行」と案内）", state: "done" },
-          { when: `${ymd(d.confirmedAt)}現在`, what: "告示日は、兵庫県選挙管理委員会の公表による予定です。宝塚市選挙管理委員会による告示日の案内は、まだ確認できていません", state: "now" },
+          { when: `${ymd(d.confirmedAt)}現在`, what: d.senkanNoticeAnnounced ? "宝塚市選挙管理委員会も、告示日と投票日を案内しています" : "宝塚市選挙管理委員会は投票日を案内しています。告示日の案内は、まだ確認できていません", state: "now" },
           ...(sm ? [{ when: `${ymd(sm.date)}（${wd(sm.date)}）${sm.time.replace(/から$/, "")}`, what: `立候補予定者説明会（${sm.place}）。立候補予定者とその関係者向けの手続きの説明会で、一般の人向けの催しではありません。申込は${md(sm.deadline)}（${wd(sm.deadline)}）まで`, state: "next" }] : []),
+          { when: "2027年2月15日〜3月26日", what: "市議会の3月定例会（市議会の会期日程による）", state: "next" },
+          ...(kg ? [{ when: `${ymd(kg.electionDate)}（${wd(kg.electionDate)}）`, what: `別の選挙：兵庫県議会議員選挙の投票日（告示は${md(kg.noticeDate)}）`, state: "next" }] : []),
         ]
       : []),
-    mixed ? null : dated
+    law ? null : dated
       ? { when: `${ymd(d.confirmedAt)}現在`, what: plan ? `兵庫県選挙管理委員会の選挙スケジュールで、告示日・投票日の予定が公表されています${d.sources.ken.label.replace(/^.*「選挙スケジュール」/, "")}。宝塚市選挙管理委員会の発表は、まだ確認できていません` : "選挙管理委員会が、告示日・投票日を発表しました", state: "now" }
       : { when: `${ymd(d.confirmedAt)}現在`, what: "投票日・告示日は、まだ発表されていません", state: "now" },
-    { when: `告示日（${noticeText}${noticePlan ? "予定" : ""}）`, what: "立候補の受付。ここから選挙運動が始まります。候補者の一覧は、選挙管理委員会の公表を確認してから、このページに載せます", state: "next" },
+    { when: `告示日 ${noticeText}${plan ? "予定" : ""}`, what: "立候補の受付。ここから選挙運動が始まります。候補者の一覧は、選挙管理委員会の公表を確認してから、このページに載せます", state: "next" },
     { when: "告示日の翌日〜投票日の前日", what: "期日前投票ができます（場所・時間は選挙ごとに選挙管理委員会が発表）", state: "next" },
-    { when: `投票日（${dateText}${plan ? "予定" : ""}）`, what: `投票所は午前7時〜午後8時（市の「投票の種類」のページの記載）${noticePlan ? "。兵庫県の公表では即日開票" : ""}`, state: "next" },
+    { when: `投票日 ${dateText}${plan ? "予定" : ""}`, what: `投票所は午前7時〜午後8時（市の「投票の種類」のページの記載）${plan || law ? "。兵庫県の公表では即日開票" : ""}`, state: "next" },
     { when: `${ymd(d.termEnds)}`, what: "今の議員の任期が満了", state: "next" },
   ].filter(Boolean);
   const timeline = `<ol class="sk-tl" role="list">${tl.map((x) => `<li class="sk-tl__item is-${x.state}"><span class="sk-tl__dot" aria-hidden="true"></span><span class="sk-tl__when">${esc(x.when)}${x.state === "now" ? '<span class="sk-badge">いまここ</span>' : ""}</span><span class="sk-tl__what">${esc(x.what)}</span></li>`).join("")}</ol>`;
   const prev = `<p class="sk-note">参考：前回（${last.year}年）は、告示日が${md(last.notice)}、投票日が${md(last.date)}でした（告示から投票日まで7日間）。</p>`;
-  const nittei = sec("nittei", "1", "選挙はいつ？", `${say("wan", "wan-board", "選挙はいつあるの？")}${say("madoka", "madoka-guide", `今の議員の任期は<b>${esc(ymd(d.termEnds))}</b>まで。任期満了による選挙は、原則としてその前の30日以内に行われます。${dated ? (mixed ? `<b>投票日は${esc(dateText)}</b>です（宝塚市選挙管理委員会・兵庫県選挙管理委員会の案内）。告示日は、兵庫県選挙管理委員会の公表では<b>${esc(noticeText)}の予定</b>です。開票は投票日の当日です（同）。` : `${plan ? "兵庫県選挙管理委員会の公表では、" : ""}<b>投票日は${esc(dateText)}、告示日は${esc(noticeText)}${plan ? "の予定" : ""}</b>です。${plan ? "開票は投票日の当日です。" : ""}`) : "<b>投票日と告示日は、まだ発表されていません</b>。"}`)}${timeline}${prev}${srcLinks(d, [...(d.sources.setsumeikai && mixed ? ["setsumeikai"] : []), ...(d.sources.ken && dated ? ["ken"] : []), "ninki", "kekka", "kijitsumae", "shurui"])}`);
+  // 法律で決まっていることと、県・市の選管が発表したことを分けて見せる
+  const basisTable = law
+    ? `<h3 class="sk-h3">日程の根拠と、選挙管理委員会の発表</h3><div class="sk-table-wrap" tabindex="0" role="region" aria-label="日程の根拠の表（横にスクロールできます）"><table class="sk-table sk-table--text"><thead><tr><th scope="col">日程</th><th scope="col">法律（特例法）</th><th scope="col">兵庫県選挙管理委員会</th><th scope="col">宝塚市選挙管理委員会</th></tr></thead><tbody><tr><th scope="row">告示日<br>${md(d.noticeDate)}（${wd(d.noticeDate)}）</th><td>第2条で定められている</td><td>予定として公表</td><td>${d.senkanNoticeAnnounced ? "案内あり" : `案内は未確認（${md(d.confirmedAt)}時点）`}</td></tr><tr><th scope="row">投票日<br>${md(d.electionDate)}（${wd(d.electionDate)}）</th><td>第1条で定められている</td><td>予定として公表</td><td>案内あり（12月28日）</td></tr></tbody></table></div><p class="sk-note">特例法は、2027年3月から5月に任期が満了する自治体の選挙の日程を、原則として全国でそろえる法律です。</p>`
+    : "";
+  const kengiBlock = kg
+    ? `<div class="sk-two" id="kengi"><h3 class="sk-h3">4月は、選挙が2つあります</h3><div class="sk-two__row"><div class="sk-way"><b>兵庫県議会議員選挙</b><span class="sk-two__d">${md(kg.electionDate)}（${wd(kg.electionDate)}）投票</span><span>告示は${md(kg.noticeDate)}（${wd(kg.noticeDate)}）。宝塚市選挙区の定数は${kg.seats}人</span></div><div class="sk-way is-main"><b>宝塚市議会議員選挙</b><span class="sk-two__d">${md(d.electionDate)}（${wd(d.electionDate)}）投票</span><span>告示は${md(d.noticeDate)}（${wd(d.noticeDate)}）。定数は${d.seats.next}人</span></div></div><p class="sk-note">投票日が2週間違う、別々の選挙です。引っ越した人は、投票できる条件も違います（<a href="#hikkoshi">引っ越した人の投票</a>）。</p></div>`
+    : "";
+  const nittei = sec("nittei", "1", "選挙はいつ？", `${say("wan", "wan-board", "選挙はいつあるの？")}${say("madoka", "madoka-guide", `今の議員の任期は<b>${esc(ymd(d.termEnds))}</b>まで。任期満了による選挙は、原則としてその前の30日以内に行われます。${dated ? (law ? `2027年は、全国の日程をそろえる特例法で、<b>告示日は${esc(noticeText)}、投票日は${esc(dateText)}</b>と定められています。開票は投票日の当日の予定です（兵庫県選挙管理委員会の公表）。` : `${plan ? "兵庫県選挙管理委員会の公表では、" : ""}<b>投票日は${esc(dateText)}、告示日は${esc(noticeText)}${plan ? "の予定" : ""}</b>です。${plan ? "開票は投票日の当日です。" : ""}`) : "<b>投票日と告示日は、まだ発表されていません</b>。"}`)}${basisTable}${kengiBlock}<h3 class="sk-h3">これまでと、これからの流れ</h3>${timeline}${prev}${srcLinks(d, [...(law ? ["tokurei", "setsumeikai", "kaiki"] : []), ...(d.sources.ken && dated ? ["ken"] : []), ...(kg ? ["kengi"] : []), "ninki", "kekka", "kijitsumae", "shurui"])}`);
 
   // 2. 市議会のしくみ（図解）
   const shikumiFig = `<figure class="sk-fig" aria-labelledby="sk-shikumi-t"><figcaption id="sk-shikumi-t" class="sk-fig__t">市民・市議会・市長の関係</figcaption>
@@ -154,7 +170,7 @@ ${[
   const seatsRow = (n, hl) => `<span class="sk-seats" role="img" aria-label="${n}人">${Array.from({ length: 30 }, (_, i) => `<i class="${i < n ? (hl && i === n - 1 ? "is-on is-last" : "is-on") : "is-off"}"></i>`).join("")}</span>`;
   const teisuFig = `<figure class="sk-fig" aria-labelledby="sk-teisu-t"><figcaption id="sk-teisu-t" class="sk-fig__t">議員定数の移り変わり</figcaption><ul class="sk-seatlist" role="list">${d.seatHistory.map((s, i) => `<li class="${i === d.seatHistory.length - 1 ? "is-next" : ""}"><span class="sk-seatlist__lbl">${esc(s.label)}</span>${seatsRow(s.seats, false)}<b class="sk-seatlist__n">${s.seats}人</b></li>`).join("")}</ul><p class="sk-fig__cap">丸1つが議員1人です。</p></figure>`;
   const teisu = sec("teisu", "3", "選ぶ議員は25人に", `${say("wan", "wan-board", "議員の数って、決まっているの？")}${say("madoka", "madoka-guide", `条例で決まっています。2026年5月22日に、定数を<b>${d.seats.current}人から${d.seats.next}人</b>にする条例改正が可決されました。<b>次の一般選挙（2027年の選挙）から</b>適用されます。`)}${teisuFig}
-<ul class="sk-points" role="list"><li>はじめの案は「24人」でしたが、総務常任委員会で「25人」に修正され、本会議で修正のとおり可決（賛成多数）されました。</li><li>条例の附則に「公布の日以後初めてその期日を告示される一般選挙から施行する」とあります。今の議員の任期中は${d.seats.current}人のままです。</li><li>市選挙管理委員会の「任期満了日一覧」は、${esc(ymd(d.confirmedAt))}時点で定数を${d.seats.current}人と表示しています（2026年3月更新で、条例改正より前の掲載です）。</li></ul>${srcLinks(d, ["giin13", "shusei13", "shingi", "gaiyo"])}`);
+<ul class="sk-points" role="list"><li>はじめの案は「24人」でしたが、総務常任委員会で「25人」に修正され、本会議で修正のとおり可決（賛成多数）されました。</li><li>条例の附則に「公布の日以後初めてその期日を告示される一般選挙から施行する」とあります。今の議員の任期中は、条例の定数は${d.seats.current}人のままです。${d.members ? `いまの議員は${d.members}人で、${d.seats.current - d.members}人欠けています。` : ""}</li><li>市選挙管理委員会の「任期満了日一覧」は、${esc(ymd(d.confirmedAt))}時点で定数を${d.seats.current}人と表示しています（2026年3月更新で、条例改正より前の掲載です）。</li></ul>${srcLinks(d, ["giin13", "shusei13", "shingi", "gaiyo", "ninki"])}`);
 
   // 4. 投票率（グラフ）
   const maxRate = 50;
@@ -173,17 +189,26 @@ ${[
 </ol>`;
   const ways = `<div class="sk-ways">
 <div class="sk-way"><b>投票日に投票</b><span>入場整理券に書かれた投票所で。午前7時〜午後8時</span><a href="${esc(d.sources.shurui.url)}" target="_blank" rel="noopener">投票の種類（市のページ）</a></div>
-<div class="sk-way"><b>期日前投票</b><span>告示日の翌日から投票日の前日まで。市役所など市内の期日前投票所で。場所と時間は選挙ごとに発表されます</span><a href="${esc(d.sources.kijitsumae.url)}" target="_blank" rel="noopener">期日前投票（市のページ）</a></div>
+<div class="sk-way"><b>期日前投票</b><span>告示日の翌日から投票日の前日まで。市役所など市内の期日前投票所で。今回の場所と時間の発表は、${md(d.confirmedAt)}時点で確認できていません</span><a href="${esc(d.sources.kijitsumae.url)}" target="_blank" rel="noopener">期日前投票（市のページ）</a>${d.sources.basho ? `<a href="${esc(d.sources.basho.url)}" target="_blank" rel="noopener">ふだんの会場と時間（市のページ）</a>` : ""}</div>
 <div class="sk-way"><b>不在者投票</b><span>出張先など、宝塚市の外にいる人や、指定の病院・施設に入っている人など</span><a href="${esc(d.sources.fuzaisha.url)}" target="_blank" rel="noopener">不在者投票（市のページ）</a></div>
 </div>`;
-  const tohyo = sec("tohyo", "5", "投票の方法", `${say("wan", "wan-board", "はじめての投票、どうすればいいの？")}${say("madoka", "madoka-guide", "流れは4ステップです。今回の選挙の投票所や期日前投票の場所・時間は、選挙管理委員会の発表後にこのページでも案内します。")}${howSteps}${ways}${srcLinks(d, ["senkyoken", "shurui", "kijitsumae", "fuzaisha"])}`);
+  const moveTable = kg
+    ? `<div id="hikkoshi"><h3 class="sk-h3">引っ越した人の投票（市議選と県議選の違い）</h3><div class="sk-table-wrap" tabindex="0" role="region" aria-label="引っ越した人の投票の表（横にスクロールできます）"><table class="sk-table sk-table--text"><thead><tr><th scope="col">引っ越しの状況</th><th scope="col">宝塚市議選（${md(d.electionDate)}）</th><th scope="col">県議選（${md(kg.electionDate)}）</th></tr></thead><tbody>${[
+      ["宝塚市内で引っ越した", "投票できます", "投票できます"],
+      ["宝塚市から、兵庫県内の別の市・町へ移った", "<b>投票できません</b>", "条件を満たせば投票できます（※）"],
+      ["宝塚市から、兵庫県の外へ移った", "<b>投票できません</b>", "<b>投票できません</b>"],
+      ["兵庫県内の別の市・町から宝塚市へ移って、3か月未満", "<b>投票できません</b>", "条件を満たせば、前に住んでいた市・町で投票できます（※）"],
+      ["兵庫県の外から宝塚市へ移って、3か月未満", "<b>投票できません</b>", "<b>投票できません</b>"],
+    ].map(([a, b, c]) => `<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join("")}</tbody></table></div><ul class="sk-points" role="list"><li>どちらの選挙も、日本国民で18歳以上、選挙人名簿に登録されていることなどが前提です。市内で引っ越した人は、宝塚市に続けて3か月以上住所があることも必要です。</li><li>3か月は、宝塚市に転入届を出した日から、選挙管理委員会が名簿への登録のために定める日までで数えます。投票日までではありません。今回のその日は、${md(d.confirmedAt)}時点で確認できていません。1月ごろに転入した人は、選挙管理委員会に確認してください。</li><li>※ 県議選の条件：兵庫県内の1つの市・町に続けて3か月以上住所があったことがあり、その後も続けて兵庫県内に住所があること。新しい市・町の選挙人名簿に登録されるまでは、名簿に登録されている前の市・町で投票します。</li><li>※ その場合は、投票のときに、続けて兵庫県内に住所があることを示す証明書を見せるか、確認を受ける必要があります。証明書は市区町村の窓口で申請できます。</li><li>市議選は、投票日に宝塚市に住所があることが必要です。期日前投票は、投票する日で判断します。不在者投票をしたあと、投票日までに市外へ移る人は、選挙管理委員会に確認してください。</li><li>自分が当てはまるか迷うときは、宝塚市選挙管理委員会（電話0797-77-2032）へ。</li></ul></div>`
+    : "";
+  const tohyo = sec("tohyo", "5", "投票の方法", `${say("wan", "wan-board", "はじめての投票、どうすればいいの？")}${say("madoka", "madoka-guide", "流れは4ステップです。今回の選挙の投票所や期日前投票の場所・時間は、選挙管理委員会の発表後にこのページでも案内します。")}${howSteps}${ways}${moveTable}${srcLinks(d, [...(kg ? ["koshoku", "shikorei", "meibo"] : []), "senkyoken", "shurui", "kijitsumae", ...(d.sources.basho ? ["basho"] : []), "fuzaisha"])}`);
 
   // 6. Q&A
   const qa = [
     ["候補者は、もう決まっているの？", `立候補の受付は告示日です。${sm ? `${md(sm.date)}の立候補予定者説明会は、立候補を予定している人と関係者向けの手続きの説明会で、候補者が決まるのは告示日の立候補の受付です。` : ""}宝塚Todayは、選挙管理委員会が公表した内容を確認してから、全員を同じ形式で、公表の順に載せます。うわさや出馬予定の報道をもとにした一覧は作りません。`],
     ["どの候補がいいか、教えてくれる？", "宝塚Todayは、特定の候補者・政党・会派を支持したり、批判したりしません。採点やランキング、AIによる「おすすめ」、当落の予想や人気投票も行いません。"],
     ["候補者を選ぶ前に、何を見ればいい？", "市議会で何が話し合われてきたかは、会議録や議案の結果で確かめられます。宝塚Todayでは、一般質問の一覧や議案採決一覧で整理しています（下の「関連ページ」）。"],
-    ["引っ越したばかりでも投票できる？", "宝塚市の選挙で投票するには、宝塚市に3か月以上住所があることが必要です。くわしくは選挙管理委員会にご確認ください。"],
+    ["引っ越したら投票できる？", "市議選で投票するには、宝塚市に続けて3か月以上住所があり、選挙人名簿に登録されていることが必要です。3か月は、投票日までで数えるのではありません。投票する前に市外へ移った人は、宝塚市議選では投票できません。県議選は条件が違います。「投票の方法」の表で確かめてください。"],
   ];
   const qaHtml = sec("qa", "6", "まどかとワンのQ&A", `<div class="sk-qa">${qa.map(([q, a], i) => `<div class="sk-qa__item">${say("wan", i % 2 ? "wan-cheer" : "wan-board", esc(q))}${say("madoka", ["madoka-guide", "madoka-point", "madoka-think", "madoka-guide"][i], esc(a))}</div>`).join("")}</div>`);
 
@@ -197,7 +222,7 @@ ${[
   ];
   const relatedHtml = `<section class="sk-sec" id="kanren" aria-labelledby="kanren-h"><h2 class="sk-h2" id="kanren-h"><span class="sk-h2__num" aria-hidden="true">＋</span>関連ページ</h2><ul class="sk-cards" role="list">${related.map((r) => `<li><a class="sk-card" href="${esc(r.href)}"><span class="sk-card__tag">${esc(r.tag)}</span><span class="sk-card__title">${esc(r.title)}</span><span class="sk-card__sub">${esc(r.sub)}</span></a></li>`).join("")}</ul></section>`;
 
-  const policy = `<aside class="sk-policy" aria-labelledby="sk-policy-h"><h2 class="sk-policy__h" id="sk-policy-h">このページの方針</h2><ul role="list"><li>特定の候補者・政党・会派を支持したり、批判したりしません。案内役のまどか・たからワンも同じです</li><li>選挙管理委員会と市議会の公式資料だけを出典にし、まだ発表されていないことは「未発表」と書きます</li><li>候補者の一覧は、告示日に選挙管理委員会の公表を確認してから載せます</li><li>誤りに気づいたら、<a href="/goiken">ご意見箱</a>または<a href="/contact">お問い合わせ</a>からお知らせください</li></ul></aside>`;
+  const policy = `<aside class="sk-policy" aria-labelledby="sk-policy-h"><h2 class="sk-policy__h" id="sk-policy-h">このページの方針</h2><ul role="list"><li>特定の候補者・政党・会派を支持したり、批判したりしません。案内役のまどか・たからワンも同じです</li><li>法令と、選挙管理委員会・市議会の公式資料だけを出典にし、まだ発表されていないことは「未発表」と書きます</li><li>候補者の一覧は、告示日に選挙管理委員会の公表を確認してから載せます</li><li>誤りに気づいたら、<a href="/goiken">ご意見箱</a>または<a href="/contact">お問い合わせ</a>からお知らせください</li></ul></aside>`;
 
   const bodyHtml = `<nav class="breadcrumb"><a href="/">トップ</a> &gt; <a href="/category/shigikai">市議会ウォッチ</a> &gt; 2027年市議選 特設ページ</nav>
 <div class="sk">

@@ -1,14 +1,21 @@
 {
   "slug": "2027-shigi",
   "title": "2027年 宝塚市議会議員選挙 特設ページ",
-  "description": "2027年4月25日（日）投票の宝塚市議会議員選挙について、日程、定数（次回から25人）、過去の投票率、投票の方法、市議会のしくみを、選挙管理委員会と市議会の公式資料をもとに図解で整理しました。告示日は兵庫県選挙管理委員会の公表で4月18日（日）の予定です。",
-  "confirmedAt": "2026-12-30",
+  "description": "2027年4月25日（日）投票の宝塚市議会議員選挙について、日程、定数（次回から25人）、過去の投票率、投票の方法、市議会のしくみを、選挙管理委員会と市議会の公式資料をもとに図解で整理しました。告示日は4月18日（日）です。4月11日（日）投票の県議会議員選挙との違いと、引っ越した人の投票もまとめています。",
+  "confirmedAt": "2027-01-02",
   "publishedAt": "2026-12-25",
-  "lastUpdated": "2026-12-30",
+  "lastUpdated": "2027-01-02",
   "termEnds": "2027-04-29",
   "electionDate": "2027-04-25",
   "noticeDate": "2027-04-18",
-  "dateBasis": "senkan-election",
+  "dateBasis": "tokurei",
+  "senkanNoticeAnnounced": false,
+  "members": 25,
+  "kengi": {
+    "noticeDate": "2027-04-02",
+    "electionDate": "2027-04-11",
+    "seats": 3
+  },
   "seats": {
     "current": 26,
     "next": 25
@@ -84,6 +91,34 @@
     }
   ],
   "sources": {
+    "tokurei": {
+      "label": "e-Gov法令検索「地方公共団体の議会の議員及び長の選挙期日等の臨時特例に関する法律」（令和8年法律第83号）",
+      "url": "https://laws.e-gov.go.jp/law/508AC0000000083"
+    },
+    "koshoku": {
+      "label": "e-Gov法令検索「公職選挙法」（第9条・第21条・第22条・第42条～第44条）",
+      "url": "https://laws.e-gov.go.jp/law/325AC1000000100"
+    },
+    "shikorei": {
+      "label": "e-Gov法令検索「公職選挙法施行令」（第34条の2）",
+      "url": "https://laws.e-gov.go.jp/law/325CO0000000089"
+    },
+    "meibo": {
+      "label": "宝塚市選挙管理委員会「選挙人名簿」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/senkanmeibo/1000998.html"
+    },
+    "kengi": {
+      "label": "兵庫県選挙管理委員会「令和9年執行兵庫県議会議員選挙」（2026年12月25日更新）",
+      "url": "https://web.pref.hyogo.lg.jp/si01/senkyo/2027kengi.html"
+    },
+    "kaiki": {
+      "label": "宝塚市議会「市議会の会期」（2026年12月25日更新）",
+      "url": "https://www.city.takarazuka.hyogo.jp/1060687/gikai/annai/1000793/1006100.html"
+    },
+    "basho": {
+      "label": "宝塚市選挙管理委員会「期日前投票所の場所及び投票時間等」",
+      "url": "https://www.city.takarazuka.hyogo.jp/senkan/1028224.html"
+    },
     "setsumeikai": {
       "label": "宝塚市選挙管理委員会「宝塚市議会議員選挙立候補予定者説明会の開催について」（2026年12月28日更新）",
       "url": "https://www.city.takarazuka.hyogo.jp/senkan/1010528.html"
@@ -175,6 +210,11 @@
     "sourceId": "setsumeikai"
   },
   "updates": [
+    {
+      "date": "2027-01-02",
+      "text": "告示日（4月18日）と投票日（4月25日）が、統一地方選挙の特例法で定められていることを確認し、告示日を「予定」としていた説明を直しました。県議会議員選挙との違いと、引っ越した人の投票についても加えました",
+      "sourceId": "tokurei"
+    },
     {
       "date": "2026-12-28",
       "text": "宝塚市選挙管理委員会が、市議会議員選挙（2027年4月25日執行）の立候補予定者説明会（2月10日）の開催を発表しました。投票日は、兵庫県選挙管理委員会の公表に加えて、市選挙管理委員会からも案内されています",

@@ -403,7 +403,7 @@ export function articlePage(article, siteUrl, giinList = [], articlesBySlug = ne
   const aiEditorialBadge = isShigikai ? `<p class="badge-line"><span class="badge-ai-editorial">AI要約・編集確認済</span></p>` : "";
   const shigikaiDisclosure = isShigikai ? SHIGIKAI_DISCLOSURE : "";
   const giinLinkBox =
-    isShigikai && Array.isArray(article.giin) && article.giin.length > 0
+    !GIIN_PAGES_HIDDEN && isShigikai && Array.isArray(article.giin) && article.giin.length > 0
       ? `<div class="giin-link-box">
 ${icon("user")}
 <div>この記事で発言した議員：${article.giin.map((slug) => `<a href="/giin/${escapeHtml(slug)}">${escapeHtml(findGiinName(slug) ?? slug)}議員の発言記録を見る →</a>`).join("、")}</div>
@@ -1271,7 +1271,7 @@ export function categoryPage(category, articles, siteUrl, guidesForCategory = []
   const isShigikai = category.key === "shigikai";
   const items = articles.map(isShigikai ? gikaiRow : headlineRow).join("\n");
   const giinLink = isShigikai
-    ? `<p class="panel-note"><a href="/giin/">議員活動サマリー一覧を見る →</a>　<a href="/category/shigikai/guide">市議会のしくみ・このページの見方 →</a></p>`
+    ? `<p class="panel-note">${GIIN_PAGES_HIDDEN ? "" : `<a href="/giin/">議員活動サマリー一覧を見る →</a>　`}<a href="/category/shigikai/guide">市議会のしくみ・このページの見方 →</a></p>`
     : "";
   const gianCta = hasGianPage
     ? `<a class="gian-cta-card" href="/category/shigikai/gian">
@@ -1785,6 +1785,11 @@ ${rankingOrRecentPanel(ranking, recentArticles, 10, false, "h1")}
 // ページは公開したままで、市議会記事からの導線・サイト内検索も残す。build.js の sitemap もこの値を参照する
 export const GIIN_PAGES_NOINDEX = true;
 
+// 2027年市議選が終わるまで、議員活動サマリーを一時的に非公開にする（掲載が現職の一部だけで、選挙前に公平に扱えないため）。
+// データ（data/giin.json、記事の giin）とページの生成処理は残す。再公開は false に戻すだけ。
+// true の間は、ページ・内部リンク・サイト内検索・sitemap に出さず、/giin/ のURLは市議会ウォッチへ一時転送する
+export const GIIN_PAGES_HIDDEN = true;
+
 // 議員活動サマリー：本人の公開発言（市議会会議録）を時系列で並べるのみ。スコア化・ランキング・評価は行わない
 export function giinPage(giin, relatedArticles, siteUrl) {
   const canonicalUrl = `${siteUrl}/giin/${giin.slug}`;
@@ -1893,6 +1898,7 @@ export function gikaiGuidePage(siteUrl) {
     chukei: "https://www.city.takarazuka.hyogo.jp/1060687/gikai/gikaikoho/1022175.html",
     seigan: "https://www.city.takarazuka.hyogo.jp/1060687/gikai/minnanogikai/1000990.html",
     gian: "https://www.city.takarazuka.hyogo.jp/1060687/gikai/katsudo/1000795/index.html",
+    teisu: "https://www.city.takarazuka.hyogo.jp/1060687/gikai/katsudo/1000795/1041633/1041643.html",
   };
 
   const TOC = [
@@ -1908,7 +1914,7 @@ export function gikaiGuidePage(siteUrl) {
   const FAQ = [
     {
       q: "市議会は何をするところ？",
-      a: "市民が選挙で選んだ議員で構成される議決機関で、市の条例を設けたり予算を定めたりします。議員の条例定数は26人です。",
+      a: "市民が選挙で選んだ議員で構成される議決機関で、市の条例を設けたり予算を定めたりします。議員の条例定数は26人で、2027年4月の市議会議員選挙から25人になります。",
     },
     {
       q: "「本会議」と「委員会」はどう違う？",
@@ -1923,7 +1929,7 @@ export function gikaiGuidePage(siteUrl) {
   const WATCH_ROWS = [
     ["条例・予算・議案がどう決まったか", '<a href="/category/shigikai/gian">議案採決一覧</a>'],
     ["市の財政状況", '<a href="/category/shigikai/zaisei-watch">財政ウォッチ</a>'],
-    ["議員ごとの発言", '<a href="/giin/">議員活動サマリー</a>'],
+    ...(GIIN_PAGES_HIDDEN ? [] : [["議員ごとの発言", '<a href="/giin/">議員活動サマリー</a>']]),
     ["会議ごとの要点", `<a href="${categoryPath("shigikai")}">市議会ウォッチ（記事一覧）</a>`],
     [
       "発言の一字一句・公式記録",
@@ -1969,7 +1975,7 @@ ${tocHtml}
 <h2>${icon("building")}市議会は何を決めるところ？</h2>
 <div class="rule-card">市議会は、市民が選挙で選んだ議員で構成される<strong>議決機関</strong>です。市長は執行機関にあたり、両者は車の両輪のようにともに市政に関わります。</div>
 <div class="rule-card">基本的な権限は<strong>議決権</strong>で、市の条例を設けたり、予算を定めたりします。このほかに、予算を除く議案の提出権、副市長や教育委員などの選任についての同意権、市の事務に対する検査権、請願・陳情の受理権などがあります。</div>
-<div class="rule-card">議員の<strong>条例定数は26人</strong>です。議長と副議長は、議員の中から議会の選挙によって選ばれます。</div>
+<div class="rule-card">議員の<strong>条例定数は26人</strong>です。2026年5月に可決された条例改正で、2027年4月25日投票の市議会議員選挙から<strong>25人</strong>になります（<a href="/senkyo/2027-shigi#teisu">定数の移り変わり</a>）。議長と副議長は、議員の中から議会の選挙によって選ばれます。</div>
 </section>
 
 <section class="guide-section" id="honkaigi">
@@ -2020,14 +2026,14 @@ ${watchTableHtml}
 <a href="${categoryPath("shigikai")}">市議会ウォッチ一覧を見る →</a>
 <a href="/category/shigikai/gian">議案採決一覧を見る →</a>
 <a href="/category/shigikai/zaisei-watch">財政ウォッチを見る →</a>
-<a href="/giin/">議員活動サマリー一覧を見る →</a>
+${GIIN_PAGES_HIDDEN ? "" : `<a href="/giin/">議員活動サマリー一覧を見る →</a>`}
 </div>
 </section>
 
 ${faqHtml}
 
 <p class="source-note">出典：<a href="${SRC.towa}" target="_blank" rel="noopener">宝塚市議会「市議会とは」</a>（公式情報をもとに編集部がまとめました。会期や手続きは変わることがあるため、利用前に出典元で確認してください）</p>
-<p class="article-source">追加出典：<a href="${SRC.gaiyo}" target="_blank" rel="noopener">宝塚市議会の概要</a>／<a href="${SRC.bouchou}" target="_blank" rel="noopener">本会議・委員会等の傍聴</a>／<a href="${SRC.kaigiroku}" target="_blank" rel="noopener">会議録の検索</a>／<a href="${SRC.chukei}" target="_blank" rel="noopener">議会中継・録画配信</a>／<a href="${SRC.seigan}" target="_blank" rel="noopener">請願・陳情の方法</a>／<a href="${SRC.gian}" target="_blank" rel="noopener">議案等一覧・審議結果</a>（いずれも宝塚市公式サイト）</p>
+<p class="article-source">追加出典：<a href="${SRC.gaiyo}" target="_blank" rel="noopener">宝塚市議会の概要</a>／<a href="${SRC.bouchou}" target="_blank" rel="noopener">本会議・委員会等の傍聴</a>／<a href="${SRC.kaigiroku}" target="_blank" rel="noopener">会議録の検索</a>／<a href="${SRC.chukei}" target="_blank" rel="noopener">議会中継・録画配信</a>／<a href="${SRC.seigan}" target="_blank" rel="noopener">請願・陳情の方法</a>／<a href="${SRC.gian}" target="_blank" rel="noopener">議案等一覧・審議結果</a>／<a href="${SRC.teisu}" target="_blank" rel="noopener">令和8年第2回定例会 議員提出議案等（定数の条例改正）</a>（いずれも宝塚市公式サイト）</p>
 ${recommendedPagesPanel("shigikai", canonicalUrl.replace(siteUrl, ""))}
 </div>`;
 
@@ -2055,7 +2061,7 @@ ${recommendedPagesPanel("shigikai", canonicalUrl.replace(siteUrl, ""))}
   return layout({
     title: "宝塚市議会のしくみ・市議会ウォッチの見方｜Takarazuka Today",
     description:
-      "宝塚市議会のしくみを公式情報をもとに解説。本会議と委員会の違い、定例会（概ね3月・6月・9月・12月）と臨時会、傍聴・議会中継・会議録の見方、請願と陳情の違いをまとめ、議案採決一覧・財政ウォッチ・議員活動サマリーへの見方もあわせて紹介します。",
+      `宝塚市議会のしくみを公式情報をもとに解説。本会議と委員会の違い、定例会（概ね3月・6月・9月・12月）と臨時会、傍聴・議会中継・会議録の見方、請願と陳情の違いをまとめ、議案採決一覧・財政ウォッチ${GIIN_PAGES_HIDDEN ? "" : "・議員活動サマリー"}の見方もあわせて紹介します。`,
     bodyHtml,
     canonicalUrl,
     structuredData: [breadcrumbLd, faqLd],
